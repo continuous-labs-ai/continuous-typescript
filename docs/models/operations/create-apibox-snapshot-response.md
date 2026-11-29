@@ -10,10 +10,10 @@ let value: CreateApiboxSnapshotResponse = {
     "key": [
       "<value 1>",
       "<value 2>",
-      "<value 3>",
     ],
     "key1": [
       "<value 1>",
+      "<value 2>",
     ],
   },
   result: {
@@ -61,6 +61,7 @@ let value: CreateApiboxSnapshotResponse = {
       code: "build_canceled",
       detail: "<value>",
       reason: "service_unavailable",
+      userMessage: "<value>",
       validation: {
         issues: [],
       },
@@ -74,24 +75,23 @@ let value: CreateApiboxSnapshotResponse = {
         message: "<value>",
         operations: [
           "<value 1>",
-          "<value 2>",
         ],
-        reviewed: true,
+        reviewed: false,
       },
     ],
     metadata: "<value>",
     name: "<value>",
     parentId: "<id>",
     research: {
-      bytes: 509538,
-      pages: 124429,
-      status: "provided",
+      bytes: 359196,
+      pages: 317014,
+      status: "pending",
     },
-    source: "box",
+    source: "build",
     sourceBoxId: "<id>",
     sourceSnapshotId: "<id>",
-    specKind: "wsdl",
-    status: "ready",
+    specKind: "graphql",
+    status: "building",
   },
 };
 ```

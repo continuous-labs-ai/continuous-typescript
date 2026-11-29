@@ -27,6 +27,18 @@ import {
 } from "./snapshot-composition.js";
 
 /**
+ * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events.
+ */
+export const Reference = {
+  LiveApp: "live_app",
+  Screenshots: "screenshots",
+} as const;
+/**
+ * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events.
+ */
+export type Reference = OpenEnum<typeof Reference>;
+
+/**
  * catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box.
  */
 export const WebBoxSnapshotSource = {
@@ -109,6 +121,10 @@ export type WebBoxSnapshot = {
    */
   parentId: string | null;
   /**
+   * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events.
+   */
+  reference: Reference | null;
+  /**
    * The build's research stage, or null when research did not run.
    */
   research: BuildResearch | null;
@@ -129,6 +145,10 @@ export type WebBoxSnapshot = {
    */
   status: WebBoxSnapshotStatus;
 };
+
+/** @internal */
+export const Reference$inboundSchema: z.ZodMiniType<Reference, unknown> =
+  openEnums.inboundSchema(Reference);
 
 /** @internal */
 export const WebBoxSnapshotSource$inboundSchema: z.ZodMiniType<
@@ -162,6 +182,7 @@ export const WebBoxSnapshot$inboundSchema: z.ZodMiniType<
     metadata: z.any(),
     name: types.string(),
     parent_id: types.nullable(types.string()),
+    reference: types.nullable(Reference$inboundSchema),
     research: types.nullable(BuildResearch$inboundSchema),
     source: WebBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),

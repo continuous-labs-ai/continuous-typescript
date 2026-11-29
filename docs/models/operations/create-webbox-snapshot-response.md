@@ -9,7 +9,6 @@ let value: CreateWebboxSnapshotResponse = {
   headers: {
     "key": [
       "<value 1>",
-      "<value 2>",
     ],
   },
   result: {
@@ -56,6 +55,7 @@ let value: CreateWebboxSnapshotResponse = {
       code: "build_canceled",
       detail: "<value>",
       reason: "service_unavailable",
+      userMessage: "<value>",
       validation: {
         issues: [],
       },
@@ -69,23 +69,23 @@ let value: CreateWebboxSnapshotResponse = {
         message: "<value>",
         operations: [
           "<value 1>",
-          "<value 2>",
         ],
-        reviewed: true,
+        reviewed: false,
       },
     ],
     metadata: "<value>",
     name: "<value>",
     parentId: "<id>",
+    reference: "live_app",
     research: {
-      bytes: 509538,
-      pages: 124429,
-      status: "provided",
+      bytes: 359196,
+      pages: 317014,
+      status: "pending",
     },
-    source: "catalog",
+    source: "box",
     sourceBoxId: "<id>",
     sourceSnapshotId: "<id>",
-    status: "ready",
+    status: "failed",
   },
 };
 ```

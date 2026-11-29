@@ -40,6 +40,7 @@ let value: APIBoxSnapshot = {
     code: "build_canceled",
     detail: "<value>",
     reason: "service_unavailable",
+    userMessage: "<value>",
     validation: {
       issues: [],
     },
@@ -52,9 +53,9 @@ let value: APIBoxSnapshot = {
   name: "<value>",
   parentId: null,
   research: {
-    bytes: 509538,
-    pages: 124429,
-    status: "provided",
+    bytes: 359196,
+    pages: 317014,
+    status: "pending",
   },
   source: "catalog",
   sourceBoxId: "<id>",

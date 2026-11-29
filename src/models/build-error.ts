@@ -47,7 +47,7 @@ export type Reason = OpenEnum<typeof Reason>;
 
 export type BuildError = {
   /**
-   * Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found. At most 4096 UTF-8 bytes.
+   * Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found, for debugging. At most 4096 UTF-8 bytes.
    */
   agentMessage: string | null;
   /**
@@ -62,6 +62,10 @@ export type BuildError = {
    * Bounded failure reason for selecting recovery guidance, or null when unavailable.
    */
   reason: Reason | null;
+  /**
+   * One or two plain sentences for the requester on what stopped the build and what to do, when the build's agent or the platform wrote them. Null otherwise, such as for a build that failed before builds wrote them. At most 4096 UTF-8 bytes.
+   */
+  userMessage: string | null;
   validation: SpecificationValidation | null;
 };
 
@@ -83,11 +87,13 @@ export const BuildError$inboundSchema: z.ZodMiniType<BuildError, unknown> = z
       code: BuildErrorCode$inboundSchema,
       detail: types.string(),
       reason: types.nullable(Reason$inboundSchema),
+      user_message: types.nullable(types.string()),
       validation: types.nullable(SpecificationValidation$inboundSchema),
     }),
     z.transform((v) => {
       return remap$(v, {
         "agent_message": "agentMessage",
+        "user_message": "userMessage",
       });
     }),
   );

@@ -11,7 +11,7 @@ export type ResumeBuildRequest = {
    */
   addSeconds?: number | undefined;
   /**
-   * A message for the builder, such as what changed while the build waited. The builder reads it once, at its next turn boundary; reviewers, QA and research never read it. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.
+   * A message for the build, such as what changed while it waited. The agent of the stage that resumes, such as the builder, research, review or QA, reads it once, at its next turn. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.
    */
   message?: string | undefined;
 };

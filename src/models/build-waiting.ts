@@ -12,7 +12,7 @@ import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 /**
- * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system, its model or sandbox provider, or its own test runner; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
+ * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
  */
 export const Type = {
   LiveCredentials: "live_credentials",
@@ -22,7 +22,7 @@ export const Type = {
   Paused: "paused",
 } as const;
 /**
- * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system, its model or sandbox provider, or its own test runner; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
+ * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
  */
 export type Type = OpenEnum<typeof Type>;
 
@@ -36,7 +36,7 @@ export type BuildWaiting = {
    */
   deadline: Date;
   /**
-   * Why the build waits: for live_credentials, the status and detail of the live reply that rejected the build's credentials; for live_rate_limit, of the reply that rate limited its calls; for unavailable, what the build could not reach.
+   * Why the build waits: for live_credentials, the status and detail of the live reply that rejected the build's credentials; for live_rate_limit, of the reply that rate limited its calls; for unavailable, what the build could not reach. It is written for debugging; user_message is the message for the requester.
    */
   reason: string;
   /**
@@ -44,9 +44,13 @@ export type BuildWaiting = {
    */
   since: Date;
   /**
-   * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system, its model or sandbox provider, or its own test runner; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
+   * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
    */
   type: Type;
+  /**
+   * One or two plain sentences for the requester on why the build waits and what to do, from the build's agent or the platform. Null for a wait from before builds wrote them, or one the agent reported without them. At most 4096 UTF-8 bytes.
+   */
+  userMessage: string | null;
 };
 
 /** @internal */
@@ -62,10 +66,12 @@ export const BuildWaiting$inboundSchema: z.ZodMiniType<BuildWaiting, unknown> =
       reason: types.string(),
       since: types.date(),
       type: Type$inboundSchema,
+      user_message: types.nullable(types.string()),
     }),
     z.transform((v) => {
       return remap$(v, {
         "credential_ids": "credentialIds",
+        "user_message": "userMessage",
       });
     }),
   );
