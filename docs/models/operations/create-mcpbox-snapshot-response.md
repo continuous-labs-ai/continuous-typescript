@@ -58,6 +58,7 @@ let value: CreateMcpboxSnapshotResponse = {
       code: "build_canceled",
       detail: "<value>",
       reason: "service_unavailable",
+      userMessage: "<value>",
       validation: {
         issues: [],
       },
@@ -70,9 +71,9 @@ let value: CreateMcpboxSnapshotResponse = {
     name: "<value>",
     parentId: "<id>",
     research: {
-      bytes: 509538,
-      pages: 124429,
-      status: "provided",
+      bytes: 359196,
+      pages: 317014,
+      status: "pending",
     },
     source: "box",
     sourceBoxId: "<id>",

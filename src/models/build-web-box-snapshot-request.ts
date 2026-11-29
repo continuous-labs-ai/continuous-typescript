@@ -25,11 +25,11 @@ export type BuildWebBoxSnapshotRequestModel = ClosedEnum<
 
 export type BuildWebBoxSnapshotRequest = {
   /**
-   * A ready API Box Snapshot of the workspace or the catalog to build the web app on. The build starts from its source and spec, keeps its API, and adds the app on the same state. Web Boxes created from the result front an API Box that serves that API. One saved from a Web Box pair takes its API files from the API Box Snapshot it was saved from, which must still exist in the same workspace or the catalog. With parent_id, it moves a parent built on another API Box Snapshot onto this one: the build keeps the parent's app, docs and Web tests, replaces every file of the API with this Snapshot's, and runs research and this Snapshot's tests again. Without it, a build on a parent keeps the parent's.
+   * A ready API Box Snapshot of the workspace or the catalog to build the web app on. The build starts from its source and spec, keeps its API, and adds the app on the same state. Web Boxes created from the result front an API Box that serves that API. For one saved from a Web Box pair, its API is its source without the app and the Web tests. With parent_id, it moves a parent built on another API Box Snapshot onto this one: the build keeps the parent's app, docs and Web tests, replaces every file of the API with this Snapshot's, and runs research and this Snapshot's tests again. Without it, a build on a parent keeps the parent's.
    */
   apiboxSnapshotId?: string | undefined;
   /**
-   * Workspace credentials: exactly one login for the vendor's web app, whose saved sign-in the builder and QA use on the live app, and up to four others with a base_url that they can call real systems with. Each must belong to the workspace. Required without parent_id. QA may create test objects in the live app; use a sandbox or test account.
+   * Workspace credentials: at most one login for the vendor's web app, whose saved sign-in the builder and QA use on the live app, and up to four others with a base_url that they can call real systems with. Each must belong to the workspace. Without a login, the build is from the screenshots in its documents. QA may create test objects in the live app; use a sandbox or test account.
    */
   credentialIds?: Array<string> | undefined;
   /**
@@ -45,7 +45,7 @@ export type BuildWebBoxSnapshotRequest = {
    */
   name?: string | undefined;
   /**
-   * A ready Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces, its model, and those of its credentials the workspace still has, which must include its login. A login the request sends must be for the app the parent was built on. Its API Box Snapshot comes from the parent too, unless apibox_snapshot_id names a newer one. timeout_seconds keeps its default.
+   * A ready Web Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its documents, which an upload of the same name replaces, its model, and those of its credentials the workspace still has. A parent built on the live app needs a login among them, for the app it was built on; one built from screenshots can gain a login. Its API Box Snapshot comes from the parent too, unless apibox_snapshot_id names a newer one. timeout_seconds keeps its default.
    */
   parentId?: string | undefined;
   /**
