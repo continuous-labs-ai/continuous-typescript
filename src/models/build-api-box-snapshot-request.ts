@@ -60,7 +60,7 @@ export type BuildAPIBoxSnapshotRequest = {
    */
   name?: string | undefined;
   /**
-   * A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, its model, and those of its credentials the workspace still has; timeout_seconds keeps its default. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them.
+   * A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credentials are only those credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them.
    */
   parentId?: string | undefined;
   /**

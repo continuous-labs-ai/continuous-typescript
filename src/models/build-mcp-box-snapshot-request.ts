@@ -45,7 +45,7 @@ export type BuildMCPBoxSnapshotRequest = {
    */
   name?: string | undefined;
   /**
-   * A ready MCP Box Snapshot of the workspace or the catalog to build on. The build starts from its handlers, tests and documents, with the parent's folder for reference. Without a credential it serves the parent's capture, so its tools stay the parent's; send a credential to capture them again. Research runs again unless the build keeps the parent's API Box Snapshot and index and its capture matches the parent's. What the request does not set comes from the parent: its API Box Snapshot, its documents, which an upload of the same name replaces, its model, and its credential if the workspace still has it. timeout_seconds keeps its default.
+   * A ready MCP Box Snapshot of the workspace or the catalog to build on. The build starts from its handlers, tests and documents, with the parent's folder for reference. Without a credential it serves the parent's capture, so its tools stay the parent's; send a credential to capture them again. Research runs again unless the build keeps the parent's API Box Snapshot and index and its capture matches the parent's. What the request does not set comes from the parent: its API Box Snapshot, its documents, which an upload of the same name replaces, and its model. The build's credential is only one credential_ids names. timeout_seconds keeps its default.
    */
   parentId?: string | undefined;
   /**
