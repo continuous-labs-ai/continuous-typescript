@@ -9,11 +9,6 @@ let value: CreateApiboxSnapshotResponse = {
   headers: {
     "key": [
       "<value 1>",
-      "<value 2>",
-    ],
-    "key1": [
-      "<value 1>",
-      "<value 2>",
     ],
   },
   result: {
@@ -66,7 +61,11 @@ let value: CreateApiboxSnapshotResponse = {
         issues: [],
       },
     },
-    hiddenLimitations: 506521,
+    filter: [
+      "<value 1>",
+      "<value 2>",
+    ],
+    hiddenLimitations: 743440,
     id: "<id>",
     instructions: "<value>",
     limitations: [
@@ -75,6 +74,8 @@ let value: CreateApiboxSnapshotResponse = {
         message: "<value>",
         operations: [
           "<value 1>",
+          "<value 2>",
+          "<value 3>",
         ],
         reviewed: false,
       },
@@ -83,9 +84,9 @@ let value: CreateApiboxSnapshotResponse = {
     name: "<value>",
     parentId: "<id>",
     research: {
-      bytes: 359196,
-      pages: 317014,
-      status: "pending",
+      bytes: 763228,
+      pages: 871965,
+      status: "running",
     },
     source: "build",
     sourceBoxId: "<id>",

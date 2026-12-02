@@ -90,6 +90,10 @@ export type APIBoxSnapshot = {
   credentialIds: Array<string>;
   error: BuildError | null;
   /**
+   * The operation filter the Snapshot's build applied, which a build on it inherits when it sends no filter. Empty when the Snapshot records none: a build on it then keeps every operation of its spec.
+   */
+  filter: Array<string>;
+  /**
    * Limitations the Snapshot records beyond those listed in limitations.
    */
   hiddenLimitations: number;
@@ -173,6 +177,7 @@ export const APIBoxSnapshot$inboundSchema: z.ZodMiniType<
     created_at: types.date(),
     credential_ids: z.array(types.string()),
     error: types.nullable(BuildError$inboundSchema),
+    filter: z.array(types.string()),
     hidden_limitations: types.number(),
     id: types.string(),
     instructions: types.string(),

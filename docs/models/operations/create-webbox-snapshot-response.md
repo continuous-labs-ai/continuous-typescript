@@ -9,6 +9,7 @@ let value: CreateWebboxSnapshotResponse = {
   headers: {
     "key": [
       "<value 1>",
+      "<value 2>",
     ],
   },
   result: {
@@ -69,6 +70,8 @@ let value: CreateWebboxSnapshotResponse = {
         message: "<value>",
         operations: [
           "<value 1>",
+          "<value 2>",
+          "<value 3>",
         ],
         reviewed: false,
       },
@@ -77,15 +80,12 @@ let value: CreateWebboxSnapshotResponse = {
     name: "<value>",
     parentId: "<id>",
     reference: "live_app",
-    research: {
-      bytes: 359196,
-      pages: 317014,
-      status: "pending",
-    },
+    research: null,
     source: "box",
     sourceBoxId: "<id>",
     sourceSnapshotId: "<id>",
-    status: "failed",
+    specKind: "graphql",
+    status: "building",
   },
 };
 ```

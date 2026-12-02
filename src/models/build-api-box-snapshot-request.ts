@@ -40,7 +40,7 @@ export type BuildAPIBoxSnapshotRequestSpecKind = ClosedEnum<
 
 export type BuildAPIBoxSnapshotRequest = {
   /**
-   * Workspace credentials QA and the builder can call real systems with, to compare the build with them. A build with credentials runs QA after its review rounds. At most 5. Each must belong to the workspace and have a base_url. QA may create test objects in the live system and delete them or, where the API cannot, leave them in a final state; otherwise the builder sends only reads. Use a sandbox or test account.
+   * At most one workspace credential, of a real system QA and the builder can call to compare the build with it. A build with a credential runs QA after its review rounds. It must belong to the workspace and have a base_url. QA may create test objects in the live system and delete them or, where the API cannot, leave them in a final state; otherwise the builder sends only reads. Use a sandbox or test account.
    */
   credentialIds?: Array<string> | undefined;
   /**
@@ -60,7 +60,7 @@ export type BuildAPIBoxSnapshotRequest = {
    */
   name?: string | undefined;
   /**
-   * A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credentials are only those credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them.
+   * A ready API Box Snapshot of the workspace or the catalog to build on. The build starts from its source, documents and tests. What the request does not set comes from the parent: its spec, its documents, which an upload of the same name replaces, and its model; timeout_seconds keeps its default. The build's credential is only one credential_ids names. Without a spec part, filter narrows the parent's operations; to widen them, send the full spec with a filter that selects them. Research runs again only when the spec the build selects differs from the parent's.
    */
   parentId?: string | undefined;
   /**

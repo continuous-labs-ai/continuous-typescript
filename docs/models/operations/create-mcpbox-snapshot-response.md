@@ -10,7 +10,9 @@ let value: CreateMcpboxSnapshotResponse = {
     "key": [
       "<value 1>",
       "<value 2>",
+      "<value 3>",
     ],
+    "key1": [],
   },
   result: {
     actors: [
@@ -71,15 +73,16 @@ let value: CreateMcpboxSnapshotResponse = {
     name: "<value>",
     parentId: "<id>",
     research: {
-      bytes: 359196,
-      pages: 317014,
-      status: "pending",
+      bytes: 763228,
+      pages: 871965,
+      status: "running",
     },
     source: "box",
     sourceBoxId: "<id>",
     sourceSnapshotId: "<id>",
     sourceUrl: "https://reckless-mousse.net/",
-    status: "canceled",
+    specKind: "openapi",
+    status: "ready",
   },
 };
 ```

@@ -40,6 +40,18 @@ export const MCPBoxSnapshotSource = {
 export type MCPBoxSnapshotSource = OpenEnum<typeof MCPBoxSnapshotSource>;
 
 /**
+ * The specification of the API Box Snapshot it was built against, or null until the build has read it.
+ */
+export const MCPBoxSnapshotSpecKind = {
+  Openapi: "openapi",
+  Graphql: "graphql",
+} as const;
+/**
+ * The specification of the API Box Snapshot it was built against, or null until the build has read it.
+ */
+export type MCPBoxSnapshotSpecKind = OpenEnum<typeof MCPBoxSnapshotSpecKind>;
+
+/**
  * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
  */
 export const MCPBoxSnapshotStatus = {
@@ -129,6 +141,10 @@ export type MCPBoxSnapshot = {
    */
   sourceUrl: string;
   /**
+   * The specification of the API Box Snapshot it was built against, or null until the build has read it.
+   */
+  specKind: MCPBoxSnapshotSpecKind | null;
+  /**
    * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
    */
   status: MCPBoxSnapshotStatus;
@@ -139,6 +155,12 @@ export const MCPBoxSnapshotSource$inboundSchema: z.ZodMiniType<
   MCPBoxSnapshotSource,
   unknown
 > = openEnums.inboundSchema(MCPBoxSnapshotSource);
+
+/** @internal */
+export const MCPBoxSnapshotSpecKind$inboundSchema: z.ZodMiniType<
+  MCPBoxSnapshotSpecKind,
+  unknown
+> = openEnums.inboundSchema(MCPBoxSnapshotSpecKind);
 
 /** @internal */
 export const MCPBoxSnapshotStatus$inboundSchema: z.ZodMiniType<
@@ -171,6 +193,7 @@ export const MCPBoxSnapshot$inboundSchema: z.ZodMiniType<
     source_box_id: types.nullable(types.string()),
     source_snapshot_id: types.nullable(types.string()),
     source_url: types.string(),
+    spec_kind: types.nullable(MCPBoxSnapshotSpecKind$inboundSchema),
     status: MCPBoxSnapshotStatus$inboundSchema,
   }),
   z.transform((v) => {
@@ -183,6 +206,7 @@ export const MCPBoxSnapshot$inboundSchema: z.ZodMiniType<
       "source_box_id": "sourceBoxId",
       "source_snapshot_id": "sourceSnapshotId",
       "source_url": "sourceUrl",
+      "spec_kind": "specKind",
     });
   }),
 );
