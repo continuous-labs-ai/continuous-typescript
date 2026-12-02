@@ -27,19 +27,19 @@ import {
 } from "./snapshot-composition.js";
 
 /**
- * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events.
+ * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website.
  */
 export const Reference = {
   LiveApp: "live_app",
   Screenshots: "screenshots",
 } as const;
 /**
- * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events.
+ * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website.
  */
 export type Reference = OpenEnum<typeof Reference>;
 
 /**
- * catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box.
+ * catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
  */
 export const WebBoxSnapshotSource = {
   Catalog: "catalog",
@@ -47,9 +47,23 @@ export const WebBoxSnapshotSource = {
   Box: "box",
 } as const;
 /**
- * catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box.
+ * catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
  */
 export type WebBoxSnapshotSource = OpenEnum<typeof WebBoxSnapshotSource>;
+
+/**
+ * The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it.
+ */
+export const WebBoxSnapshotSpecKind = {
+  Openapi: "openapi",
+  Wsdl: "wsdl",
+  Graphql: "graphql",
+  Recorded: "recorded",
+} as const;
+/**
+ * The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it.
+ */
+export type WebBoxSnapshotSpecKind = OpenEnum<typeof WebBoxSnapshotSpecKind>;
 
 /**
  * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
@@ -121,15 +135,15 @@ export type WebBoxSnapshot = {
    */
   parentId: string | null;
   /**
-   * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website. Set by the routes and the events stream of one Snapshot; null in lists and workspace events.
+   * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents, of an app with no website.
    */
-  reference: Reference | null;
+  reference: Reference;
   /**
    * The build's research stage, or null when research did not run.
    */
   research: BuildResearch | null;
   /**
-   * catalog for a Snapshot Continuous publishes, build for one built into the workspace, box for one saved from a Web Box.
+   * catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
    */
   source: WebBoxSnapshotSource;
   /**
@@ -140,6 +154,10 @@ export type WebBoxSnapshot = {
    * The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted.
    */
   sourceSnapshotId: string | null;
+  /**
+   * The specification the Snapshot was built from: that of the API Box Snapshot it was built on, or recorded for one built on none, whose spec names the app's origin. Null until the build has read it.
+   */
+  specKind: WebBoxSnapshotSpecKind | null;
   /**
    * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
    */
@@ -155,6 +173,12 @@ export const WebBoxSnapshotSource$inboundSchema: z.ZodMiniType<
   WebBoxSnapshotSource,
   unknown
 > = openEnums.inboundSchema(WebBoxSnapshotSource);
+
+/** @internal */
+export const WebBoxSnapshotSpecKind$inboundSchema: z.ZodMiniType<
+  WebBoxSnapshotSpecKind,
+  unknown
+> = openEnums.inboundSchema(WebBoxSnapshotSpecKind);
 
 /** @internal */
 export const WebBoxSnapshotStatus$inboundSchema: z.ZodMiniType<
@@ -182,11 +206,12 @@ export const WebBoxSnapshot$inboundSchema: z.ZodMiniType<
     metadata: z.any(),
     name: types.string(),
     parent_id: types.nullable(types.string()),
-    reference: types.nullable(Reference$inboundSchema),
+    reference: Reference$inboundSchema,
     research: types.nullable(BuildResearch$inboundSchema),
     source: WebBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),
     source_snapshot_id: types.nullable(types.string()),
+    spec_kind: types.nullable(WebBoxSnapshotSpecKind$inboundSchema),
     status: WebBoxSnapshotStatus$inboundSchema,
   }),
   z.transform((v) => {
@@ -198,6 +223,7 @@ export const WebBoxSnapshot$inboundSchema: z.ZodMiniType<
       "parent_id": "parentId",
       "source_box_id": "sourceBoxId",
       "source_snapshot_id": "sourceSnapshotId",
+      "spec_kind": "specKind",
     });
   }),
 );
