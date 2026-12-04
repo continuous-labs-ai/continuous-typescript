@@ -26,7 +26,7 @@ export type ListCredentialsResponse = {
 
 /** @internal */
 export type ListCredentialsRequest$Outbound = {
-  limit: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
 };
 
@@ -35,7 +35,7 @@ export const ListCredentialsRequest$outboundSchema: z.ZodMiniType<
   ListCredentialsRequest$Outbound,
   ListCredentialsRequest
 > = z.object({
-  limit: z._default(z.int(), 50),
+  limit: z.optional(z.int()),
   cursor: z.optional(z.string()),
 });
 

@@ -4,7 +4,8 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { ClosedEnum } from "../types/enums.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 
 /**
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
@@ -19,7 +20,7 @@ export const BuildMCPBoxSnapshotRequestModel = {
 /**
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
  */
-export type BuildMCPBoxSnapshotRequestModel = ClosedEnum<
+export type BuildMCPBoxSnapshotRequestModel = OpenEnum<
   typeof BuildMCPBoxSnapshotRequestModel
 >;
 
@@ -59,9 +60,10 @@ export type BuildMCPBoxSnapshotRequest = {
 };
 
 /** @internal */
-export const BuildMCPBoxSnapshotRequestModel$outboundSchema: z.ZodMiniEnum<
-  typeof BuildMCPBoxSnapshotRequestModel
-> = z.enum(BuildMCPBoxSnapshotRequestModel);
+export const BuildMCPBoxSnapshotRequestModel$outboundSchema: z.ZodMiniType<
+  string,
+  BuildMCPBoxSnapshotRequestModel
+> = openEnums.outboundSchema(BuildMCPBoxSnapshotRequestModel);
 
 /** @internal */
 export type BuildMCPBoxSnapshotRequest$Outbound = {
@@ -72,7 +74,7 @@ export type BuildMCPBoxSnapshotRequest$Outbound = {
   name?: string | undefined;
   parent_id?: string | undefined;
   review_rounds?: number | undefined;
-  timeout_seconds: number;
+  timeout_seconds?: number | undefined;
 };
 
 /** @internal */
@@ -88,7 +90,7 @@ export const BuildMCPBoxSnapshotRequest$outboundSchema: z.ZodMiniType<
     name: z.optional(z.string()),
     parentId: z.optional(z.string()),
     reviewRounds: z.optional(z.int()),
-    timeoutSeconds: z._default(z.int(), 43200),
+    timeoutSeconds: z.optional(z.int()),
   }),
   z.transform((v) => {
     return remap$(v, {
