@@ -4,7 +4,8 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import { ClosedEnum } from "../types/enums.js";
+import * as openEnums from "../types/enums.js";
+import { ClosedEnum, OpenEnum } from "../types/enums.js";
 
 /**
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
@@ -19,7 +20,7 @@ export const BuildAPIBoxSnapshotRequestModel = {
 /**
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
  */
-export type BuildAPIBoxSnapshotRequestModel = ClosedEnum<
+export type BuildAPIBoxSnapshotRequestModel = OpenEnum<
   typeof BuildAPIBoxSnapshotRequestModel
 >;
 
@@ -78,9 +79,10 @@ export type BuildAPIBoxSnapshotRequest = {
 };
 
 /** @internal */
-export const BuildAPIBoxSnapshotRequestModel$outboundSchema: z.ZodMiniEnum<
-  typeof BuildAPIBoxSnapshotRequestModel
-> = z.enum(BuildAPIBoxSnapshotRequestModel);
+export const BuildAPIBoxSnapshotRequestModel$outboundSchema: z.ZodMiniType<
+  string,
+  BuildAPIBoxSnapshotRequestModel
+> = openEnums.outboundSchema(BuildAPIBoxSnapshotRequestModel);
 
 /** @internal */
 export const BuildAPIBoxSnapshotRequestSpecKind$outboundSchema: z.ZodMiniEnum<
@@ -97,7 +99,7 @@ export type BuildAPIBoxSnapshotRequest$Outbound = {
   parent_id?: string | undefined;
   review_rounds?: number | undefined;
   spec_kind?: string | undefined;
-  timeout_seconds: number;
+  timeout_seconds?: number | undefined;
 };
 
 /** @internal */
@@ -114,7 +116,7 @@ export const BuildAPIBoxSnapshotRequest$outboundSchema: z.ZodMiniType<
     parentId: z.optional(z.string()),
     reviewRounds: z.optional(z.int()),
     specKind: z.optional(BuildAPIBoxSnapshotRequestSpecKind$outboundSchema),
-    timeoutSeconds: z._default(z.int(), 43200),
+    timeoutSeconds: z.optional(z.int()),
   }),
   z.transform((v) => {
     return remap$(v, {

@@ -31,7 +31,9 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.webboxes.list({});
+  const result = await continuous.webboxes.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);
@@ -56,7 +58,9 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await webboxesList(continuous, {});
+  const res = await webboxesList(continuous, {
+    limit: 50,
+  });
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -566,6 +570,7 @@ const continuous = new Continuous({
 async function run() {
   const result = await continuous.webboxes.listSteps({
     id: "<id>",
+    limit: 50,
   });
 
   for await (const page of result) {
@@ -593,6 +598,7 @@ const continuous = new ContinuousCore({
 async function run() {
   const res = await webboxesListSteps(continuous, {
     id: "<id>",
+    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;
