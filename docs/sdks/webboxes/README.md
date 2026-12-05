@@ -11,6 +11,8 @@ Start Web Boxes from Web Box Snapshots. Each Web Box serves its Snapshot's web a
 * [delete](#delete) - Delete Web Box
 * [get](#get) - Get Web Box
 * [update](#update) - Update Web Box
+* [getModel](#getmodel) - Get Web Box model
+* [listRecords](#listrecords) - List Web Box records
 * [saveSnapshot](#savesnapshot) - Save Web Box as Snapshot
 * [start](#start) - Start Web Box
 * [listSteps](#liststeps) - List Web Box steps
@@ -31,9 +33,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.webboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.webboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -58,9 +58,7 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await webboxesList(continuous, {
-    limit: 50,
-  });
+  const res = await webboxesList(continuous, {});
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -403,6 +401,162 @@ run();
 | errors.APIError                   | 500, 503                          | application/problem+json          |
 | errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
 
+## getModel
+
+Returns the schema of a running Web Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 webbox_stopped while the Web Box is not running.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get-webbox-model" method="get" path="/v1/webbox/{id}/model" -->
+```typescript
+import { Continuous } from "@continuous-labs/sdk";
+
+const continuous = new Continuous({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const result = await continuous.webboxes.getModel({
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ContinuousCore } from "@continuous-labs/sdk/core.js";
+import { webboxesGetModel } from "@continuous-labs/sdk/funcs/webboxes-get-model.js";
+
+// Use `ContinuousCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const continuous = new ContinuousCore({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const res = await webboxesGetModel(continuous, {
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("webboxesGetModel failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetWebboxModelRequest](../../models/operations/get-webbox-model-request.md)                                                                                        | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.BoxModel](../../models/box-model.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## listRecords
+
+Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its runtime was built before records.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="list-webbox-records" method="get" path="/v1/webbox/{id}/records" -->
+```typescript
+import { Continuous } from "@continuous-labs/sdk";
+
+const continuous = new Continuous({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const result = await continuous.webboxes.listRecords({
+    id: "<id>",
+    entity: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ContinuousCore } from "@continuous-labs/sdk/core.js";
+import { webboxesListRecords } from "@continuous-labs/sdk/funcs/webboxes-list-records.js";
+
+// Use `ContinuousCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const continuous = new ContinuousCore({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const res = await webboxesListRecords(continuous, {
+    id: "<id>",
+    entity: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("webboxesListRecords failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListWebboxRecordsRequest](../../models/operations/list-webbox-records-request.md)                                                                                  | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.ListWebboxRecordsResponse](../../models/operations/list-webbox-records-response.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401, 404, 409, 422       | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
 ## saveSnapshot
 
 Saves a running Web Box's app and current state as a Web Box Snapshot, ready when the response returns. The Web Box keeps running, and a paused one is woken. Web Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the Web Box. A starting Web Box returns 409 webbox_starting; a stopping or stopped one returns 409 webbox_stopped; one whose runtime cannot save its state returns 409 webbox_rebuild_required. A Web Box that fronts an API Box saves a pair, both ready or neither: a new API Box Snapshot with the API Box's current state, and the Web Box Snapshot, whose apibox_snapshot_id names it. The API Box must be running: a starting one returns 409 apibox_starting, and a stopping or stopped one 409 apibox_stopped. A Web Box created from the Web Box Snapshot starts with the saved state.
@@ -570,7 +724,6 @@ const continuous = new Continuous({
 async function run() {
   const result = await continuous.webboxes.listSteps({
     id: "<id>",
-    limit: 50,
   });
 
   for await (const page of result) {
@@ -598,7 +751,6 @@ const continuous = new ContinuousCore({
 async function run() {
   const res = await webboxesListSteps(continuous, {
     id: "<id>",
-    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;

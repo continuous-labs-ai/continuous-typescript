@@ -4,8 +4,7 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
-import * as openEnums from "../types/enums.js";
-import { OpenEnum } from "../types/enums.js";
+import { ClosedEnum } from "../types/enums.js";
 
 /**
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
@@ -20,7 +19,7 @@ export const BuildWebBoxSnapshotRequestModel = {
 /**
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
  */
-export type BuildWebBoxSnapshotRequestModel = OpenEnum<
+export type BuildWebBoxSnapshotRequestModel = ClosedEnum<
   typeof BuildWebBoxSnapshotRequestModel
 >;
 
@@ -60,10 +59,9 @@ export type BuildWebBoxSnapshotRequest = {
 };
 
 /** @internal */
-export const BuildWebBoxSnapshotRequestModel$outboundSchema: z.ZodMiniType<
-  string,
-  BuildWebBoxSnapshotRequestModel
-> = openEnums.outboundSchema(BuildWebBoxSnapshotRequestModel);
+export const BuildWebBoxSnapshotRequestModel$outboundSchema: z.ZodMiniEnum<
+  typeof BuildWebBoxSnapshotRequestModel
+> = z.enum(BuildWebBoxSnapshotRequestModel);
 
 /** @internal */
 export type BuildWebBoxSnapshotRequest$Outbound = {
@@ -74,7 +72,7 @@ export type BuildWebBoxSnapshotRequest$Outbound = {
   name?: string | undefined;
   parent_id?: string | undefined;
   review_rounds?: number | undefined;
-  timeout_seconds?: number | undefined;
+  timeout_seconds: number;
 };
 
 /** @internal */
@@ -90,7 +88,7 @@ export const BuildWebBoxSnapshotRequest$outboundSchema: z.ZodMiniType<
     name: z.optional(z.string()),
     parentId: z.optional(z.string()),
     reviewRounds: z.optional(z.int()),
-    timeoutSeconds: z.optional(z.int()),
+    timeoutSeconds: z._default(z.int(), 43200),
   }),
   z.transform((v) => {
     return remap$(v, {

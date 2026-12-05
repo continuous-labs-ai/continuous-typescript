@@ -86,9 +86,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -120,9 +118,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -159,6 +155,8 @@ run();
 * [delete](docs/sdks/apiboxes/README.md#delete) - Delete API Box
 * [get](docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](docs/sdks/apiboxes/README.md#update) - Update API Box
+* [getModel](docs/sdks/apiboxes/README.md#getmodel) - Get API Box model
+* [listRecords](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
 * [saveSnapshot](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
 * [listSteps](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
@@ -214,6 +212,8 @@ run();
 * [delete](docs/sdks/webboxes/README.md#delete) - Delete Web Box
 * [get](docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](docs/sdks/webboxes/README.md#update) - Update Web Box
+* [getModel](docs/sdks/webboxes/README.md#getmodel) - Get Web Box model
+* [listRecords](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
 * [saveSnapshot](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
 * [start](docs/sdks/webboxes/README.md#start) - Start Web Box
 * [listSteps](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
@@ -240,7 +240,9 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`apiboxesCreate`](docs/sdks/apiboxes/README.md#create) - Create API Box
 - [`apiboxesDelete`](docs/sdks/apiboxes/README.md#delete) - Delete API Box
 - [`apiboxesGet`](docs/sdks/apiboxes/README.md#get) - Get API Box
+- [`apiboxesGetModel`](docs/sdks/apiboxes/README.md#getmodel) - Get API Box model
 - [`apiboxesList`](docs/sdks/apiboxes/README.md#list) - List API Boxes
+- [`apiboxesListRecords`](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
 - [`apiboxesListSteps`](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
 - [`apiboxesSaveSnapshot`](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
 - [`apiboxesStart`](docs/sdks/apiboxes/README.md#start) - Start API Box
@@ -280,7 +282,9 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webboxesCreate`](docs/sdks/webboxes/README.md#create) - Create Web Box
 - [`webboxesDelete`](docs/sdks/webboxes/README.md#delete) - Delete Web Box
 - [`webboxesGet`](docs/sdks/webboxes/README.md#get) - Get Web Box
+- [`webboxesGetModel`](docs/sdks/webboxes/README.md#getmodel) - Get Web Box model
 - [`webboxesList`](docs/sdks/webboxes/README.md#list) - List Web Boxes
+- [`webboxesListRecords`](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
 - [`webboxesListSteps`](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
 - [`webboxesSaveSnapshot`](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
 - [`webboxesStart`](docs/sdks/webboxes/README.md#start) - Start Web Box
@@ -319,9 +323,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -383,9 +385,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  }, {
+  const result = await continuous.apiboxes.list({}, {
     retries: {
       strategy: "backoff",
       backoff: {
@@ -426,9 +426,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -465,9 +463,7 @@ const continuous = new Continuous({
 
 async function run() {
   try {
-    const result = await continuous.apiboxes.list({
-      limit: 50,
-    });
+    const result = await continuous.apiboxes.list({});
 
     for await (const page of result) {
       console.log(page);
@@ -532,9 +528,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);

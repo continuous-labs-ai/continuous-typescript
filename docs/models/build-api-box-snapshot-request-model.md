@@ -8,12 +8,10 @@ Model that builds and reviews the Snapshot. Omission means combined without pare
 import { BuildAPIBoxSnapshotRequestModel } from "@continuous-labs/sdk/models";
 
 let value: BuildAPIBoxSnapshotRequestModel = "claude-fable-5-2";
-
-// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"gpt-6-astra" | "gpt-6.1-sol" | "claude-opus-5-5" | "claude-fable-5-2" | "combined" | Unrecognized<string>
+"gpt-6-astra" | "gpt-6.1-sol" | "claude-opus-5-5" | "claude-fable-5-2" | "combined"
 ```

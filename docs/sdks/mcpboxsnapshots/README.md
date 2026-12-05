@@ -31,9 +31,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.mcpboxSnapshots.list({
-    limit: 50,
-  });
+  const result = await continuous.mcpboxSnapshots.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -58,9 +56,7 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await mcpboxSnapshotsList(continuous, {
-    limit: 50,
-  });
+  const res = await mcpboxSnapshotsList(continuous, {});
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
