@@ -11,6 +11,8 @@ Start API Boxes from API Box Snapshots. Each API Box serves its Snapshot's API a
 * [delete](#delete) - Delete API Box
 * [get](#get) - Get API Box
 * [update](#update) - Update API Box
+* [getModel](#getmodel) - Get API Box model
+* [listRecords](#listrecords) - List API Box records
 * [saveSnapshot](#savesnapshot) - Save API Box as Snapshot
 * [start](#start) - Start API Box
 * [listSteps](#liststeps) - List API Box steps
@@ -31,9 +33,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -58,9 +58,7 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await apiboxesList(continuous, {
-    limit: 50,
-  });
+  const res = await apiboxesList(continuous, {});
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -409,6 +407,162 @@ run();
 | errors.APIError                   | 500, 503                          | application/problem+json          |
 | errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
 
+## getModel
+
+Returns the schema of a running API Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 apibox_stopped while the API Box is not running.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get-apibox-model" method="get" path="/v1/apibox/{id}/model" -->
+```typescript
+import { Continuous } from "@continuous-labs/sdk";
+
+const continuous = new Continuous({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const result = await continuous.apiboxes.getModel({
+    id: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ContinuousCore } from "@continuous-labs/sdk/core.js";
+import { apiboxesGetModel } from "@continuous-labs/sdk/funcs/apiboxes-get-model.js";
+
+// Use `ContinuousCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const continuous = new ContinuousCore({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const res = await apiboxesGetModel(continuous, {
+    id: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("apiboxesGetModel failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetApiboxModelRequest](../../models/operations/get-apibox-model-request.md)                                                                                        | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.BoxModel](../../models/box-model.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 401, 404, 409                 | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## listRecords
+
+Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its runtime was built before records.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="list-apibox-records" method="get" path="/v1/apibox/{id}/records" -->
+```typescript
+import { Continuous } from "@continuous-labs/sdk";
+
+const continuous = new Continuous({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const result = await continuous.apiboxes.listRecords({
+    id: "<id>",
+    entity: "<value>",
+  });
+
+  for await (const page of result) {
+    console.log(page);
+  }
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ContinuousCore } from "@continuous-labs/sdk/core.js";
+import { apiboxesListRecords } from "@continuous-labs/sdk/funcs/apiboxes-list-records.js";
+
+// Use `ContinuousCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const continuous = new ContinuousCore({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const res = await apiboxesListRecords(continuous, {
+    id: "<id>",
+    entity: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    for await (const page of result) {
+    console.log(page);
+  }
+  } else {
+    console.log("apiboxesListRecords failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ListApiboxRecordsRequest](../../models/operations/list-apibox-records-request.md)                                                                                  | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.ListApiboxRecordsResponse](../../models/operations/list-apibox-records-response.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401, 404, 409, 422       | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
+
 ## saveSnapshot
 
 Saves a running API Box's service and current state as an API Box Snapshot, ready when the response returns. The API Box keeps running, and a paused one is woken. API Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the API Box. A starting API Box returns 409 apibox_starting; a stopping or stopped one returns 409 apibox_stopped; one whose runtime cannot save its state returns 409 apibox_rebuild_required.
@@ -576,7 +730,6 @@ const continuous = new Continuous({
 async function run() {
   const result = await continuous.apiboxes.listSteps({
     id: "<id>",
-    limit: 50,
   });
 
   for await (const page of result) {
@@ -604,7 +757,6 @@ const continuous = new ContinuousCore({
 async function run() {
   const res = await apiboxesListSteps(continuous, {
     id: "<id>",
-    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;

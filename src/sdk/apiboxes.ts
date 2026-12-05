@@ -4,7 +4,9 @@
 
 import { apiboxesCreate } from "../funcs/apiboxes-create.js";
 import { apiboxesDelete } from "../funcs/apiboxes-delete.js";
+import { apiboxesGetModel } from "../funcs/apiboxes-get-model.js";
 import { apiboxesGet } from "../funcs/apiboxes-get.js";
+import { apiboxesListRecords } from "../funcs/apiboxes-list-records.js";
 import { apiboxesListSteps } from "../funcs/apiboxes-list-steps.js";
 import { apiboxesList } from "../funcs/apiboxes-list.js";
 import { apiboxesSaveSnapshot } from "../funcs/apiboxes-save-snapshot.js";
@@ -99,6 +101,42 @@ export class Apiboxes extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.APIBox> {
     return unwrapAsync(apiboxesUpdate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get API Box model
+   *
+   * @remarks
+   * Returns the schema of a running API Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 apibox_stopped while the API Box is not running.
+   */
+  async getModel(
+    request: operations.GetApiboxModelRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxModel> {
+    return unwrapAsync(apiboxesGetModel(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List API Box records
+   *
+   * @remarks
+   * Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its runtime was built before records.
+   */
+  async listRecords(
+    request: operations.ListApiboxRecordsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.ListApiboxRecordsResponse, { cursor: string }>
+  > {
+    return unwrapResultIterator(apiboxesListRecords(
       this,
       request,
       options,

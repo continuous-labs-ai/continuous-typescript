@@ -60,7 +60,7 @@ export const ListWebboxesStatus$outboundSchema: z.ZodMiniEnum<
 export type ListWebboxesRequest$Outbound = {
   status?: string | undefined;
   snapshot_id?: string | undefined;
-  limit?: number | undefined;
+  limit: number;
   cursor?: string | undefined;
   deleted?: boolean | undefined;
 };
@@ -73,7 +73,7 @@ export const ListWebboxesRequest$outboundSchema: z.ZodMiniType<
   z.object({
     status: z.optional(ListWebboxesStatus$outboundSchema),
     snapshotId: z.optional(z.string()),
-    limit: z.optional(z.int()),
+    limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
     deleted: z.optional(z.boolean()),
   }),

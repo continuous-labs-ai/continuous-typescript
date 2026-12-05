@@ -82,7 +82,7 @@ export const ListApiboxSnapshotsSource$outboundSchema: z.ZodMiniEnum<
 /** @internal */
 export type ListApiboxSnapshotsRequest$Outbound = {
   status?: string | undefined;
-  limit?: number | undefined;
+  limit: number;
   cursor?: string | undefined;
   source?: string | undefined;
   source_box_id?: string | undefined;
@@ -95,7 +95,7 @@ export const ListApiboxSnapshotsRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     status: z.optional(ListApiboxSnapshotsStatus$outboundSchema),
-    limit: z.optional(z.int()),
+    limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
     source: z.optional(ListApiboxSnapshotsSource$outboundSchema),
     sourceBoxId: z.optional(z.string()),

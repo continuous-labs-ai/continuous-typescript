@@ -32,7 +32,7 @@ export type ListApiboxStepsResponse = {
 export type ListApiboxStepsRequest$Outbound = {
   id: string;
   cursor?: string | undefined;
-  limit?: number | undefined;
+  limit: number;
 };
 
 /** @internal */
@@ -42,7 +42,7 @@ export const ListApiboxStepsRequest$outboundSchema: z.ZodMiniType<
 > = z.object({
   id: z.string(),
   cursor: z.optional(z.string()),
-  limit: z.optional(z.int()),
+  limit: z._default(z.int(), 50),
 });
 
 export function listApiboxStepsRequestToJSON(

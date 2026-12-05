@@ -4,7 +4,9 @@
 
 import { webboxesCreate } from "../funcs/webboxes-create.js";
 import { webboxesDelete } from "../funcs/webboxes-delete.js";
+import { webboxesGetModel } from "../funcs/webboxes-get-model.js";
 import { webboxesGet } from "../funcs/webboxes-get.js";
+import { webboxesListRecords } from "../funcs/webboxes-list-records.js";
 import { webboxesListSteps } from "../funcs/webboxes-list-steps.js";
 import { webboxesList } from "../funcs/webboxes-list.js";
 import { webboxesSaveSnapshot } from "../funcs/webboxes-save-snapshot.js";
@@ -99,6 +101,42 @@ export class Webboxes extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.WebBox> {
     return unwrapAsync(webboxesUpdate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get Web Box model
+   *
+   * @remarks
+   * Returns the schema of a running Web Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 webbox_stopped while the Web Box is not running.
+   */
+  async getModel(
+    request: operations.GetWebboxModelRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxModel> {
+    return unwrapAsync(webboxesGetModel(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Web Box records
+   *
+   * @remarks
+   * Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its runtime was built before records.
+   */
+  async listRecords(
+    request: operations.ListWebboxRecordsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.ListWebboxRecordsResponse, { cursor: string }>
+  > {
+    return unwrapResultIterator(webboxesListRecords(
       this,
       request,
       options,

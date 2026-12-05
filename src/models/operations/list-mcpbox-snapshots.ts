@@ -82,7 +82,7 @@ export const ListMcpboxSnapshotsSource$outboundSchema: z.ZodMiniEnum<
 /** @internal */
 export type ListMcpboxSnapshotsRequest$Outbound = {
   status?: string | undefined;
-  limit?: number | undefined;
+  limit: number;
   cursor?: string | undefined;
   source?: string | undefined;
   source_box_id?: string | undefined;
@@ -95,7 +95,7 @@ export const ListMcpboxSnapshotsRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     status: z.optional(ListMcpboxSnapshotsStatus$outboundSchema),
-    limit: z.optional(z.int()),
+    limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
     source: z.optional(ListMcpboxSnapshotsSource$outboundSchema),
     sourceBoxId: z.optional(z.string()),
