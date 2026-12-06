@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6182e33f-95c7-452b-8af6-1fe3148548bf
 management:
-  docChecksum: 6b66c7b74fbd0bd9b87015ab9e4b776e
+  docChecksum: 3ff5b2173931ae976d072934191f73c4
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.7.0
-  configChecksum: df87200544997e6557ac61abca26ca4d
+  releaseVersion: 0.7.1
+  configChecksum: 7a9abf6bb6607e2093da6893cacd5aac
   repoURL: https://github.com/continuous-labs-ai/continuous-typescript.git
   installationURL: https://github.com/continuous-labs-ai/continuous-typescript
   published: true
 persistentEdits:
-  generation_id: 0b2aab69-83da-4f50-87f9-a54644eb22c9
-  pristine_commit_hash: 3ae51a703673c655d20ccbb058572ec323a6cbc6
-  pristine_tree_hash: ffc46d5c3605319eb3d0e3ce4dd285b1ba34a558
+  generation_id: 10bd3f9c-039d-49eb-ad1a-24e49d456920
+  pristine_commit_hash: 9efedbecfe9bc81d072d8a9da4cf09afe845b8ad
+  pristine_tree_hash: 5d5e08c05b97b5b1f393b5c02248b5c7cc33dfeb
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -118,12 +118,12 @@ trackedFiles:
     pristine_git_object: 16a192c7b1f7105651fe45f6474e464c994f0458
   docs/models/box-model-entity.md:
     id: 61dacc1d0cf1
-    last_write_checksum: sha1:56fe96c5de79bcc9ef480c40082fbbc44b3a941f
-    pristine_git_object: 4f347351cebac19148bb761a0fc4b184b9dccaba
+    last_write_checksum: sha1:377270233f92b7fae225d20e00c13a289379123e
+    pristine_git_object: 7ef3a6ad371f1e0a80eb18d98536cd196f4a7d29
   docs/models/box-model-field.md:
     id: 2c6d5474a869
-    last_write_checksum: sha1:6c33324fc9a4bf6411953c15dd8c9c05bb597573
-    pristine_git_object: 2278821f06725c17a68d504d752ee311747fd06f
+    last_write_checksum: sha1:32c67e5acac62563d2b1c281e3714ab636ce5b01
+    pristine_git_object: d8cc03f5a5e957c3bc6357227c9fa9f3292d3f7f
   docs/models/box-model-relation.md:
     id: 94890432221b
     last_write_checksum: sha1:3dbb33520f92c3c4a3571a6b391574a96a8f06fa
@@ -862,12 +862,12 @@ trackedFiles:
     pristine_git_object: a8174ac1b126a1796e076b9f3122a0ede68d2d7d
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:73eb22823dd2aea002ec581e0aeae89e052322d9
-    pristine_git_object: 56dca99bff5f51afee6ea130f222f1cd6aa259ed
+    last_write_checksum: sha1:6bd48478577f36e07e241d77bf508be8fc567610
+    pristine_git_object: a9ef7b06b2ad416f7bf59a03d06888ce20b3e24e
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:f9f03e4b047458eaa9194c1052cf9fa90c3c2fdf
-    pristine_git_object: d983ebb622d8b1a3b7c4c691e4ad993ba49f6e32
+    last_write_checksum: sha1:0ccc2991ac48c23bc3771e59179deaf5c7aee909
+    pristine_git_object: c3af9decb00c1cba2b45bcb763766ae7fc0fdf5e
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0c958215ad60b6e060a2a3bea994f464e4151a2e
@@ -1142,8 +1142,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:f941cb1cab000b92766ebaf8ca9420ae2dc75595
-    pristine_git_object: c0285c12daaedc969f652751f444aea830a5f946
+    last_write_checksum: sha1:e86e2408987e5af29843fb67ddf651094982dd55
+    pristine_git_object: 90d68a90369bf32df257acfe546c7a07d84c4040
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
@@ -1214,12 +1214,12 @@ trackedFiles:
     pristine_git_object: 3c566e83044425433fbc6487ea526a53c888e4dd
   src/models/box-model-entity.ts:
     id: e3212412eac6
-    last_write_checksum: sha1:8f944656e81b1ca151372cc1b18b7880648f766e
-    pristine_git_object: ecaf6e479a66d6e9afd8d76314239feb98e4a591
+    last_write_checksum: sha1:c6c2c8d81db7b1cb7be37474a724e0efa8c4fc2c
+    pristine_git_object: 61c2d29c73b7b486f44771c8074f290460210ae6
   src/models/box-model-field.ts:
     id: c8c9a73e23d5
-    last_write_checksum: sha1:ce3181d7fb2dbe737d6dc66462cf9cdee4a8bd4f
-    pristine_git_object: aab382039775a80c6216575334b450e2827a1e14
+    last_write_checksum: sha1:bc7358a716ecaab7f48383741f87a9a634f46a70
+    pristine_git_object: b1ec05650ff6f26811ca0d140ea5af338ca12c2a
   src/models/box-model-relation.ts:
     id: 14f0d71e45b3
     last_write_checksum: sha1:259802dfbd4503dce098af37ce7201c33125318f
@@ -3763,4 +3763,7 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unsupported", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `continuous.apiboxes.getModel()`: **Added**\n* `continuous.apiboxes.listRecords()`: **Added**\n* `continuous.webboxes.getModel()`: **Added**\n* `continuous.webboxes.listRecords()`: **Added**\n* `continuous.apiboxes.list()`: \n  *  `request.limit` **Changed**\n* `continuous.apiboxes.listSteps()`: \n  *  `request.limit` **Changed**\n* `continuous.apiboxSnapshots.list()`: \n  *  `request.limit` **Changed**\n* `continuous.apiboxSnapshots.create()`: \n  *  `request.body.request.timeoutSeconds` **Changed**\n* `continuous.credentials.list()`: \n  *  `request.limit` **Changed**\n* `continuous.mcpboxes.list()`: \n  *  `request.limit` **Changed**\n* `continuous.mcpboxSnapshots.list()`: \n  *  `request.limit` **Changed**\n* `continuous.mcpboxSnapshots.create()`: \n  *  `request.body.request.timeoutSeconds` **Changed**\n* `continuous.webboxes.list()`: \n  *  `request.limit` **Changed**\n* `continuous.webboxes.listSteps()`: \n  *  `request.limit` **Changed**\n* `continuous.webboxSnapshots.list()`: \n  *  `request.limit` **Changed**\n* `continuous.webboxSnapshots.create()`: \n  *  `request.body.request.timeoutSeconds` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `continuous.apiboxes.getModel()`:  `response.entities[]` **Changed**
+  * `continuous.webboxes.getModel()`:  `response.entities[]` **Changed**
