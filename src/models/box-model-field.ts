@@ -3,12 +3,25 @@
  */
 
 import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type BoxModelField = {
+  /**
+   * The values the contract allows the field, or each of its items for a repeated field. Absent when the contract lists none.
+   */
+  allowedValues?: Array<string> | undefined;
+  /**
+   * The first 500 characters of the field's description in the service's contract, or the build's for an entity the contract does not list. Absent when neither states one.
+   */
+  description?: string | undefined;
+  /**
+   * The format a REST contract names for the field's values, such as date-time. Absent when the contract names none.
+   */
+  format?: string | undefined;
   /**
    * Field name.
    */
@@ -22,7 +35,7 @@ export type BoxModelField = {
    */
   repeated: boolean;
   /**
-   * The field's type as the service's contract names it, or the kind of value the Box stores for a Box built without a contract.
+   * The field's type as the service's contract names it, or as the build declares it for an entity the contract does not list; for a Box built with neither, the kind of value the Box stores.
    */
   type: string;
 };
@@ -31,12 +44,22 @@ export type BoxModelField = {
 export const BoxModelField$inboundSchema: z.ZodMiniType<
   BoxModelField,
   unknown
-> = z.object({
-  name: types.string(),
-  nullable: types.boolean(),
-  repeated: types.boolean(),
-  type: types.string(),
-});
+> = z.pipe(
+  z.object({
+    allowed_values: types.optional(z.array(types.string())),
+    description: types.optional(types.string()),
+    format: types.optional(types.string()),
+    name: types.string(),
+    nullable: types.boolean(),
+    repeated: types.boolean(),
+    type: types.string(),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "allowed_values": "allowedValues",
+    });
+  }),
+);
 
 export function boxModelFieldFromJSON(
   jsonString: string,

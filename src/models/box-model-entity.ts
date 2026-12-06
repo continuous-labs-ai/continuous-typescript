@@ -15,6 +15,10 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type BoxModelEntity = {
   /**
+   * The first 500 characters of the entity's description: the service's contract's, or the build's where the contract states none. Absent when neither states one.
+   */
+  description?: string | undefined;
+  /**
    * The fields of the entity's records.
    */
   fields: Array<BoxModelField>;
@@ -38,6 +42,7 @@ export const BoxModelEntity$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    description: types.optional(types.string()),
     fields: z.array(BoxModelField$inboundSchema),
     key: z.array(types.string()),
     name: types.string(),
