@@ -6,6 +6,7 @@ import { apiboxSnapshotsCancel } from "../funcs/apibox-snapshots-cancel.js";
 import { apiboxSnapshotsClone } from "../funcs/apibox-snapshots-clone.js";
 import { apiboxSnapshotsCreate } from "../funcs/apibox-snapshots-create.js";
 import { apiboxSnapshotsDelete } from "../funcs/apibox-snapshots-delete.js";
+import { apiboxSnapshotsGetModel } from "../funcs/apibox-snapshots-get-model.js";
 import { apiboxSnapshotsGet } from "../funcs/apibox-snapshots-get.js";
 import { apiboxSnapshotsList } from "../funcs/apibox-snapshots-list.js";
 import { apiboxSnapshotsPause } from "../funcs/apibox-snapshots-pause.js";
@@ -133,6 +134,23 @@ export class ApiboxSnapshots extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.APIBoxSnapshot> {
     return unwrapAsync(apiboxSnapshotsClone(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get API Box Snapshot model
+   *
+   * @remarks
+   * Returns the schema of the data a ready Snapshot's API Boxes hold: its entities, each with its fields and key, and the relations between them. No API Box needs to run; GET /v1/apibox/{id}/records/counts lists a running API Box's record counts. A Snapshot that is not ready returns 409, and one built before the data model returns 409 apibox_rebuild_required.
+   */
+  async getModel(
+    request: operations.GetApiboxSnapshotModelRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetApiboxSnapshotModelResponse | undefined> {
+    return unwrapAsync(apiboxSnapshotsGetModel(
       this,
       request,
       options,

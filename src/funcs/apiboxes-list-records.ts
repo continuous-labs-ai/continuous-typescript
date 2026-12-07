@@ -37,7 +37,7 @@ import {
  * List API Box records
  *
  * @remarks
- * Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its runtime was built before records.
+ * Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its Snapshot was built before the data model.
  */
 export function apiboxesListRecords(
   client: ContinuousCore,

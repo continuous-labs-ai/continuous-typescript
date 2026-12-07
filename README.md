@@ -145,6 +145,7 @@ run();
 * [update](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
 * [cancel](docs/sdks/apiboxsnapshots/README.md#cancel) - Cancel API Box Snapshot build
 * [clone](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
+* [getModel](docs/sdks/apiboxsnapshots/README.md#getmodel) - Get API Box Snapshot model
 * [pause](docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
 * [resume](docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
 
@@ -157,6 +158,7 @@ run();
 * [update](docs/sdks/apiboxes/README.md#update) - Update API Box
 * [getModel](docs/sdks/apiboxes/README.md#getmodel) - Get API Box model
 * [listRecords](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
+* [listRecordCounts](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
 * [saveSnapshot](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
 * [listSteps](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
@@ -202,6 +204,7 @@ run();
 * [update](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
 * [cancel](docs/sdks/webboxsnapshots/README.md#cancel) - Cancel Web Box Snapshot build
 * [clone](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
+* [getModel](docs/sdks/webboxsnapshots/README.md#getmodel) - Get Web Box Snapshot model
 * [pause](docs/sdks/webboxsnapshots/README.md#pause) - Pause Web Box Snapshot build
 * [resume](docs/sdks/webboxsnapshots/README.md#resume) - Resume Web Box Snapshot build
 
@@ -214,6 +217,7 @@ run();
 * [update](docs/sdks/webboxes/README.md#update) - Update Web Box
 * [getModel](docs/sdks/webboxes/README.md#getmodel) - Get Web Box model
 * [listRecords](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
+* [listRecordCounts](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
 * [saveSnapshot](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
 * [start](docs/sdks/webboxes/README.md#start) - Start Web Box
 * [listSteps](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
@@ -242,6 +246,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`apiboxesGet`](docs/sdks/apiboxes/README.md#get) - Get API Box
 - [`apiboxesGetModel`](docs/sdks/apiboxes/README.md#getmodel) - Get API Box model
 - [`apiboxesList`](docs/sdks/apiboxes/README.md#list) - List API Boxes
+- [`apiboxesListRecordCounts`](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
 - [`apiboxesListRecords`](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
 - [`apiboxesListSteps`](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
 - [`apiboxesSaveSnapshot`](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
@@ -253,6 +258,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`apiboxSnapshotsCreate`](docs/sdks/apiboxsnapshots/README.md#create) - Create API Box Snapshot
 - [`apiboxSnapshotsDelete`](docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
 - [`apiboxSnapshotsGet`](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
+- [`apiboxSnapshotsGetModel`](docs/sdks/apiboxsnapshots/README.md#getmodel) - Get API Box Snapshot model
 - [`apiboxSnapshotsList`](docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
 - [`apiboxSnapshotsPause`](docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
 - [`apiboxSnapshotsResume`](docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
@@ -284,6 +290,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webboxesGet`](docs/sdks/webboxes/README.md#get) - Get Web Box
 - [`webboxesGetModel`](docs/sdks/webboxes/README.md#getmodel) - Get Web Box model
 - [`webboxesList`](docs/sdks/webboxes/README.md#list) - List Web Boxes
+- [`webboxesListRecordCounts`](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
 - [`webboxesListRecords`](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
 - [`webboxesListSteps`](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
 - [`webboxesSaveSnapshot`](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
@@ -295,6 +302,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webboxSnapshotsCreate`](docs/sdks/webboxsnapshots/README.md#create) - Create Web Box Snapshot
 - [`webboxSnapshotsDelete`](docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
 - [`webboxSnapshotsGet`](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
+- [`webboxSnapshotsGetModel`](docs/sdks/webboxsnapshots/README.md#getmodel) - Get Web Box Snapshot model
 - [`webboxSnapshotsList`](docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
 - [`webboxSnapshotsPause`](docs/sdks/webboxsnapshots/README.md#pause) - Pause Web Box Snapshot build
 - [`webboxSnapshotsResume`](docs/sdks/webboxsnapshots/README.md#resume) - Resume Web Box Snapshot build
