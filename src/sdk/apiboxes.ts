@@ -6,6 +6,7 @@ import { apiboxesCreate } from "../funcs/apiboxes-create.js";
 import { apiboxesDelete } from "../funcs/apiboxes-delete.js";
 import { apiboxesGetModel } from "../funcs/apiboxes-get-model.js";
 import { apiboxesGet } from "../funcs/apiboxes-get.js";
+import { apiboxesListRecordCounts } from "../funcs/apiboxes-list-record-counts.js";
 import { apiboxesListRecords } from "../funcs/apiboxes-list-records.js";
 import { apiboxesListSteps } from "../funcs/apiboxes-list-steps.js";
 import { apiboxesList } from "../funcs/apiboxes-list.js";
@@ -128,7 +129,7 @@ export class Apiboxes extends ClientSDK {
    * List API Box records
    *
    * @remarks
-   * Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its runtime was built before records.
+   * Lists the records of one entity of a running API Box's model, in key order. Each record has the entity's fields. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its Snapshot was built before the data model.
    */
   async listRecords(
     request: operations.ListApiboxRecordsRequest,
@@ -137,6 +138,23 @@ export class Apiboxes extends ClientSDK {
     PageIterator<operations.ListApiboxRecordsResponse, { cursor: string }>
   > {
     return unwrapResultIterator(apiboxesListRecords(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List API Box record counts
+   *
+   * @remarks
+   * Returns how many records of each entity of its model a running API Box holds, in one reply. Its Snapshot's model gives the entities' fields and relations. It returns 409 apibox_stopped while the API Box is not running, and 409 apibox_rebuild_required when its Snapshot was built before the data model.
+   */
+  async listRecordCounts(
+    request: operations.ListApiboxRecordCountsRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxRecordCounts> {
+    return unwrapAsync(apiboxesListRecordCounts(
       this,
       request,
       options,

@@ -6,6 +6,7 @@ import { webboxSnapshotsCancel } from "../funcs/webbox-snapshots-cancel.js";
 import { webboxSnapshotsClone } from "../funcs/webbox-snapshots-clone.js";
 import { webboxSnapshotsCreate } from "../funcs/webbox-snapshots-create.js";
 import { webboxSnapshotsDelete } from "../funcs/webbox-snapshots-delete.js";
+import { webboxSnapshotsGetModel } from "../funcs/webbox-snapshots-get-model.js";
 import { webboxSnapshotsGet } from "../funcs/webbox-snapshots-get.js";
 import { webboxSnapshotsList } from "../funcs/webbox-snapshots-list.js";
 import { webboxSnapshotsPause } from "../funcs/webbox-snapshots-pause.js";
@@ -133,6 +134,23 @@ export class WebboxSnapshots extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.WebBoxSnapshot> {
     return unwrapAsync(webboxSnapshotsClone(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get Web Box Snapshot model
+   *
+   * @remarks
+   * Returns the schema of the data a ready Snapshot's Web Boxes hold: its entities, each with its fields and key, and the relations between them. No Web Box needs to run; GET /v1/webbox/{id}/records/counts lists a running Web Box's record counts. A Snapshot that is not ready returns 409, and one built before the data model returns 409 webbox_rebuild_required.
+   */
+  async getModel(
+    request: operations.GetWebboxSnapshotModelRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetWebboxSnapshotModelResponse | undefined> {
+    return unwrapAsync(webboxSnapshotsGetModel(
       this,
       request,
       options,

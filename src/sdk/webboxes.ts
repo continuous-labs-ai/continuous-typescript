@@ -6,6 +6,7 @@ import { webboxesCreate } from "../funcs/webboxes-create.js";
 import { webboxesDelete } from "../funcs/webboxes-delete.js";
 import { webboxesGetModel } from "../funcs/webboxes-get-model.js";
 import { webboxesGet } from "../funcs/webboxes-get.js";
+import { webboxesListRecordCounts } from "../funcs/webboxes-list-record-counts.js";
 import { webboxesListRecords } from "../funcs/webboxes-list-records.js";
 import { webboxesListSteps } from "../funcs/webboxes-list-steps.js";
 import { webboxesList } from "../funcs/webboxes-list.js";
@@ -128,7 +129,7 @@ export class Webboxes extends ClientSDK {
    * List Web Box records
    *
    * @remarks
-   * Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its runtime was built before records.
+   * Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its Snapshot was built before the data model.
    */
   async listRecords(
     request: operations.ListWebboxRecordsRequest,
@@ -137,6 +138,23 @@ export class Webboxes extends ClientSDK {
     PageIterator<operations.ListWebboxRecordsResponse, { cursor: string }>
   > {
     return unwrapResultIterator(webboxesListRecords(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Web Box record counts
+   *
+   * @remarks
+   * Returns how many records of each entity of its model a running Web Box holds, in one reply. Its Snapshot's model gives the entities' fields and relations. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its Snapshot was built before the data model.
+   */
+  async listRecordCounts(
+    request: operations.ListWebboxRecordCountsRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxRecordCounts> {
+    return unwrapAsync(webboxesListRecordCounts(
       this,
       request,
       options,
