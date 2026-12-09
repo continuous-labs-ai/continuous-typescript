@@ -1,11 +1,11 @@
-# BoxModelRelation
+# BoxSnapshotModelRelation
 
 ## Example Usage
 
 ```typescript
-import { BoxModelRelation } from "@continuous-labs/sdk/models";
+import { BoxSnapshotModelRelation } from "@continuous-labs/sdk/models";
 
-let value: BoxModelRelation = {
+let value: BoxSnapshotModelRelation = {
   fromEntity: "<value>",
   fromField: "<value>",
   toEntity: "<value>",

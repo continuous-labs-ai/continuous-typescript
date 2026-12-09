@@ -4,7 +4,6 @@
 
 import { apiboxesCreate } from "../funcs/apiboxes-create.js";
 import { apiboxesDelete } from "../funcs/apiboxes-delete.js";
-import { apiboxesGetModel } from "../funcs/apiboxes-get-model.js";
 import { apiboxesGet } from "../funcs/apiboxes-get.js";
 import { apiboxesListRecordCounts } from "../funcs/apiboxes-list-record-counts.js";
 import { apiboxesListRecords } from "../funcs/apiboxes-list-records.js";
@@ -102,23 +101,6 @@ export class Apiboxes extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.APIBox> {
     return unwrapAsync(apiboxesUpdate(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Get API Box model
-   *
-   * @remarks
-   * Returns the schema of a running API Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 apibox_stopped while the API Box is not running.
-   */
-  async getModel(
-    request: operations.GetApiboxModelRequest,
-    options?: RequestOptions,
-  ): Promise<models.BoxModel> {
-    return unwrapAsync(apiboxesGetModel(
       this,
       request,
       options,

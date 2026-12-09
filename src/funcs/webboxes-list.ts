@@ -109,6 +109,7 @@ async function $do(
     "cursor": payload?.cursor,
     "deleted": payload?.deleted,
     "limit": payload?.limit,
+    "metadata": payload?.metadata,
     "snapshot_id": payload?.snapshot_id,
     "status": payload?.status,
   }, { explode: false });
