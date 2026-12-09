@@ -6,13 +6,13 @@ import * as z from "zod/v4-mini";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import {
-  BoxModelRelation,
-  BoxModelRelation$inboundSchema,
-} from "./box-model-relation.js";
-import {
   BoxSnapshotModelEntity,
   BoxSnapshotModelEntity$inboundSchema,
 } from "./box-snapshot-model-entity.js";
+import {
+  BoxSnapshotModelRelation,
+  BoxSnapshotModelRelation$inboundSchema,
+} from "./box-snapshot-model-relation.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type BoxSnapshotModel = {
@@ -23,7 +23,7 @@ export type BoxSnapshotModel = {
   /**
    * The relations between the entities.
    */
-  relations: Array<BoxModelRelation>;
+  relations: Array<BoxSnapshotModelRelation>;
 };
 
 /** @internal */
@@ -32,7 +32,7 @@ export const BoxSnapshotModel$inboundSchema: z.ZodMiniType<
   unknown
 > = z.object({
   entities: z.array(BoxSnapshotModelEntity$inboundSchema),
-  relations: z.array(BoxModelRelation$inboundSchema),
+  relations: z.array(BoxSnapshotModelRelation$inboundSchema),
 });
 
 export function boxSnapshotModelFromJSON(

@@ -34,6 +34,10 @@ export type ListWebboxesRequest = {
    */
   snapshotId?: string | undefined;
   /**
+   * Only Web Boxes whose metadata contains this JSON object, for example {"team":"payments"}. A key matches when its value is equal; a nested object matches when it contains the given keys.
+   */
+  metadata?: string | undefined;
+  /**
    * Page size. Values below 1 use 50. Values above 200 use 200.
    */
   limit?: number | undefined;
@@ -60,6 +64,7 @@ export const ListWebboxesStatus$outboundSchema: z.ZodMiniEnum<
 export type ListWebboxesRequest$Outbound = {
   status?: string | undefined;
   snapshot_id?: string | undefined;
+  metadata?: string | undefined;
   limit: number;
   cursor?: string | undefined;
   deleted?: boolean | undefined;
@@ -73,6 +78,7 @@ export const ListWebboxesRequest$outboundSchema: z.ZodMiniType<
   z.object({
     status: z.optional(ListWebboxesStatus$outboundSchema),
     snapshotId: z.optional(z.string()),
+    metadata: z.optional(z.string()),
     limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
     deleted: z.optional(z.boolean()),

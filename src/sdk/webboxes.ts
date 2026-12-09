@@ -4,7 +4,6 @@
 
 import { webboxesCreate } from "../funcs/webboxes-create.js";
 import { webboxesDelete } from "../funcs/webboxes-delete.js";
-import { webboxesGetModel } from "../funcs/webboxes-get-model.js";
 import { webboxesGet } from "../funcs/webboxes-get.js";
 import { webboxesListRecordCounts } from "../funcs/webboxes-list-record-counts.js";
 import { webboxesListRecords } from "../funcs/webboxes-list-records.js";
@@ -102,23 +101,6 @@ export class Webboxes extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.WebBox> {
     return unwrapAsync(webboxesUpdate(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
-   * Get Web Box model
-   *
-   * @remarks
-   * Returns the schema of a running Web Box's data: its entities, each with its fields, key and record count, and the relations between them. It returns 409 webbox_stopped while the Web Box is not running.
-   */
-  async getModel(
-    request: operations.GetWebboxModelRequest,
-    options?: RequestOptions,
-  ): Promise<models.BoxModel> {
-    return unwrapAsync(webboxesGetModel(
       this,
       request,
       options,

@@ -9,7 +9,7 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
-export type BoxModelRelation = {
+export type BoxSnapshotModelRelation = {
   /**
    * The entity whose records refer to to_entity.
    */
@@ -25,8 +25,8 @@ export type BoxModelRelation = {
 };
 
 /** @internal */
-export const BoxModelRelation$inboundSchema: z.ZodMiniType<
-  BoxModelRelation,
+export const BoxSnapshotModelRelation$inboundSchema: z.ZodMiniType<
+  BoxSnapshotModelRelation,
   unknown
 > = z.pipe(
   z.object({
@@ -43,12 +43,12 @@ export const BoxModelRelation$inboundSchema: z.ZodMiniType<
   }),
 );
 
-export function boxModelRelationFromJSON(
+export function boxSnapshotModelRelationFromJSON(
   jsonString: string,
-): SafeParseResult<BoxModelRelation, SDKValidationError> {
+): SafeParseResult<BoxSnapshotModelRelation, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => BoxModelRelation$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'BoxModelRelation' from JSON`,
+    (x) => BoxSnapshotModelRelation$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'BoxSnapshotModelRelation' from JSON`,
   );
 }
