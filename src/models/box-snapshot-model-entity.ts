@@ -22,6 +22,10 @@ export type BoxSnapshotModelEntity = {
    */
   fields: Array<BoxSnapshotModelField>;
   /**
+   * Whether an import can write the entity's records: false where its build cannot write them back. Absent for a Snapshot whose build did not record it; build on the Snapshot to add it.
+   */
+  injectable?: boolean | undefined;
+  /**
    * The fields whose values identify a record, in order.
    */
   key: Array<string>;
@@ -38,6 +42,7 @@ export const BoxSnapshotModelEntity$inboundSchema: z.ZodMiniType<
 > = z.object({
   description: types.optional(types.string()),
   fields: z.array(BoxSnapshotModelField$inboundSchema),
+  injectable: types.optional(types.boolean()),
   key: z.array(types.string()),
   name: types.string(),
 });

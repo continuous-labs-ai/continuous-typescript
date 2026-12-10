@@ -157,6 +157,7 @@ run();
 * [get](docs/sdks/apiboxes/README.md#get) - Get API Box
 * [update](docs/sdks/apiboxes/README.md#update) - Update API Box
 * [listRecords](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
+* [importRecords](docs/sdks/apiboxes/README.md#importrecords) - Import API Box records
 * [listRecordCounts](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
 * [saveSnapshot](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
@@ -215,6 +216,7 @@ run();
 * [get](docs/sdks/webboxes/README.md#get) - Get Web Box
 * [update](docs/sdks/webboxes/README.md#update) - Update Web Box
 * [listRecords](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
+* [importRecords](docs/sdks/webboxes/README.md#importrecords) - Import Web Box records
 * [listRecordCounts](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
 * [saveSnapshot](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
 * [start](docs/sdks/webboxes/README.md#start) - Start Web Box
@@ -242,6 +244,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`apiboxesCreate`](docs/sdks/apiboxes/README.md#create) - Create API Box
 - [`apiboxesDelete`](docs/sdks/apiboxes/README.md#delete) - Delete API Box
 - [`apiboxesGet`](docs/sdks/apiboxes/README.md#get) - Get API Box
+- [`apiboxesImportRecords`](docs/sdks/apiboxes/README.md#importrecords) - Import API Box records
 - [`apiboxesList`](docs/sdks/apiboxes/README.md#list) - List API Boxes
 - [`apiboxesListRecordCounts`](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
 - [`apiboxesListRecords`](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
@@ -285,6 +288,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webboxesCreate`](docs/sdks/webboxes/README.md#create) - Create Web Box
 - [`webboxesDelete`](docs/sdks/webboxes/README.md#delete) - Delete Web Box
 - [`webboxesGet`](docs/sdks/webboxes/README.md#get) - Get Web Box
+- [`webboxesImportRecords`](docs/sdks/webboxes/README.md#importrecords) - Import Web Box records
 - [`webboxesList`](docs/sdks/webboxes/README.md#list) - List Web Boxes
 - [`webboxesListRecordCounts`](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
 - [`webboxesListRecords`](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
@@ -484,6 +488,7 @@ async function run() {
       if (error instanceof errors.APIError) {
         console.log(error.data$.code); // string
         console.log(error.data$.detail); // string
+        console.log(error.data$.records); // models.RecordsRefusal
         console.log(error.data$.validation); // models.SpecificationValidation
       }
     }

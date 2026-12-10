@@ -31,6 +31,8 @@ export * from "./get-mcpbox.js";
 export * from "./get-webbox-snapshot-model.js";
 export * from "./get-webbox-snapshot.js";
 export * from "./get-webbox.js";
+export * from "./import-apibox-records.js";
+export * from "./import-webbox-records.js";
 export * from "./list-apibox-record-counts.js";
 export * from "./list-apibox-records.js";
 export * from "./list-apibox-snapshots.js";

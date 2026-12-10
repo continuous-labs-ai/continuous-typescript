@@ -16,6 +16,7 @@ export type APIErrorData = {
    * Safe human-readable error detail.
    */
   detail: string;
+  records: models.RecordsRefusal | null;
   validation: models.SpecificationValidation | null;
 };
 
@@ -28,6 +29,7 @@ export class APIError extends ContinuousError {
    * Safe human-readable error detail.
    */
   detail: string;
+  records: models.RecordsRefusal | null;
   validation: models.SpecificationValidation | null;
 
   /** The original data that was passed to this error instance. */
@@ -44,6 +46,7 @@ export class APIError extends ContinuousError {
     this.data$ = err;
     this.code = err.code;
     this.detail = err.detail;
+    this.records = err.records;
     this.validation = err.validation;
 
     this.name = "APIError";
@@ -55,6 +58,7 @@ export const APIError$inboundSchema: z.ZodMiniType<APIError, unknown> = z.pipe(
   z.object({
     code: types.string(),
     detail: types.string(),
+    records: types.nullable(models.RecordsRefusal$inboundSchema),
     validation: types.nullable(models.SpecificationValidation$inboundSchema),
     request$: z.custom<Request>(x => x instanceof Request),
     response$: z.custom<Response>(x => x instanceof Response),

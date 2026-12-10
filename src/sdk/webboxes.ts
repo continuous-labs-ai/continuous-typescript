@@ -5,6 +5,7 @@
 import { webboxesCreate } from "../funcs/webboxes-create.js";
 import { webboxesDelete } from "../funcs/webboxes-delete.js";
 import { webboxesGet } from "../funcs/webboxes-get.js";
+import { webboxesImportRecords } from "../funcs/webboxes-import-records.js";
 import { webboxesListRecordCounts } from "../funcs/webboxes-list-record-counts.js";
 import { webboxesListRecords } from "../funcs/webboxes-list-records.js";
 import { webboxesListSteps } from "../funcs/webboxes-list-steps.js";
@@ -120,6 +121,23 @@ export class Webboxes extends ClientSDK {
     PageIterator<operations.ListWebboxRecordsResponse, { cursor: string }>
   > {
     return unwrapResultIterator(webboxesListRecords(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Import Web Box records
+   *
+   * @remarks
+   * Imports records into a running Web Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the Web Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. It returns 409 webbox_stopped while the Web Box is not running, 409 webbox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import, 409 webbox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the Web Box is served at its environment's edge.
+   */
+  async importRecords(
+    request: operations.ImportWebboxRecordsRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxRecordsImport> {
+    return unwrapAsync(webboxesImportRecords(
       this,
       request,
       options,

@@ -5,6 +5,7 @@
 import { apiboxesCreate } from "../funcs/apiboxes-create.js";
 import { apiboxesDelete } from "../funcs/apiboxes-delete.js";
 import { apiboxesGet } from "../funcs/apiboxes-get.js";
+import { apiboxesImportRecords } from "../funcs/apiboxes-import-records.js";
 import { apiboxesListRecordCounts } from "../funcs/apiboxes-list-record-counts.js";
 import { apiboxesListRecords } from "../funcs/apiboxes-list-records.js";
 import { apiboxesListSteps } from "../funcs/apiboxes-list-steps.js";
@@ -120,6 +121,23 @@ export class Apiboxes extends ClientSDK {
     PageIterator<operations.ListApiboxRecordsResponse, { cursor: string }>
   > {
     return unwrapResultIterator(apiboxesListRecords(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Import API Box records
+   *
+   * @remarks
+   * Imports records into a running API Box's model, as one step labelled Import records. Every record is checked against its Snapshot's model first: its fields and their types and allowed values, its key, and each relation, which names a record of the import or of the API Box. A refused record writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. An entity whose model marks it injectable false cannot be imported. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import, 409 apibox_customer_hosted when it is served at an edge that cannot import yet, such as one in its workspace's own cloud, and 413 payload_too_large for an import over 16 MiB while the API Box is served at its environment's edge.
+   */
+  async importRecords(
+    request: operations.ImportApiboxRecordsRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxRecordsImport> {
+    return unwrapAsync(apiboxesImportRecords(
       this,
       request,
       options,
