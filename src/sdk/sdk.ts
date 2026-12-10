@@ -5,6 +5,8 @@
 import { ClientSDK } from "../lib/sdks.js";
 import { ApiboxSnapshots } from "./apibox-snapshots.js";
 import { Apiboxes } from "./apiboxes.js";
+import { CloudboxSnapshots } from "./cloudbox-snapshots.js";
+import { Cloudboxes } from "./cloudboxes.js";
 import { Credentials } from "./credentials.js";
 import { McpboxSnapshots } from "./mcpbox-snapshots.js";
 import { Mcpboxes } from "./mcpboxes.js";
@@ -20,6 +22,16 @@ export class Continuous extends ClientSDK {
   private _apiboxSnapshots?: ApiboxSnapshots;
   get apiboxSnapshots(): ApiboxSnapshots {
     return (this._apiboxSnapshots ??= new ApiboxSnapshots(this._options));
+  }
+
+  private _cloudboxes?: Cloudboxes;
+  get cloudboxes(): Cloudboxes {
+    return (this._cloudboxes ??= new Cloudboxes(this._options));
+  }
+
+  private _cloudboxSnapshots?: CloudboxSnapshots;
+  get cloudboxSnapshots(): CloudboxSnapshots {
+    return (this._cloudboxSnapshots ??= new CloudboxSnapshots(this._options));
   }
 
   private _credentials?: Credentials;

@@ -14,7 +14,7 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 /**
  * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
  */
-export const Type = {
+export const BuildWaitingType = {
   LiveCredentials: "live_credentials",
   LiveRateLimit: "live_rate_limit",
   Unavailable: "unavailable",
@@ -24,7 +24,7 @@ export const Type = {
 /**
  * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
  */
-export type Type = OpenEnum<typeof Type>;
+export type BuildWaitingType = OpenEnum<typeof BuildWaitingType>;
 
 export type BuildWaiting = {
   /**
@@ -46,7 +46,7 @@ export type BuildWaiting = {
   /**
    * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
    */
-  type: Type;
+  type: BuildWaitingType;
   /**
    * One or two plain sentences for the requester on why the build waits and what to do, from the build's agent or the platform. Null for a wait from before builds wrote them, or one the agent reported without them. At most 4096 UTF-8 bytes.
    */
@@ -54,8 +54,10 @@ export type BuildWaiting = {
 };
 
 /** @internal */
-export const Type$inboundSchema: z.ZodMiniType<Type, unknown> = openEnums
-  .inboundSchema(Type);
+export const BuildWaitingType$inboundSchema: z.ZodMiniType<
+  BuildWaitingType,
+  unknown
+> = openEnums.inboundSchema(BuildWaitingType);
 
 /** @internal */
 export const BuildWaiting$inboundSchema: z.ZodMiniType<BuildWaiting, unknown> =
@@ -65,7 +67,7 @@ export const BuildWaiting$inboundSchema: z.ZodMiniType<BuildWaiting, unknown> =
       deadline: types.date(),
       reason: types.string(),
       since: types.date(),
-      type: Type$inboundSchema,
+      type: BuildWaitingType$inboundSchema,
       user_message: types.nullable(types.string()),
     }),
     z.transform((v) => {
