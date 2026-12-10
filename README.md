@@ -7,7 +7,7 @@ Speakeasy generates this SDK from the public Continuous API contract. The [API r
 <!-- Start Summary [summary] -->
 ## Summary
 
-Continuous API: Start API Boxes, Web Boxes and MCP Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
+Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -164,6 +164,25 @@ run();
 * [listSteps](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
 * [stop](docs/sdks/apiboxes/README.md#stop) - Stop API Box
 
+### [CloudboxSnapshots](docs/sdks/cloudboxsnapshots/README.md)
+
+* [list](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
+* [delete](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
+* [get](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
+* [update](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
+
+### [Cloudboxes](docs/sdks/cloudboxes/README.md)
+
+* [list](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
+* [create](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
+* [delete](docs/sdks/cloudboxes/README.md#delete) - Delete Cloud Box
+* [get](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
+* [update](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
+* [listPublicAddresses](docs/sdks/cloudboxes/README.md#listpublicaddresses) - List Cloud Box public addresses
+* [saveSnapshot](docs/sdks/cloudboxes/README.md#savesnapshot) - Save Cloud Box as Snapshot
+* [start](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
+* [stop](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
+
 ### [Credentials](docs/sdks/credentials/README.md)
 
 * [list](docs/sdks/credentials/README.md#list) - List credentials
@@ -263,6 +282,19 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`apiboxSnapshotsPause`](docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
 - [`apiboxSnapshotsResume`](docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
 - [`apiboxSnapshotsUpdate`](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
+- [`cloudboxesCreate`](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
+- [`cloudboxesDelete`](docs/sdks/cloudboxes/README.md#delete) - Delete Cloud Box
+- [`cloudboxesGet`](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
+- [`cloudboxesList`](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
+- [`cloudboxesListPublicAddresses`](docs/sdks/cloudboxes/README.md#listpublicaddresses) - List Cloud Box public addresses
+- [`cloudboxesSaveSnapshot`](docs/sdks/cloudboxes/README.md#savesnapshot) - Save Cloud Box as Snapshot
+- [`cloudboxesStart`](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
+- [`cloudboxesStop`](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
+- [`cloudboxesUpdate`](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
+- [`cloudboxSnapshotsDelete`](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
+- [`cloudboxSnapshotsGet`](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
+- [`cloudboxSnapshotsList`](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
+- [`cloudboxSnapshotsUpdate`](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
 - [`credentialsCreate`](docs/sdks/credentials/README.md#create) - Create credential
 - [`credentialsDelete`](docs/sdks/credentials/README.md#delete) - Delete credential
 - [`credentialsGet`](docs/sdks/credentials/README.md#get) - Get credential
