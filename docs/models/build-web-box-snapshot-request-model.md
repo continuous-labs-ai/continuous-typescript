@@ -7,11 +7,11 @@ Model that builds and reviews the Snapshot. Omission means combined without pare
 ```typescript
 import { BuildWebBoxSnapshotRequestModel } from "@continuous-labs/sdk/models";
 
-let value: BuildWebBoxSnapshotRequestModel = "gpt-6-astra";
+let value: BuildWebBoxSnapshotRequestModel = "gpt-6.2-astra";
 ```
 
 ## Values
 
 ```typescript
-"gpt-6-astra" | "gpt-6.1-sol" | "claude-opus-5-5" | "claude-fable-5-2" | "combined"
+"gpt-6.2-astra" | "gpt-6.2-sol" | "claude-opus-5-5" | "claude-fable-5-2" | "combined"
 ```
