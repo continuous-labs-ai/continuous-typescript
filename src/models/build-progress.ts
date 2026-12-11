@@ -21,8 +21,8 @@ import {
  * The model the builder and reviewer run on, or combined, which currently runs as claude-opus-5-5.
  */
 export const BuildProgressModel = {
-  Gpt6Astra: "gpt-6-astra",
-  Gpt61Sol: "gpt-6.1-sol",
+  Gpt62Astra: "gpt-6.2-astra",
+  Gpt62Sol: "gpt-6.2-sol",
   ClaudeOpus55: "claude-opus-5-5",
   ClaudeFable52: "claude-fable-5-2",
   Combined: "combined",

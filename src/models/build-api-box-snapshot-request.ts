@@ -10,8 +10,8 @@ import { ClosedEnum } from "../types/enums.js";
  * Model that builds and reviews the Snapshot. Omission means combined without parent_id and the parent's model with it. Its provider is derived from the model. combined currently builds, reviews, and runs QA exactly as claude-opus-5-5 does.
  */
 export const BuildAPIBoxSnapshotRequestModel = {
-  Gpt6Astra: "gpt-6-astra",
-  Gpt61Sol: "gpt-6.1-sol",
+  Gpt62Astra: "gpt-6.2-astra",
+  Gpt62Sol: "gpt-6.2-sol",
   ClaudeOpus55: "claude-opus-5-5",
   ClaudeFable52: "claude-fable-5-2",
   Combined: "combined",
