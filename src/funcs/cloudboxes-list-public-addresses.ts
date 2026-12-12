@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * List Cloud Box public addresses
  *
  * @remarks
- * Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists its source Snapshot's; they answer once it is started.
+ * Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists those it had when it stopped; they answer once it is started.
  */
 export function cloudboxesListPublicAddresses(
   client: ContinuousCore,

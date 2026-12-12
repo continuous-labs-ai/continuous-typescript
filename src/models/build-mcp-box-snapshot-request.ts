@@ -49,7 +49,9 @@ export type BuildMCPBoxSnapshotRequest = {
    */
   parentId?: string | undefined;
   /**
-   * Review rounds, from 1 to 10. Omission means 1, with or without parent_id. Each round is a review and a repair of its findings, by the same builder and reviewer. The rounds stop early when the reviewer reports no findings.
+   * Deprecated and ignored: every build runs one review. Accepted, from 1 to 10, so older clients keep working.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   reviewRounds?: number | undefined;
   /**

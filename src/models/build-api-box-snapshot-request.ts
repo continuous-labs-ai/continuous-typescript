@@ -40,7 +40,7 @@ export type BuildAPIBoxSnapshotRequestSpecKind = ClosedEnum<
 
 export type BuildAPIBoxSnapshotRequest = {
   /**
-   * At most one workspace credential, of a real system QA and the builder can call to compare the build with it. A build with a credential runs QA after its review rounds. It must belong to the workspace and have a base_url. QA may create test objects in the live system and delete them or, where the API cannot, leave them in a final state; otherwise the builder sends only reads. Use a sandbox or test account.
+   * At most one workspace credential, of a real system QA and the builder can call to compare the build with it. A build with a credential runs QA after its review. It must belong to the workspace and have a base_url. QA may create test objects in the live system and delete them or, where the API cannot, leave them in a final state; otherwise the builder sends only reads. Use a sandbox or test account.
    */
   credentialIds?: Array<string> | undefined;
   /**
@@ -64,7 +64,9 @@ export type BuildAPIBoxSnapshotRequest = {
    */
   parentId?: string | undefined;
   /**
-   * Review rounds, from 1 to 10. Omission means 1, with or without parent_id. Each round is a review and a repair of its findings, by the same builder and reviewer. The rounds stop early when the reviewer reports no findings.
+   * Deprecated and ignored: every build runs one review. Accepted, from 1 to 10, so older clients keep working.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   reviewRounds?: number | undefined;
   /**
