@@ -39,7 +39,7 @@ export const Reference = {
 export type Reference = OpenEnum<typeof Reference>;
 
 /**
- * catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
+ * catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from a Web Box. A clone keeps the source of the Snapshot it copies.
  */
 export const WebBoxSnapshotSource = {
   Catalog: "catalog",
@@ -47,7 +47,7 @@ export const WebBoxSnapshotSource = {
   Box: "box",
 } as const;
 /**
- * catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
+ * catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from a Web Box. A clone keeps the source of the Snapshot it copies.
  */
 export type WebBoxSnapshotSource = OpenEnum<typeof WebBoxSnapshotSource>;
 
@@ -82,7 +82,7 @@ export type WebBoxSnapshotStatus = OpenEnum<typeof WebBoxSnapshotStatus>;
 
 export type WebBoxSnapshot = {
   /**
-   * The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, the account every page is served as, which no header selects. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read.
+   * The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor, until an import of records into the Box names another with actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, which no header selects: the account every page is served as, until an import of records into the Web Box names another with actor. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read.
    */
   actors: Array<Actor>;
   /**
@@ -143,7 +143,7 @@ export type WebBoxSnapshot = {
    */
   research: BuildResearch | null;
   /**
-   * catalog for a Snapshot Continuous publishes, build for one built or cloned into the workspace, box for one saved from a Web Box.
+   * catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from a Web Box. A clone keeps the source of the Snapshot it copies.
    */
   source: WebBoxSnapshotSource;
   /**

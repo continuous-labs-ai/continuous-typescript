@@ -48,7 +48,7 @@ export type GetCloudBoxResponseType = OpenEnum<typeof GetCloudBoxResponseType>;
 
 export type GetCloudBoxResponse = {
   /**
-   * How to reach the Cloud Box with its credential, as environment variables ready to export, or null when it has no credential.
+   * How to reach the Cloud Box with its credential, as environment variables ready to export, or null when it has no credential. Start returns null also when it could not read it; read the Cloud Box to get it.
    */
   connection: CloudBoxConnection | null;
   /**

@@ -93,7 +93,7 @@ run();
 
 ## create
 
-Creates a Cloud Box from a ready Snapshot and returns it starting; read it until it is running. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box that cannot start shows why in error; start it again.
+Creates a Cloud Box from a ready Snapshot and returns it once it is running, with its connection. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box still starting after about a minute answers 409 cloudbox_starting and goes on starting; send the same create with the same Idempotency-Key to wait for it again. A Cloud Box that fails to start is deleted, and the create answers 409 cloudbox_start_failed, as does the same create sent again with the same Idempotency-Key; create it again with a new key.
 
 ### Example Usage
 
@@ -407,7 +407,7 @@ run();
 
 ## listPublicAddresses
 
-Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists its source Snapshot's; they answer once it is started.
+Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, as AWS gives one a public DNS name. A stopped Cloud Box lists those it had when it stopped; they answer once it is started.
 
 ### Example Usage
 
@@ -557,7 +557,7 @@ run();
 
 ## start
 
-Restores a stopped Cloud Box from its saved state and returns it starting. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
+Restores a stopped Cloud Box from its saved state and returns it starting, with its connection. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
 
 ### Example Usage
 
@@ -620,7 +620,7 @@ run();
 
 ### Response
 
-**Promise\<[models.CloudBox](../../models/cloud-box.md)\>**
+**Promise\<[models.GetCloudBoxResponse](../../models/get-cloud-box-response.md)\>**
 
 ### Errors
 

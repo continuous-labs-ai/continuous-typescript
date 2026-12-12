@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * Create Cloud Box
  *
  * @remarks
- * Creates a Cloud Box from a ready Snapshot and returns it starting; read it until it is running. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box that cannot start shows why in error; start it again.
+ * Creates a Cloud Box from a ready Snapshot and returns it once it is running, with its connection. From a saved Snapshot it restores what the Snapshot captured. A Cloud Box still starting after about a minute answers 409 cloudbox_starting and goes on starting; send the same create with the same Idempotency-Key to wait for it again. A Cloud Box that fails to start is deleted, and the create answers 409 cloudbox_start_failed, as does the same create sent again with the same Idempotency-Key; create it again with a new key.
  */
 export function cloudboxesCreate(
   client: ContinuousCore,

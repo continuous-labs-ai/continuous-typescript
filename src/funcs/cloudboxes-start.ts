@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * Start Cloud Box
  *
  * @remarks
- * Restores a stopped Cloud Box from its saved state and returns it starting. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
+ * Restores a stopped Cloud Box from its saved state and returns it starting, with its connection. Read a starting Cloud Box until it is running; one that cannot be restored is stopped again with error set. A workspace at its limit of running Cloud Boxes returns 429 box_quota_exceeded. A running, starting or stopping Cloud Box returns 409 cloudbox_not_stopped.
  */
 export function cloudboxesStart(
   client: ContinuousCore,
@@ -40,7 +40,7 @@ export function cloudboxesStart(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.CloudBox,
+    models.GetCloudBoxResponse,
     | errors.APIError
     | ContinuousError
     | ResponseValidationError
@@ -66,7 +66,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.CloudBox,
+      models.GetCloudBoxResponse,
       | errors.APIError
       | ContinuousError
       | ResponseValidationError
@@ -154,7 +154,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.CloudBox,
+    models.GetCloudBoxResponse,
     | errors.APIError
     | ContinuousError
     | ResponseValidationError
@@ -165,7 +165,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(202, models.CloudBox$inboundSchema),
+    M.json(202, models.GetCloudBoxResponse$inboundSchema),
     M.jsonErr([401, 404, 409, 429], errors.APIError$inboundSchema, {
       ctype: "application/problem+json",
     }),

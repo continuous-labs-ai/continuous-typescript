@@ -5,11 +5,20 @@
 import * as z from "zod/v4-mini";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import * as types from "../types/primitives.js";
+import {
+  CloudBoxConnection,
+  CloudBoxConnection$inboundSchema,
+} from "./cloud-box-connection.js";
 import { CloudBox, CloudBox$inboundSchema } from "./cloud-box.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type CreateCloudBoxResponse = {
   cloudbox: CloudBox;
+  /**
+   * How to reach the Cloud Box with its credential, as environment variables ready to export. Null when it has no credential, or when it could not be read; read the Cloud Box to get it.
+   */
+  connection: CloudBoxConnection | null;
 };
 
 /** @internal */
@@ -18,6 +27,7 @@ export const CreateCloudBoxResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.object({
   cloudbox: CloudBox$inboundSchema,
+  connection: types.nullable(CloudBoxConnection$inboundSchema),
 });
 
 export function createCloudBoxResponseFromJSON(

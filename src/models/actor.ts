@@ -10,7 +10,7 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type Actor = {
   /**
-   * Whether a request without the header acts as this caller.
+   * Whether this caller is the build's default: the one a request without the header acts as, until an import of records names another with actor.
    */
   default: boolean;
   /**
