@@ -15,6 +15,10 @@ export type BoxSnapshotModelField = {
    */
   allowedValues?: Array<string> | undefined;
   /**
+   * True where the Box computes the field's value, such as a URL, a slug or a count: its build found that a record given another value does not keep it, so an import's record leaves it out, or gives the value the Box computes where the field is required. Absent otherwise, and for a Snapshot whose build did not record it; build on the Snapshot to add it.
+   */
+  computed?: boolean | undefined;
+  /**
    * The first 500 characters of the field's description in the service's contract, or the build's for an entity the contract does not list. Absent when neither states one.
    */
   description?: string | undefined;
@@ -47,6 +51,7 @@ export const BoxSnapshotModelField$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     allowed_values: types.optional(z.array(types.string())),
+    computed: types.optional(types.boolean()),
     description: types.optional(types.string()),
     format: types.optional(types.string()),
     name: types.string(),
