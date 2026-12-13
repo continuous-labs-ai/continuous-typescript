@@ -11,6 +11,7 @@ Start Web Boxes from Web Box Snapshots. Each Web Box serves its Snapshot's web a
 * [delete](#delete) - Delete Web Box
 * [get](#get) - Get Web Box
 * [update](#update) - Update Web Box
+* [importFiles](#importfiles) - Import Web Box files
 * [listRecords](#listrecords) - List Web Box records
 * [importRecords](#importrecords) - Import Web Box records
 * [listRecordCounts](#listrecordcounts) - List Web Box record counts
@@ -402,6 +403,87 @@ run();
 | errors.APIError                   | 500, 503                          | application/problem+json          |
 | errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
 
+## importFiles
+
+Stores files on a running Web Box's disk, outside its records, all or none. Import the files first, then records whose file fields name them by ref; an import of records that names a file the Web Box does not hold is refused at that record. A file whose content does not have its sha256 writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. It returns 409 webbox_stopped while the Web Box is not running, 409 webbox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import files, 409 webbox_customer_hosted when it is served at an edge that cannot import files yet, 409 files_unavailable when the Web Box keeps no files, such as one started before its environment could keep them, 409 files_limit when the files are over the Web Box's limits, and 413 payload_too_large for a request over 16 MiB.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="import-webbox-files" method="post" path="/v1/webbox/{id}/files" example="bad_request_body" -->
+```typescript
+import { Continuous } from "@continuous-labs/sdk";
+
+const continuous = new Continuous({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const result = await continuous.webboxes.importFiles({
+    id: "<id>",
+    body: {
+      files: [],
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { ContinuousCore } from "@continuous-labs/sdk/core.js";
+import { webboxesImportFiles } from "@continuous-labs/sdk/funcs/webboxes-import-files.js";
+
+// Use `ContinuousCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const continuous = new ContinuousCore({
+  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+});
+
+async function run() {
+  const res = await webboxesImportFiles(continuous, {
+    id: "<id>",
+    body: {
+      files: [],
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("webboxesImportFiles failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.ImportWebboxFilesRequest](../../models/operations/import-webbox-files-request.md)                                                                                  | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.BoxFilesImport](../../models/box-files-import.md)\>**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 422 | application/problem+json               |
+| errors.APIError                        | 500, 503                               | application/problem+json               |
+| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+
 ## listRecords
 
 Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 webbox_stopped while the Web Box is not running, and 409 webbox_rebuild_required when its Snapshot was built before the data model.
@@ -645,7 +727,7 @@ run();
 
 ## saveSnapshot
 
-Saves a running Web Box's app and current state as a Web Box Snapshot, ready when the response returns. The Web Box keeps running, and a paused one is woken. Web Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the Web Box. A starting Web Box returns 409 webbox_starting; a stopping or stopped one returns 409 webbox_stopped; one whose runtime cannot save its state returns 409 webbox_rebuild_required. A Web Box that fronts an API Box saves a pair, both ready or neither: a new API Box Snapshot with the API Box's current state, and the Web Box Snapshot, whose apibox_snapshot_id names it. The API Box must be running: a starting one returns 409 apibox_starting, and a stopping or stopped one 409 apibox_stopped. A Web Box created from the Web Box Snapshot starts with the saved state.
+Saves a running Web Box's app, and its state when the save starts, as a Web Box Snapshot. The Web Box keeps running and serving while its state freezes, and a paused one is woken. The response returns the Snapshot ready when the save finishes within about 20 seconds, else building; get the Snapshot until it is ready or failed. A failed save has the error code save_failed, or state_too_large for a state over the 1 GiB state limit. Web Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the Web Box. A starting Web Box returns 409 webbox_starting; a stopping or stopped one returns 409 webbox_stopped; one whose runtime cannot save its state returns 409 webbox_rebuild_required; one whose state another save is freezing returns 409 webbox_save_in_progress. A Web Box that fronts an API Box saves a pair, both ready or neither: a new API Box Snapshot with the API Box's state when the save starts, and the Web Box Snapshot, whose apibox_snapshot_id names it. The API Box must be running: a starting one returns 409 apibox_starting, and a stopping or stopped one 409 apibox_stopped. A Web Box created from the Web Box Snapshot starts with the saved state.
 
 ### Example Usage
 

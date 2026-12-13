@@ -16,7 +16,7 @@ import {
 } from "./specification-validation.js";
 
 /**
- * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days.
+ * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
  */
 export const BuildErrorCode = {
   BuildFailed: "build_failed",
@@ -24,9 +24,11 @@ export const BuildErrorCode = {
   SpecificationValidationFailed: "specification_validation_failed",
   LiveCredentialRejected: "live_credential_rejected",
   LiveRateLimited: "live_rate_limited",
+  SaveFailed: "save_failed",
+  StateTooLarge: "state_too_large",
 } as const;
 /**
- * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days.
+ * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
  */
 export type BuildErrorCode = OpenEnum<typeof BuildErrorCode>;
 
@@ -51,7 +53,7 @@ export type BuildError = {
    */
   agentMessage: string | null;
   /**
-   * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days.
+   * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
    */
   code: BuildErrorCode;
   /**

@@ -5,6 +5,7 @@
 import { webboxesCreate } from "../funcs/webboxes-create.js";
 import { webboxesDelete } from "../funcs/webboxes-delete.js";
 import { webboxesGet } from "../funcs/webboxes-get.js";
+import { webboxesImportFiles } from "../funcs/webboxes-import-files.js";
 import { webboxesImportRecords } from "../funcs/webboxes-import-records.js";
 import { webboxesListRecordCounts } from "../funcs/webboxes-list-record-counts.js";
 import { webboxesListRecords } from "../funcs/webboxes-list-records.js";
@@ -109,6 +110,23 @@ export class Webboxes extends ClientSDK {
   }
 
   /**
+   * Import Web Box files
+   *
+   * @remarks
+   * Stores files on a running Web Box's disk, outside its records, all or none. Import the files first, then records whose file fields name them by ref; an import of records that names a file the Web Box does not hold is refused at that record. A file whose content does not have its sha256 writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. It returns 409 webbox_stopped while the Web Box is not running, 409 webbox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import files, 409 webbox_customer_hosted when it is served at an edge that cannot import files yet, 409 files_unavailable when the Web Box keeps no files, such as one started before its environment could keep them, 409 files_limit when the files are over the Web Box's limits, and 413 payload_too_large for a request over 16 MiB.
+   */
+  async importFiles(
+    request: operations.ImportWebboxFilesRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxFilesImport> {
+    return unwrapAsync(webboxesImportFiles(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List Web Box records
    *
    * @remarks
@@ -165,7 +183,7 @@ export class Webboxes extends ClientSDK {
    * Save Web Box as Snapshot
    *
    * @remarks
-   * Saves a running Web Box's app and current state as a Web Box Snapshot, ready when the response returns. The Web Box keeps running, and a paused one is woken. Web Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the Web Box. A starting Web Box returns 409 webbox_starting; a stopping or stopped one returns 409 webbox_stopped; one whose runtime cannot save its state returns 409 webbox_rebuild_required. A Web Box that fronts an API Box saves a pair, both ready or neither: a new API Box Snapshot with the API Box's current state, and the Web Box Snapshot, whose apibox_snapshot_id names it. The API Box must be running: a starting one returns 409 apibox_starting, and a stopping or stopped one 409 apibox_stopped. A Web Box created from the Web Box Snapshot starts with the saved state.
+   * Saves a running Web Box's app, and its state when the save starts, as a Web Box Snapshot. The Web Box keeps running and serving while its state freezes, and a paused one is woken. The response returns the Snapshot ready when the save finishes within about 20 seconds, else building; get the Snapshot until it is ready or failed. A failed save has the error code save_failed, or state_too_large for a state over the 1 GiB state limit. Web Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the Web Box. A starting Web Box returns 409 webbox_starting; a stopping or stopped one returns 409 webbox_stopped; one whose runtime cannot save its state returns 409 webbox_rebuild_required; one whose state another save is freezing returns 409 webbox_save_in_progress. A Web Box that fronts an API Box saves a pair, both ready or neither: a new API Box Snapshot with the API Box's state when the save starts, and the Web Box Snapshot, whose apibox_snapshot_id names it. The API Box must be running: a starting one returns 409 apibox_starting, and a stopping or stopped one 409 apibox_stopped. A Web Box created from the Web Box Snapshot starts with the saved state.
    */
   async saveSnapshot(
     request: operations.SaveWebboxSnapshotRequest,

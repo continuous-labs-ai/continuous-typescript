@@ -5,6 +5,7 @@
 import { apiboxesCreate } from "../funcs/apiboxes-create.js";
 import { apiboxesDelete } from "../funcs/apiboxes-delete.js";
 import { apiboxesGet } from "../funcs/apiboxes-get.js";
+import { apiboxesImportFiles } from "../funcs/apiboxes-import-files.js";
 import { apiboxesImportRecords } from "../funcs/apiboxes-import-records.js";
 import { apiboxesListRecordCounts } from "../funcs/apiboxes-list-record-counts.js";
 import { apiboxesListRecords } from "../funcs/apiboxes-list-records.js";
@@ -109,6 +110,23 @@ export class Apiboxes extends ClientSDK {
   }
 
   /**
+   * Import API Box files
+   *
+   * @remarks
+   * Stores files on a running API Box's disk, outside its records, all or none. Import the files first, then records whose file fields name them by ref; an import of records that names a file the API Box does not hold is refused at that record. A file whose content does not have its sha256 writes nothing and returns 422 validation with each problem by JSON pointer in records.issues. It returns 409 apibox_stopped while the API Box is not running, 409 apibox_rebuild_required when its Snapshot was built before the data model or its runtime cannot import files, 409 apibox_customer_hosted when it is served at an edge that cannot import files yet, 409 files_unavailable when the API Box keeps no files, such as one started before its environment could keep them, 409 files_limit when the files are over the API Box's limits, and 413 payload_too_large for a request over 16 MiB.
+   */
+  async importFiles(
+    request: operations.ImportApiboxFilesRequest,
+    options?: RequestOptions,
+  ): Promise<models.BoxFilesImport> {
+    return unwrapAsync(apiboxesImportFiles(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * List API Box records
    *
    * @remarks
@@ -165,7 +183,7 @@ export class Apiboxes extends ClientSDK {
    * Save API Box as Snapshot
    *
    * @remarks
-   * Saves a running API Box's service and current state as an API Box Snapshot, ready when the response returns. The API Box keeps running, and a paused one is woken. API Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the API Box. A starting API Box returns 409 apibox_starting; a stopping or stopped one returns 409 apibox_stopped; one whose runtime cannot save its state returns 409 apibox_rebuild_required.
+   * Saves a running API Box's service, and its state when the save starts, as an API Box Snapshot. The API Box keeps running and serving while its state freezes, and a paused one is woken. The response returns the Snapshot ready when the save finishes within about 20 seconds, else building; get the Snapshot until it is ready or failed. A failed save has the error code save_failed, or state_too_large for a state over the 1 GiB state limit. API Boxes created from the Snapshot start with the saved state instead of a new workspace, so they refuse include_sample_data. The Snapshot outlives the API Box. A starting API Box returns 409 apibox_starting; a stopping or stopped one returns 409 apibox_stopped; one whose runtime cannot save its state returns 409 apibox_rebuild_required; one whose state another save is freezing returns 409 apibox_save_in_progress.
    */
   async saveSnapshot(
     request: operations.SaveApiboxSnapshotRequest,

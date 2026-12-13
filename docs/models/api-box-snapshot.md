@@ -52,7 +52,7 @@ let value: APIBoxSnapshot = {
   ],
   error: {
     agentMessage: "<value>",
-    code: "build_canceled",
+    code: "specification_validation_failed",
     detail: "<value>",
     reason: "canceled",
     userMessage: "<value>",

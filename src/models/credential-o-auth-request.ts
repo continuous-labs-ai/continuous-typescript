@@ -27,6 +27,10 @@ export type CredentialOAuthRequest = {
    */
   privateKey?: string | undefined;
   /**
+   * The refresh token the person's consent gave. The API uses the refresh_token grant and never returns it. Only with client_secret, and without scope.
+   */
+  refreshToken?: string | undefined;
+  /**
    * Space-separated scopes to request. A private_key_jwt client sends them in its assertion's scope claim, as NetSuite reads them.
    */
   scope?: string | undefined;
@@ -43,6 +47,7 @@ export type CredentialOAuthRequest$Outbound = {
   client_secret?: string | undefined;
   key_id?: string | undefined;
   private_key?: string | undefined;
+  refresh_token?: string | undefined;
   scope?: string | undefined;
   token_url: string;
 };
@@ -58,6 +63,7 @@ export const CredentialOAuthRequest$outboundSchema: z.ZodMiniType<
     clientSecret: z.optional(z.string()),
     keyId: z.optional(z.string()),
     privateKey: z.optional(z.string()),
+    refreshToken: z.optional(z.string()),
     scope: z.optional(z.string()),
     tokenUrl: z.string(),
   }),
@@ -67,6 +73,7 @@ export const CredentialOAuthRequest$outboundSchema: z.ZodMiniType<
       clientSecret: "client_secret",
       keyId: "key_id",
       privateKey: "private_key",
+      refreshToken: "refresh_token",
       tokenUrl: "token_url",
     });
   }),

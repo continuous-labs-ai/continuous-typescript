@@ -23,6 +23,18 @@ export const AuthMethod = {
  */
 export type AuthMethod = OpenEnum<typeof AuthMethod>;
 
+/**
+ * How the API gets each access token: client_credentials, or refresh_token, with the refresh token a person's consent gave.
+ */
+export const GrantType = {
+  ClientCredentials: "client_credentials",
+  RefreshToken: "refresh_token",
+} as const;
+/**
+ * How the API gets each access token: client_credentials, or refresh_token, with the refresh token a person's consent gave.
+ */
+export type GrantType = OpenEnum<typeof GrantType>;
+
 export type CredentialOAuth = {
   /**
    * The JWS algorithm of a private_key_jwt client's assertion, or empty.
@@ -37,11 +49,15 @@ export type CredentialOAuth = {
    */
   clientId: string;
   /**
+   * How the API gets each access token: client_credentials, or refresh_token, with the refresh token a person's consent gave.
+   */
+  grantType: GrantType;
+  /**
    * The kid of a private_key_jwt client's key, such as a NetSuite certificate ID, or empty.
    */
   keyId: string;
   /**
-   * The space-separated scopes the token is requested with, or empty for the client's default.
+   * The space-separated scopes the token is requested with, or empty for the client's default. Empty with refresh_token, whose token carries the scopes the person granted.
    */
   scope: string;
   /**
@@ -55,6 +71,10 @@ export const AuthMethod$inboundSchema: z.ZodMiniType<AuthMethod, unknown> =
   openEnums.inboundSchema(AuthMethod);
 
 /** @internal */
+export const GrantType$inboundSchema: z.ZodMiniType<GrantType, unknown> =
+  openEnums.inboundSchema(GrantType);
+
+/** @internal */
 export const CredentialOAuth$inboundSchema: z.ZodMiniType<
   CredentialOAuth,
   unknown
@@ -63,6 +83,7 @@ export const CredentialOAuth$inboundSchema: z.ZodMiniType<
     algorithm: types.string(),
     auth_method: AuthMethod$inboundSchema,
     client_id: types.string(),
+    grant_type: GrantType$inboundSchema,
     key_id: types.string(),
     scope: types.string(),
     token_url: types.string(),
@@ -71,6 +92,7 @@ export const CredentialOAuth$inboundSchema: z.ZodMiniType<
     return remap$(v, {
       "auth_method": "authMethod",
       "client_id": "clientId",
+      "grant_type": "grantType",
       "key_id": "keyId",
       "token_url": "tokenUrl",
     });
