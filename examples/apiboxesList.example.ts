@@ -18,7 +18,9 @@ const continuous = new Continuous({
 });
 
 async function main() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiboxes.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);
