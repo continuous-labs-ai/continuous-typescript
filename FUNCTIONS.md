@@ -29,7 +29,9 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await apiboxesList(continuous, {});
+  const res = await apiboxesList(continuous, {
+    limit: 50,
+  });
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {

@@ -37,7 +37,7 @@ export type ListApiboxRecordsRequest$Outbound = {
   id: string;
   entity: string;
   cursor?: string | undefined;
-  limit: number;
+  limit?: number | undefined;
 };
 
 /** @internal */
@@ -48,7 +48,7 @@ export const ListApiboxRecordsRequest$outboundSchema: z.ZodMiniType<
   id: z.string(),
   entity: z.string(),
   cursor: z.optional(z.string()),
-  limit: z._default(z.int(), 50),
+  limit: z.optional(z.int()),
 });
 
 export function listApiboxRecordsRequestToJSON(

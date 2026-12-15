@@ -82,7 +82,7 @@ export const ListWebboxSnapshotsSource$outboundSchema: z.ZodMiniEnum<
 /** @internal */
 export type ListWebboxSnapshotsRequest$Outbound = {
   status?: string | undefined;
-  limit: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
   source?: string | undefined;
   source_box_id?: string | undefined;
@@ -95,7 +95,7 @@ export const ListWebboxSnapshotsRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     status: z.optional(ListWebboxSnapshotsStatus$outboundSchema),
-    limit: z._default(z.int(), 50),
+    limit: z.optional(z.int()),
     cursor: z.optional(z.string()),
     source: z.optional(ListWebboxSnapshotsSource$outboundSchema),
     sourceBoxId: z.optional(z.string()),
