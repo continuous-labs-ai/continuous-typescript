@@ -65,7 +65,7 @@ export type ListApiboxesRequest$Outbound = {
   status?: string | undefined;
   snapshot_id?: string | undefined;
   metadata?: string | undefined;
-  limit?: number | undefined;
+  limit: number;
   cursor?: string | undefined;
   deleted?: boolean | undefined;
 };
@@ -79,7 +79,7 @@ export const ListApiboxesRequest$outboundSchema: z.ZodMiniType<
     status: z.optional(ListApiboxesStatus$outboundSchema),
     snapshotId: z.optional(z.string()),
     metadata: z.optional(z.string()),
-    limit: z.optional(z.int()),
+    limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
     deleted: z.optional(z.boolean()),
   }),

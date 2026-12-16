@@ -68,7 +68,7 @@ export type ListCloudboxesRequest$Outbound = {
   snapshot_id?: string | undefined;
   metadata?: string | undefined;
   deleted?: boolean | undefined;
-  limit?: number | undefined;
+  limit: number;
   cursor?: string | undefined;
 };
 
@@ -82,7 +82,7 @@ export const ListCloudboxesRequest$outboundSchema: z.ZodMiniType<
     snapshotId: z.optional(z.string()),
     metadata: z.optional(z.string()),
     deleted: z.optional(z.boolean()),
-    limit: z.optional(z.int()),
+    limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
   }),
   z.transform((v) => {
