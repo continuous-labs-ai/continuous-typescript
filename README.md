@@ -86,9 +86,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -120,9 +118,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -371,9 +367,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -435,9 +429,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  }, {
+  const result = await continuous.apiboxes.list({}, {
     retries: {
       strategy: "backoff",
       backoff: {
@@ -478,9 +470,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -517,9 +507,7 @@ const continuous = new Continuous({
 
 async function run() {
   try {
-    const result = await continuous.apiboxes.list({
-      limit: 50,
-    });
+    const result = await continuous.apiboxes.list({});
 
     for await (const page of result) {
       console.log(page);
@@ -585,9 +573,7 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({
-    limit: 50,
-  });
+  const result = await continuous.apiboxes.list({});
 
   for await (const page of result) {
     console.log(page);
