@@ -63,7 +63,7 @@ export type ListCloudBoxSnapshotsRequest$Outbound = {
   source?: string | undefined;
   source_box_id?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
-  limit: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
 };
 
@@ -76,7 +76,7 @@ export const ListCloudBoxSnapshotsRequest$outboundSchema: z.ZodMiniType<
     source: z.optional(ListCloudBoxSnapshotsSource$outboundSchema),
     sourceBoxId: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
-    limit: z._default(z.int(), 50),
+    limit: z.optional(z.int()),
     cursor: z.optional(z.string()),
   }),
   z.transform((v) => {

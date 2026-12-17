@@ -39,7 +39,7 @@ export type WebBoxBuildRequest$Outbound = {
   instructions?: string | undefined;
   name?: string | undefined;
   parent_snapshot_id?: string | undefined;
-  timeout_seconds: number;
+  timeout_seconds?: number | undefined;
 };
 
 /** @internal */
@@ -53,7 +53,7 @@ export const WebBoxBuildRequest$outboundSchema: z.ZodMiniType<
     instructions: z.optional(z.string()),
     name: z.optional(z.string()),
     parentSnapshotId: z.optional(z.string()),
-    timeoutSeconds: z._default(z.int(), 43200),
+    timeoutSeconds: z.optional(z.int()),
   }),
   z.transform((v) => {
     return remap$(v, {

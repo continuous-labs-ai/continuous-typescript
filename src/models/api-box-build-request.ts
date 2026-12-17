@@ -67,7 +67,7 @@ export type APIBoxBuildRequest$Outbound = {
   name?: string | undefined;
   parent_snapshot_id?: string | undefined;
   spec_kind?: string | undefined;
-  timeout_seconds: number;
+  timeout_seconds?: number | undefined;
 };
 
 /** @internal */
@@ -82,7 +82,7 @@ export const APIBoxBuildRequest$outboundSchema: z.ZodMiniType<
     name: z.optional(z.string()),
     parentSnapshotId: z.optional(z.string()),
     specKind: z.optional(APIBoxBuildRequestSpecKind$outboundSchema),
-    timeoutSeconds: z._default(z.int(), 43200),
+    timeoutSeconds: z.optional(z.int()),
   }),
   z.transform((v) => {
     return remap$(v, {

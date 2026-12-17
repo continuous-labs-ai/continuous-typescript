@@ -35,7 +35,9 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiBoxes.list({});
+  const result = await continuous.apiBoxes.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);
@@ -60,7 +62,9 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await apiBoxesList(continuous, {});
+  const res = await apiBoxesList(continuous, {
+    limit: 50,
+  });
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -500,6 +504,7 @@ async function run() {
   const result = await continuous.apiBoxes.listRecords({
     id: "<id>",
     entity: "<value>",
+    limit: 50,
   });
 
   for await (const page of result) {
@@ -528,6 +533,7 @@ async function run() {
   const res = await apiBoxesListRecords(continuous, {
     id: "<id>",
     entity: "<value>",
+    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;
@@ -693,6 +699,7 @@ const continuous = new Continuous({
 async function run() {
   const result = await continuous.apiBoxes.listRecordCounts({
     id: "<id>",
+    limit: 50,
   });
 
   for await (const page of result) {
@@ -720,6 +727,7 @@ const continuous = new ContinuousCore({
 async function run() {
   const res = await apiBoxesListRecordCounts(continuous, {
     id: "<id>",
+    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;
@@ -922,6 +930,7 @@ const continuous = new Continuous({
 async function run() {
   const result = await continuous.apiBoxes.listSteps({
     id: "<id>",
+    limit: 50,
   });
 
   for await (const page of result) {
@@ -949,6 +958,7 @@ const continuous = new ContinuousCore({
 async function run() {
   const res = await apiBoxesListSteps(continuous, {
     id: "<id>",
+    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;

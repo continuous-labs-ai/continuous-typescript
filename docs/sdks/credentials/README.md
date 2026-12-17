@@ -27,7 +27,9 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.credentials.list({});
+  const result = await continuous.credentials.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);
@@ -52,7 +54,9 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await credentialsList(continuous, {});
+  const res = await credentialsList(continuous, {
+    limit: 50,
+  });
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -83,7 +87,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.APIError               | 400, 401, 422                 | application/problem+json      |
+| errors.APIError               | 400, 401                      | application/problem+json      |
 | errors.APIError               | 500, 503                      | application/problem+json      |
 | errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
@@ -168,7 +172,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.APIError               | 400, 401, 408, 413, 415, 422  | application/problem+json      |
+| errors.APIError               | 400, 401, 408, 413, 415       | application/problem+json      |
 | errors.APIError               | 500, 503                      | application/problem+json      |
 | errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
@@ -393,8 +397,8 @@ run();
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| errors.APIError                        | 400, 401, 403, 404, 408, 413, 415, 422 | application/problem+json               |
-| errors.APIError                        | 500, 503                               | application/problem+json               |
-| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| errors.APIError                   | 400, 401, 403, 404, 408, 413, 415 | application/problem+json          |
+| errors.APIError                   | 500, 503                          | application/problem+json          |
+| errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |

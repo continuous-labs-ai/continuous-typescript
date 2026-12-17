@@ -27,9 +27,9 @@ export type Credential = {
    */
   createdAt: Date;
   /**
-   * The HTTP header that carries the value, or empty for a login credential.
+   * The HTTP header that carries the value, or null for a login credential.
    */
-  header: string;
+  header: string | null;
   /**
    * Credential ID.
    */
@@ -48,7 +48,7 @@ export const Credential$inboundSchema: z.ZodMiniType<Credential, unknown> = z
     z.object({
       base_url: types.nullable(types.string()),
       created_at: types.date(),
-      header: types.string(),
+      header: types.nullable(types.string()),
       id: types.string(),
       login: types.nullable(CredentialLogin$inboundSchema),
       name: types.string(),
