@@ -23,7 +23,10 @@ export class APIKeyFallbackHook implements BeforeRequestHook {
       return request;
     }
     const headers = new Headers(request.headers);
-    headers.set("Authorization", `Bearer ${key}`);
+    headers.set(
+      "Authorization",
+      key.slice(0, 7).toLowerCase() === "bearer " ? key : `Bearer ${key}`,
+    );
     return new Request(request, { headers });
   }
 }
