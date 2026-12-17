@@ -31,7 +31,9 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.cloudBoxes.list({});
+  const result = await continuous.cloudBoxes.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);
@@ -56,7 +58,9 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await cloudBoxesList(continuous, {});
+  const res = await cloudBoxesList(continuous, {
+    limit: 50,
+  });
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -414,6 +418,7 @@ const continuous = new Continuous({
 async function run() {
   const result = await continuous.cloudBoxes.listPublicAddresses({
     id: "<id>",
+    limit: 50,
   });
 
   for await (const page of result) {
@@ -441,6 +446,7 @@ const continuous = new ContinuousCore({
 async function run() {
   const res = await cloudBoxesListPublicAddresses(continuous, {
     id: "<id>",
+    limit: 50,
   });
   if (res.ok) {
     const { value: result } = res;

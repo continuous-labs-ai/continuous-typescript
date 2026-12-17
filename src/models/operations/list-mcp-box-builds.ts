@@ -60,7 +60,7 @@ export const ListMcpBoxBuildsStatus$outboundSchema: z.ZodMiniType<
 export type ListMcpBoxBuildsRequest$Outbound = {
   status?: string | undefined;
   parent_snapshot_id?: string | undefined;
-  limit: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
 };
 
@@ -72,7 +72,7 @@ export const ListMcpBoxBuildsRequest$outboundSchema: z.ZodMiniType<
   z.object({
     status: z.optional(ListMcpBoxBuildsStatus$outboundSchema),
     parentSnapshotId: z.optional(z.string()),
-    limit: z._default(z.int(), 50),
+    limit: z.optional(z.int()),
     cursor: z.optional(z.string()),
   }),
   z.transform((v) => {

@@ -31,7 +31,7 @@ export type ListCloudBoxPublicAddressesResponse = {
 /** @internal */
 export type ListCloudBoxPublicAddressesRequest$Outbound = {
   id: string;
-  limit: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
 };
 
@@ -41,7 +41,7 @@ export const ListCloudBoxPublicAddressesRequest$outboundSchema: z.ZodMiniType<
   ListCloudBoxPublicAddressesRequest
 > = z.object({
   id: z.string(),
-  limit: z._default(z.int(), 50),
+  limit: z.optional(z.int()),
   cursor: z.optional(z.string()),
 });
 

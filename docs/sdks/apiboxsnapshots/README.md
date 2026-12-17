@@ -27,7 +27,9 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiBoxSnapshots.list({});
+  const result = await continuous.apiBoxSnapshots.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);
@@ -52,7 +54,9 @@ const continuous = new ContinuousCore({
 });
 
 async function run() {
-  const res = await apiBoxSnapshotsList(continuous, {});
+  const res = await apiBoxSnapshotsList(continuous, {
+    limit: 50,
+  });
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {

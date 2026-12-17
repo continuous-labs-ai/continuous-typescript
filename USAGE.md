@@ -7,7 +7,9 @@ const continuous = new Continuous({
 });
 
 async function run() {
-  const result = await continuous.apiBoxBuilds.list({});
+  const result = await continuous.apiBoxBuilds.list({
+    limit: 50,
+  });
 
   for await (const page of result) {
     console.log(page);

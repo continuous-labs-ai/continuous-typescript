@@ -60,7 +60,7 @@ export const ListWebBoxBuildsStatus$outboundSchema: z.ZodMiniType<
 export type ListWebBoxBuildsRequest$Outbound = {
   status?: string | undefined;
   parent_snapshot_id?: string | undefined;
-  limit: number;
+  limit?: number | undefined;
   cursor?: string | undefined;
 };
 
@@ -72,7 +72,7 @@ export const ListWebBoxBuildsRequest$outboundSchema: z.ZodMiniType<
   z.object({
     status: z.optional(ListWebBoxBuildsStatus$outboundSchema),
     parentSnapshotId: z.optional(z.string()),
-    limit: z._default(z.int(), 50),
+    limit: z.optional(z.int()),
     cursor: z.optional(z.string()),
   }),
   z.transform((v) => {
