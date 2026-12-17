@@ -14,7 +14,7 @@ export type ListCredentialsResponse = {
   /**
    * Credential metadata in this page, newest first.
    */
-  credentials: Array<Credential>;
+  data: Array<Credential>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +27,7 @@ export const ListCredentialsResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    credentials: z.array(Credential$inboundSchema),
+    data: z.array(Credential$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {
