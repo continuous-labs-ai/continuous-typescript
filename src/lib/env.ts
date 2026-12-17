@@ -5,13 +5,13 @@
 import * as z from "zod/v4-mini";
 
 export interface Env {
-  CONTINUOUS_API_KEY_AUTH?: string | undefined;
+  CONTINUOUS_API_KEY?: string | undefined;
 
   CONTINUOUS_DEBUG?: boolean | undefined;
 }
 
 export const envSchema: z.ZodMiniType<Env, unknown> = z.object({
-  CONTINUOUS_API_KEY_AUTH: z.optional(z.string()),
+  CONTINUOUS_API_KEY: z.optional(z.string()),
 
   CONTINUOUS_DEBUG: z.optional(z.coerce.boolean()),
 });

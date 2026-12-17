@@ -3,7 +3,8 @@
  */
 
 import * as z from "zod/v4-mini";
-import { ClosedEnum } from "../types/enums.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import {
   ImportRecordsActor,
   ImportRecordsActor$Outbound,
@@ -25,7 +26,7 @@ export const Mode = {
 /**
  * merge, the default, writes each record in place of the record of its key and keeps the others; replace first removes each record of an entity the import names whose key no record of the import holds, then writes the records as merge does. An import that would remove the record of the Box's default actor is refused, unless it includes that record or names another in actor.
  */
-export type Mode = ClosedEnum<typeof Mode>;
+export type Mode = OpenEnum<typeof Mode>;
 
 export type ImportBoxRecordsRequest = {
   actor?: ImportRecordsActor | undefined;
@@ -41,7 +42,8 @@ export type ImportBoxRecordsRequest = {
 };
 
 /** @internal */
-export const Mode$outboundSchema: z.ZodMiniEnum<typeof Mode> = z.enum(Mode);
+export const Mode$outboundSchema: z.ZodMiniType<string, Mode> = openEnums
+  .outboundSchema(Mode);
 
 /** @internal */
 export type ImportBoxRecordsRequest$Outbound = {

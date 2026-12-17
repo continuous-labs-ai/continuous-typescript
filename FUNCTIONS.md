@@ -20,23 +20,23 @@ specific category of applications.
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { apiboxesList } from "@continuous-labs/sdk/funcs/apiboxes-list.js";
+import { apiBoxBuildsList } from "@continuous-labs/sdk/funcs/api-box-builds-list.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await apiboxesList(continuous, {});
+  const res = await apiBoxBuildsList(continuous, {});
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
     console.log(page);
   }
   } else {
-    console.log("apiboxesList failed:", res.error);
+    console.log("apiBoxBuildsList failed:", res.error);
   }
 }
 

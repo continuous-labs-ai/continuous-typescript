@@ -5,12 +5,12 @@
 import * as z from "zod/v4-mini";
 
 export type Security = {
-  apiKeyAuth?: string | undefined;
+  apiKey?: string | undefined;
 };
 
 /** @internal */
 export type Security$Outbound = {
-  apiKeyAuth?: string | undefined;
+  apiKey?: string | undefined;
 };
 
 /** @internal */
@@ -18,7 +18,7 @@ export const Security$outboundSchema: z.ZodMiniType<
   Security$Outbound,
   Security
 > = z.object({
-  apiKeyAuth: z.optional(z.string()),
+  apiKey: z.optional(z.string()),
 });
 
 export function securityToJSON(security: Security): string {

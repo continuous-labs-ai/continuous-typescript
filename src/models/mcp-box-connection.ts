@@ -4,20 +4,43 @@
 
 import * as z from "zod/v4-mini";
 import { safeParse } from "../lib/schemas.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
+/**
+ * How a client connects: over MCP.
+ */
+export const MCPBoxConnectionType = {
+  Mcp: "mcp",
+} as const;
+/**
+ * How a client connects: over MCP.
+ */
+export type MCPBoxConnectionType = OpenEnum<typeof MCPBoxConnectionType>;
+
 export type MCPBoxConnection = {
   /**
-   * Base URL of the MCP Box; its MCP endpoint is this URL followed by /mcp.
+   * Base URL of the MCP Box. Send MCP Streamable HTTP requests to it followed by /mcp.
    */
   endpoint: string;
   /**
-   * The MCP Box's token. Send it in X-Continuous-Token on each request.
+   * The Box token. Send it in X-Continuous-Token on each request. It lasts until the MCP Box is deleted.
    */
   token: string;
+  /**
+   * How a client connects: over MCP.
+   */
+  type: MCPBoxConnectionType;
 };
+
+/** @internal */
+export const MCPBoxConnectionType$inboundSchema: z.ZodMiniType<
+  MCPBoxConnectionType,
+  unknown
+> = openEnums.inboundSchema(MCPBoxConnectionType);
 
 /** @internal */
 export const MCPBoxConnection$inboundSchema: z.ZodMiniType<
@@ -26,6 +49,7 @@ export const MCPBoxConnection$inboundSchema: z.ZodMiniType<
 > = z.object({
   endpoint: types.string(),
   token: types.string(),
+  type: MCPBoxConnectionType$inboundSchema,
 });
 
 export function mcpBoxConnectionFromJSON(

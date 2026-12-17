@@ -15,13 +15,13 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ListAPIBoxSnapshotsResponse = {
   /**
+   * Snapshots in this page.
+   */
+  data: Array<APIBoxSnapshot>;
+  /**
    * Cursor for the next page, or null.
    */
   nextCursor: string | null;
-  /**
-   * API Box Snapshots in this page.
-   */
-  snapshots: Array<APIBoxSnapshot>;
 };
 
 /** @internal */
@@ -30,8 +30,8 @@ export const ListAPIBoxSnapshotsResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    data: z.array(APIBoxSnapshot$inboundSchema),
     next_cursor: types.nullable(types.string()),
-    snapshots: z.array(APIBoxSnapshot$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

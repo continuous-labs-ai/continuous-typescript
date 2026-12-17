@@ -1,5 +1,7 @@
 # APIError
 
+Bad Request
+
 ## Example Usage
 
 ```typescript
@@ -10,9 +12,9 @@ import { APIError } from "@continuous-labs/sdk/models/errors";
 
 ## Fields
 
-| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `code`                                                                     | *string*                                                                   | :heavy_check_mark:                                                         | Stable machine-readable error code.                                        |
-| `detail`                                                                   | *string*                                                                   | :heavy_check_mark:                                                         | Safe human-readable error detail.                                          |
-| `records`                                                                  | [models.RecordsRefusal](../../models/records-refusal.md)                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `validation`                                                               | [models.SpecificationValidation](../../models/specification-validation.md) | :heavy_check_mark:                                                         | N/A                                                                        |
+| Field                                                                           | Type                                                                            | Required                                                                        | Description                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `code`                                                                          | *string*                                                                        | :heavy_check_mark:                                                              | Stable machine-readable error code. It names the condition, not the Box family. |
+| `detail`                                                                        | *string*                                                                        | :heavy_check_mark:                                                              | Safe human-readable error detail.                                               |
+| `records`                                                                       | [models.RecordsRefusal](../../models/records-refusal.md)                        | :heavy_minus_sign:                                                              | N/A                                                                             |
+| `validation`                                                                    | [models.SpecificationValidation](../../models/specification-validation.md)      | :heavy_minus_sign:                                                              | N/A                                                                             |

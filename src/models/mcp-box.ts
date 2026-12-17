@@ -11,65 +11,70 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { BoxError, BoxError$inboundSchema } from "./box-error.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
+import {
+  MCPBoxConnection,
+  MCPBoxConnection$inboundSchema,
+} from "./mcp-box-connection.js";
 
 /**
- * starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime.
+ * starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime; deleted in a list of deleted MCP Boxes.
  */
 export const MCPBoxStatus = {
   Starting: "starting",
   Running: "running",
   Stopping: "stopping",
   Stopped: "stopped",
+  Deleted: "deleted",
 } as const;
 /**
- * starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime.
+ * starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime; deleted in a list of deleted MCP Boxes.
  */
 export type MCPBoxStatus = OpenEnum<typeof MCPBoxStatus>;
 
 export type MCPBox = {
   /**
-   * The API Box it fronts, whose state its tools read and change; empty for a deleted MCP Box.
+   * The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box.
    */
-  apiboxId: string;
+  apiBoxId: string | null;
+  /**
+   * How to reach the MCP Box. Null on each MCP Box of a list; get the MCP Box to read it.
+   */
+  connection: MCPBoxConnection | null;
   /**
    * MCP Box creation time.
    */
   createdAt: Date;
   /**
-   * When the Box was deleted, in a list of deleted Boxes; null otherwise.
+   * When the MCP Box was deleted, or null.
    */
   deletedAt: Date | null;
-  /**
-   * Base URL of the MCP Box. Send MCP Streamable HTTP requests to it followed by /mcp, with the MCP Box's token in X-Continuous-Token.
-   */
-  endpoint: string;
   error: BoxError | null;
   /**
    * MCP Box ID.
    */
   id: string;
   /**
-   * Time of the Box's last data-plane activity.
+   * Time of the MCP Box's last data-plane activity.
    */
   lastActiveAt: Date;
   /**
-   * Customer JSON metadata, or null.
+   * Customer metadata, or null.
    */
-  metadata: any;
+  metadata: { [k: string]: string } | null;
   /**
    * MCP Box name. The ID is its identity, and names need not be unique.
    */
   name: string;
   /**
-   * The MCP Box Snapshot it serves; empty for a deleted MCP Box whose Snapshot is deleted too.
+   * The MCP Box Snapshot it serves, or null for a deleted MCP Box whose Snapshot is deleted too.
    */
-  snapshotId: string;
+  snapshotId: string | null;
   /**
-   * starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime.
+   * starting while its runtime boots; running while it serves MCP; stopping while it releases its runtime; stopped when it holds no runtime; deleted in a list of deleted MCP Boxes.
    */
   status: MCPBoxStatus;
   /**
-   * When the Box entered its current status, such as how long it has been starting.
+   * When the MCP Box entered its current status.
    */
   statusChangedAt: Date;
 };
@@ -81,22 +86,22 @@ export const MCPBoxStatus$inboundSchema: z.ZodMiniType<MCPBoxStatus, unknown> =
 /** @internal */
 export const MCPBox$inboundSchema: z.ZodMiniType<MCPBox, unknown> = z.pipe(
   z.object({
-    apibox_id: types.string(),
+    api_box_id: types.nullable(types.string()),
+    connection: types.nullable(MCPBoxConnection$inboundSchema),
     created_at: types.date(),
     deleted_at: types.nullable(types.date()),
-    endpoint: types.string(),
     error: types.nullable(BoxError$inboundSchema),
     id: types.string(),
     last_active_at: types.date(),
-    metadata: z.any(),
+    metadata: types.nullable(z.record(z.string(), types.string())),
     name: types.string(),
-    snapshot_id: types.string(),
+    snapshot_id: types.nullable(types.string()),
     status: MCPBoxStatus$inboundSchema,
     status_changed_at: types.date(),
   }),
   z.transform((v) => {
     return remap$(v, {
-      "apibox_id": "apiboxId",
+      "api_box_id": "apiBoxId",
       "created_at": "createdAt",
       "deleted_at": "deletedAt",
       "last_active_at": "lastActiveAt",

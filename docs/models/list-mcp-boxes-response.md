@@ -6,23 +6,27 @@
 import { ListMCPBoxesResponse } from "@continuous-labs/sdk/models";
 
 let value: ListMCPBoxesResponse = {
-  mcpboxes: [
+  data: [
     {
-      apiboxId: "<id>",
-      createdAt: new Date("2024-05-06T22:20:10.955Z"),
-      deletedAt: new Date("2024-02-13T00:59:03.222Z"),
-      endpoint: "https://shabby-haversack.name",
+      apiBoxId: "<id>",
+      connection: {
+        endpoint: "https://golden-derby.org/",
+        token: "<value>",
+        type: "mcp",
+      },
+      createdAt: new Date("2026-12-10T14:30:55.659Z"),
+      deletedAt: new Date("2025-06-06T00:59:53.427Z"),
       error: {
-        code: "mcpbox_apibox_unissued",
+        code: "<value>",
         detail: "<value>",
       },
       id: "<id>",
-      lastActiveAt: new Date("2025-05-21T00:41:49.353Z"),
-      metadata: "<value>",
+      lastActiveAt: new Date("2024-07-22T06:57:50.451Z"),
+      metadata: {},
       name: "<value>",
       snapshotId: "<id>",
-      status: "stopped",
-      statusChangedAt: new Date("2025-03-21T17:51:46.571Z"),
+      status: "deleted",
+      statusChangedAt: new Date("2025-11-14T02:59:59.991Z"),
     },
   ],
   nextCursor: "<value>",
@@ -33,5 +37,5 @@ let value: ListMCPBoxesResponse = {
 
 | Field                                   | Type                                    | Required                                | Description                             |
 | --------------------------------------- | --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| `mcpboxes`                              | [models.MCPBox](../models/mcp-box.md)[] | :heavy_check_mark:                      | MCP Boxes in this page.                 |
+| `data`                                  | [models.MCPBox](../models/mcp-box.md)[] | :heavy_check_mark:                      | MCP Boxes in this page.                 |
 | `nextCursor`                            | *string*                                | :heavy_check_mark:                      | Cursor for the next page, or null.      |

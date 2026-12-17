@@ -12,13 +12,13 @@ import { WebBox, WebBox$inboundSchema } from "./web-box.js";
 
 export type ListWebBoxesResponse = {
   /**
+   * Web Boxes in this page.
+   */
+  data: Array<WebBox>;
+  /**
    * Cursor for the next page, or null.
    */
   nextCursor: string | null;
-  /**
-   * Web Boxes in this page.
-   */
-  webboxes: Array<WebBox>;
 };
 
 /** @internal */
@@ -27,8 +27,8 @@ export const ListWebBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    data: z.array(WebBox$inboundSchema),
     next_cursor: types.nullable(types.string()),
-    webboxes: z.array(WebBox$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

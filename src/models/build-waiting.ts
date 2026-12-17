@@ -12,45 +12,37 @@ import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 /**
- * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
+ * paused after a pause; live_credentials until the credentials credential_ids names are refreshed; live_rate_limit until the live system's rate limit resets; unavailable until a service the build could not reach is back; time_limit until a resume adds time with add_seconds.
  */
 export const BuildWaitingType = {
+  Paused: "paused",
   LiveCredentials: "live_credentials",
   LiveRateLimit: "live_rate_limit",
   Unavailable: "unavailable",
   TimeLimit: "time_limit",
-  Paused: "paused",
 } as const;
 /**
- * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
+ * paused after a pause; live_credentials until the credentials credential_ids names are refreshed; live_rate_limit until the live system's rate limit resets; unavailable until a service the build could not reach is back; time_limit until a resume adds time with add_seconds.
  */
 export type BuildWaitingType = OpenEnum<typeof BuildWaitingType>;
 
 export type BuildWaiting = {
   /**
-   * The credentials to refresh with PATCH /v1/credentials/{id} before resuming the build. Empty for live_rate_limit, unavailable, time_limit and paused.
+   * The credentials to refresh before resuming, or empty.
    */
   credentialIds: Array<string>;
   /**
-   * When the wait ends, 7 days after it began: a build not resumed by then fails with error code live_credential_rejected for live_credentials, live_rate_limited for live_rate_limit, build_failed with reason service_unavailable for unavailable, build_failed with reason time_limit for time_limit, or build_failed with reason build_failed for paused. The wait does not count toward the build's time limit.
+   * When the build fails unless it is resumed or canceled first.
    */
   deadline: Date;
   /**
-   * Why the build waits: for live_credentials, the status and detail of the live reply that rejected the build's credentials; for live_rate_limit, of the reply that rate limited its calls; for unavailable, what the build could not reach. It is written for debugging; user_message is the message for the requester.
+   * Safe human-readable detail on the wait and what to do.
    */
-  reason: string;
+  detail: string;
   /**
-   * When the build started waiting.
-   */
-  since: Date;
-  /**
-   * live_credentials while the build waits for the credentials it names to be refreshed; live_rate_limit while it waits for the live system's rate limit to reset; unavailable while it waits for a service it could not reach, such as its live system or its model or sandbox provider; time_limit while it waits for a resume that adds time with add_seconds; paused while it waits for a resume after its resource's pause operation.
+   * paused after a pause; live_credentials until the credentials credential_ids names are refreshed; live_rate_limit until the live system's rate limit resets; unavailable until a service the build could not reach is back; time_limit until a resume adds time with add_seconds.
    */
   type: BuildWaitingType;
-  /**
-   * One or two plain sentences for the requester on why the build waits and what to do, from the build's agent or the platform. Null for a wait from before builds wrote them, or one the agent reported without them. At most 4096 UTF-8 bytes.
-   */
-  userMessage: string | null;
 };
 
 /** @internal */
@@ -65,15 +57,12 @@ export const BuildWaiting$inboundSchema: z.ZodMiniType<BuildWaiting, unknown> =
     z.object({
       credential_ids: z.array(types.string()),
       deadline: types.date(),
-      reason: types.string(),
-      since: types.date(),
+      detail: types.string(),
       type: BuildWaitingType$inboundSchema,
-      user_message: types.nullable(types.string()),
     }),
     z.transform((v) => {
       return remap$(v, {
         "credential_ids": "credentialIds",
-        "user_message": "userMessage",
       });
     }),
   );

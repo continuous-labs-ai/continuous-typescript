@@ -11,32 +11,41 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { BoxError, BoxError$inboundSchema } from "./box-error.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
+import {
+  WebBoxConnection,
+  WebBoxConnection$inboundSchema,
+} from "./web-box-connection.js";
 
 /**
- * starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+ * starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state.
  */
 export const WebBoxStatus = {
   Starting: "starting",
   Running: "running",
   Stopping: "stopping",
   Stopped: "stopped",
+  Deleted: "deleted",
 } as const;
 /**
- * starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+ * starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state.
  */
 export type WebBoxStatus = OpenEnum<typeof WebBoxStatus>;
 
 export type WebBox = {
   /**
-   * The API Box it fronts, which owns its state and runtime and serves the same data over the API; empty for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409.
+   * The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409.
    */
-  apiboxId: string;
+  apiBoxId: string | null;
+  /**
+   * How to reach the Web Box. Null on each Web Box of a list, and where the API serves no Web Box hosts; get the Web Box to read it.
+   */
+  connection: WebBoxConnection | null;
   /**
    * Web Box creation time.
    */
   createdAt: Date;
   /**
-   * When the Box was deleted, in a list of deleted Boxes; null otherwise.
+   * When the Web Box was deleted, or null.
    */
   deletedAt: Date | null;
   error: BoxError | null;
@@ -49,33 +58,29 @@ export type WebBox = {
    */
   includeSampleData: boolean;
   /**
-   * Time of the Box's last data-plane activity.
+   * Time of the Web Box's last data-plane activity.
    */
   lastActiveAt: Date;
   /**
-   * Customer JSON metadata, or null.
+   * Customer metadata, or null.
    */
-  metadata: any;
+  metadata: { [k: string]: string } | null;
   /**
    * Web Box name. The ID is its identity, and names need not be unique.
    */
   name: string;
   /**
-   * The Web Box Snapshot it started from; empty for a deleted Web Box whose Snapshot is deleted too.
+   * The Web Box Snapshot it started from, or null for a deleted Web Box whose Snapshot is deleted too.
    */
-  snapshotId: string;
+  snapshotId: string | null;
   /**
-   * starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+   * starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state.
    */
   status: WebBoxStatus;
   /**
-   * When the Box entered its current status, such as how long it has been starting.
+   * When the Web Box entered its current status.
    */
   statusChangedAt: Date;
-  /**
-   * URL that opens the Web Box's app, at a host of its own.
-   */
-  url: string;
 };
 
 /** @internal */
@@ -85,23 +90,23 @@ export const WebBoxStatus$inboundSchema: z.ZodMiniType<WebBoxStatus, unknown> =
 /** @internal */
 export const WebBox$inboundSchema: z.ZodMiniType<WebBox, unknown> = z.pipe(
   z.object({
-    apibox_id: types.string(),
+    api_box_id: types.nullable(types.string()),
+    connection: types.nullable(WebBoxConnection$inboundSchema),
     created_at: types.date(),
     deleted_at: types.nullable(types.date()),
     error: types.nullable(BoxError$inboundSchema),
     id: types.string(),
     include_sample_data: types.boolean(),
     last_active_at: types.date(),
-    metadata: z.any(),
+    metadata: types.nullable(z.record(z.string(), types.string())),
     name: types.string(),
-    snapshot_id: types.string(),
+    snapshot_id: types.nullable(types.string()),
     status: WebBoxStatus$inboundSchema,
     status_changed_at: types.date(),
-    url: types.string(),
   }),
   z.transform((v) => {
     return remap$(v, {
-      "apibox_id": "apiboxId",
+      "api_box_id": "apiBoxId",
       "created_at": "createdAt",
       "deleted_at": "deletedAt",
       "include_sample_data": "includeSampleData",

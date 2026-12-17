@@ -6,22 +6,30 @@
 import { ListCloudBoxesResponse } from "@continuous-labs/sdk/models";
 
 let value: ListCloudBoxesResponse = {
-  cloudboxes: [
+  data: [
     {
-      consoleUrl: "https://breakable-minion.net/",
-      createdAt: new Date("2025-12-01T08:45:46.432Z"),
-      deletedAt: new Date("2026-07-20T16:11:59.582Z"),
+      connection: {
+        consoleUrl: "https://incomparable-pillbox.com",
+        env: {
+          "key": "<value>",
+        },
+        type: "aws",
+      },
+      createdAt: new Date("2024-06-02T04:21:54.266Z"),
+      deletedAt: new Date("2026-06-04T12:34:26.079Z"),
       error: {
-        code: "box_quota_exceeded",
+        code: "<value>",
         detail: "<value>",
       },
       id: "<id>",
-      lastActiveAt: new Date("2025-04-14T19:26:41.811Z"),
-      metadata: "<value>",
+      lastActiveAt: new Date("2025-01-18T06:55:54.965Z"),
+      metadata: {
+        "key": "<value>",
+      },
       name: "<value>",
       snapshotId: "<id>",
-      status: "stopping",
-      statusChangedAt: new Date("2025-10-08T16:38:12.869Z"),
+      status: "running",
+      statusChangedAt: new Date("2025-08-07T08:15:36.776Z"),
       type: "aws",
     },
   ],
@@ -33,5 +41,5 @@ let value: ListCloudBoxesResponse = {
 
 | Field                                       | Type                                        | Required                                    | Description                                 |
 | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
-| `cloudboxes`                                | [models.CloudBox](../models/cloud-box.md)[] | :heavy_check_mark:                          | Cloud Boxes in this page, newest first.     |
+| `data`                                      | [models.CloudBox](../models/cloud-box.md)[] | :heavy_check_mark:                          | Cloud Boxes in this page.                   |
 | `nextCursor`                                | *string*                                    | :heavy_check_mark:                          | Cursor for the next page, or null.          |

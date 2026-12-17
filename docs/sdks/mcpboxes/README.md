@@ -1,4 +1,4 @@
-# Mcpboxes
+# McpBoxes
 
 ## Overview
 
@@ -11,26 +11,26 @@ Start MCP Boxes from MCP Box Snapshots. Each MCP Box serves its Snapshot's tools
 * [delete](#delete) - Delete MCP Box
 * [get](#get) - Get MCP Box
 * [update](#update) - Update MCP Box
-* [saveSnapshot](#savesnapshot) - Save MCP Box as Snapshot
+* [save](#save) - Save MCP Box as Snapshot
 * [start](#start) - Start MCP Box
 * [stop](#stop) - Stop MCP Box
 
 ## list
 
-Returns the workspace's MCP Boxes, newest first. Results can be filtered by status and Snapshot. With deleted=true, it returns the MCP Boxes deleted in the last 14 days instead.
+Returns the workspace's MCP Boxes, newest first, without their connections. Results can be filtered by status, Snapshot and metadata. With deleted=true, it returns the MCP Boxes deleted in the last 14 days instead, each with the status deleted.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="list-mcpboxes" method="get" path="/v1/mcpbox" -->
+<!-- UsageSnippet language="typescript" operationID="list-mcp-boxes" method="get" path="/v1/mcp-boxes" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.list({});
+  const result = await continuous.mcpBoxes.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -46,23 +46,23 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesList } from "@continuous-labs/sdk/funcs/mcpboxes-list.js";
+import { mcpBoxesList } from "@continuous-labs/sdk/funcs/mcp-boxes-list.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesList(continuous, {});
+  const res = await mcpBoxesList(continuous, {});
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
     console.log(page);
   }
   } else {
-    console.log("mcpboxesList failed:", res.error);
+    console.log("mcpBoxesList failed:", res.error);
   }
 }
 
@@ -73,43 +73,42 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.ListMcpboxesRequest](../../models/operations/list-mcpboxes-request.md)                                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.ListMcpBoxesRequest](../../models/operations/list-mcp-boxes-request.md)                                                                                            | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
 
 ### Response
 
-**Promise\<[operations.ListMcpboxesResponse](../../models/operations/list-mcpboxes-response.md)\>**
+**Promise\<[operations.ListMcpBoxesResponse](../../models/operations/list-mcp-boxes-response.md)\>**
 
 ### Errors
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.APIError               | 400, 401, 422                 | application/problem+json      |
+| errors.APIError               | 400, 401                      | application/problem+json      |
 | errors.APIError               | 500, 503                      | application/problem+json      |
 | errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## create
 
-Creates an MCP Box that serves an MCP Box Snapshot's tools over MCP in front of an API Box, and starts it. The API Box must be in the workspace and started from the API Box Snapshot the MCP Box Snapshot was built against. It returns at once with status starting and the MCP Box's token; get the MCP Box until it is running. Send MCP requests to its endpoint followed by /mcp, with the token in X-Continuous-Token. The MCP Box keeps no state: its tools read and change the API Box, and a tool call while the API Box is stopped returns the API Box's refusal as a tool error.
+Creates an MCP Box that serves an MCP Box Snapshot's tools over MCP in front of an API Box, and returns it running, with its connection. The API Box must be in the workspace and started from the API Box Snapshot the MCP Box Snapshot was built against. Send MCP requests to the connection's endpoint followed by /mcp, with its token in X-Continuous-Token. The MCP Box keeps no state: its tools read and change the API Box, and a tool call while the API Box is stopped returns the API Box's refusal as a tool error. An MCP Box that fails to start returns 500 box_start_failed and is deleted. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="create-mcpbox" method="post" path="/v1/mcpbox" example="bad_request_body" -->
+<!-- UsageSnippet language="typescript" operationID="create-mcp-box" method="post" path="/v1/mcp-boxes" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.create({
+  const result = await continuous.mcpBoxes.create({
     body: {
-      apiboxId: "abx_01J8Z5X4K70000000000000001",
-      name: "billing-tools",
-      snapshotId: "mbs_01J8Z5X4K70000000000000007",
+      apiBoxId: "<id>",
+      snapshotId: "<id>",
     },
   });
 
@@ -125,27 +124,26 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesCreate } from "@continuous-labs/sdk/funcs/mcpboxes-create.js";
+import { mcpBoxesCreate } from "@continuous-labs/sdk/funcs/mcp-boxes-create.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesCreate(continuous, {
+  const res = await mcpBoxesCreate(continuous, {
     body: {
-      apiboxId: "abx_01J8Z5X4K70000000000000001",
-      name: "billing-tools",
-      snapshotId: "mbs_01J8Z5X4K70000000000000007",
+      apiBoxId: "<id>",
+      snapshotId: "<id>",
     },
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("mcpboxesCreate failed:", res.error);
+    console.log("mcpBoxesCreate failed:", res.error);
   }
 }
 
@@ -156,22 +154,22 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.CreateMcpboxRequest](../../models/operations/create-mcpbox-request.md)                                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.CreateMcpBoxRequest](../../models/operations/create-mcp-box-request.md)                                                                                            | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
 
 ### Response
 
-**Promise\<[models.CreateMCPBoxResponse](../../models/create-mcp-box-response.md)\>**
+**Promise\<[models.MCPBox](../../models/mcp-box.md)\>**
 
 ### Errors
 
-| Error Type                                  | Status Code                                 | Content Type                                |
-| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
-| errors.APIError                             | 400, 401, 404, 408, 409, 413, 415, 422, 429 | application/problem+json                    |
-| errors.APIError                             | 500, 503                                    | application/problem+json                    |
-| errors.ContinuousDefaultError               | 4XX, 5XX                                    | \*/\*                                       |
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 429 | application/problem+json               |
+| errors.APIError                        | 500, 503                               | application/problem+json               |
+| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
 
 ## delete
 
@@ -179,16 +177,16 @@ Deletes an MCP Box, running or stopped. Its API Box stays. Its runtime is releas
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="delete-mcpbox" method="delete" path="/v1/mcpbox/{id}" -->
+<!-- UsageSnippet language="typescript" operationID="delete-mcp-box" method="delete" path="/v1/mcp-boxes/{id}" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  await continuous.mcpboxes.delete({
+  await continuous.mcpBoxes.delete({
     id: "<id>",
   });
 
@@ -204,23 +202,23 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesDelete } from "@continuous-labs/sdk/funcs/mcpboxes-delete.js";
+import { mcpBoxesDelete } from "@continuous-labs/sdk/funcs/mcp-boxes-delete.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesDelete(continuous, {
+  const res = await mcpBoxesDelete(continuous, {
     id: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     
   } else {
-    console.log("mcpboxesDelete failed:", res.error);
+    console.log("mcpBoxesDelete failed:", res.error);
   }
 }
 
@@ -231,7 +229,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.DeleteMcpboxRequest](../../models/operations/delete-mcpbox-request.md)                                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.DeleteMcpBoxRequest](../../models/operations/delete-mcp-box-request.md)                                                                                            | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -250,20 +248,20 @@ run();
 
 ## get
 
-Returns an MCP Box, its status and its connection: its endpoint and token, whether it is running or stopped. Requests reach it only while it is running.
+Returns an MCP Box with its connection, whether it is running or stopped. Requests reach it only while it is running.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="get-mcpbox" method="get" path="/v1/mcpbox/{id}" -->
+<!-- UsageSnippet language="typescript" operationID="get-mcp-box" method="get" path="/v1/mcp-boxes/{id}" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.get({
+  const result = await continuous.mcpBoxes.get({
     id: "<id>",
   });
 
@@ -279,23 +277,23 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesGet } from "@continuous-labs/sdk/funcs/mcpboxes-get.js";
+import { mcpBoxesGet } from "@continuous-labs/sdk/funcs/mcp-boxes-get.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesGet(continuous, {
+  const res = await mcpBoxesGet(continuous, {
     id: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("mcpboxesGet failed:", res.error);
+    console.log("mcpBoxesGet failed:", res.error);
   }
 }
 
@@ -306,14 +304,14 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.GetMcpboxRequest](../../models/operations/get-mcpbox-request.md)                                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.GetMcpBoxRequest](../../models/operations/get-mcp-box-request.md)                                                                                                  | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
 
 ### Response
 
-**Promise\<[models.GetMCPBoxResponse](../../models/get-mcp-box-response.md)\>**
+**Promise\<[models.MCPBox](../../models/mcp-box.md)\>**
 
 ### Errors
 
@@ -325,20 +323,20 @@ run();
 
 ## update
 
-Renames an MCP Box or replaces its metadata. Omitted fields keep their current values.
+Renames an MCP Box or replaces its metadata, and returns it with its connection. Omitted fields keep their current values.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="update-mcpbox" method="patch" path="/v1/mcpbox/{id}" example="bad_request_body" -->
+<!-- UsageSnippet language="typescript" operationID="update-mcp-box" method="patch" path="/v1/mcp-boxes/{id}" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.update({
+  const result = await continuous.mcpBoxes.update({
     id: "<id>",
     body: {},
   });
@@ -355,16 +353,16 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesUpdate } from "@continuous-labs/sdk/funcs/mcpboxes-update.js";
+import { mcpBoxesUpdate } from "@continuous-labs/sdk/funcs/mcp-boxes-update.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesUpdate(continuous, {
+  const res = await mcpBoxesUpdate(continuous, {
     id: "<id>",
     body: {},
   });
@@ -372,7 +370,7 @@ async function run() {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("mcpboxesUpdate failed:", res.error);
+    console.log("mcpBoxesUpdate failed:", res.error);
   }
 }
 
@@ -383,7 +381,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.UpdateMcpboxRequest](../../models/operations/update-mcpbox-request.md)                                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.UpdateMcpBoxRequest](../../models/operations/update-mcp-box-request.md)                                                                                            | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -394,28 +392,28 @@ run();
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| errors.APIError                   | 400, 401, 404, 408, 413, 415, 422 | application/problem+json          |
-| errors.APIError                   | 500, 503                          | application/problem+json          |
-| errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401, 404, 408, 413, 415  | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
-## saveSnapshot
+## save
 
-Saves an MCP Box and the API Box it fronts as a new MCP Box Snapshot and a new API Box Snapshot, both ready or neither. The API Box must be running; a paused one is woken, and it keeps running and serving while its state freezes. The response returns the MCP Box Snapshot ready when the save finishes within about 20 seconds, else building; get the MCP Box Snapshot until it is ready or failed. A failed save has the error code save_failed, or state_too_large for a state over the 1 GiB state limit. The MCP Box Snapshot serves the MCP Box's tools and is built against the API Box Snapshot, which holds the API Box's service and its state when the save starts. Create an API Box from apibox_snapshot_id, then an MCP Box from the MCP Box Snapshot in front of it. Both Snapshots outlive the Boxes. An MCP Box whose API Box was deleted returns 409 mcpbox_apibox_gone; a starting API Box returns 409 apibox_starting; a stopping or stopped one returns 409 apibox_stopped; one whose runtime cannot save its state returns 409 mcpbox_rebuild_required; an API Box whose state another save is freezing returns 409 mcpbox_save_in_progress.
+Saves a running MCP Box, and its state when the save starts, as an MCP Box Snapshot, and returns the Snapshot once it is ready. The MCP Box keeps running and serving while its state freezes, and a paused one is woken. It saves the API Box it fronts too, both ready or neither: the Snapshot's api_box_snapshot_id names the API Box Snapshot of the API Box's state, and that API Box must be running. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting MCP Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="save-mcpbox-snapshot" method="post" path="/v1/mcpbox/{id}/snapshot" -->
+<!-- UsageSnippet language="typescript" operationID="save-mcp-box" method="post" path="/v1/mcp-boxes/{id}/snapshot" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.saveSnapshot({
+  const result = await continuous.mcpBoxes.save({
     id: "<id>",
   });
 
@@ -431,23 +429,23 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesSaveSnapshot } from "@continuous-labs/sdk/funcs/mcpboxes-save-snapshot.js";
+import { mcpBoxesSave } from "@continuous-labs/sdk/funcs/mcp-boxes-save.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesSaveSnapshot(continuous, {
+  const res = await mcpBoxesSave(continuous, {
     id: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("mcpboxesSaveSnapshot failed:", res.error);
+    console.log("mcpBoxesSave failed:", res.error);
   }
 }
 
@@ -458,7 +456,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.SaveMcpboxSnapshotRequest](../../models/operations/save-mcpbox-snapshot-request.md)                                                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.SaveMcpBoxRequest](../../models/operations/save-mcp-box-request.md)                                                                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -469,28 +467,28 @@ run();
 
 ### Errors
 
-| Error Type                             | Status Code                            | Content Type                           |
-| -------------------------------------- | -------------------------------------- | -------------------------------------- |
-| errors.APIError                        | 400, 401, 404, 408, 409, 413, 415, 422 | application/problem+json               |
-| errors.APIError                        | 500, 503                               | application/problem+json               |
-| errors.ContinuousDefaultError          | 4XX, 5XX                               | \*/\*                                  |
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| errors.APIError                   | 400, 401, 404, 408, 409, 413, 415 | application/problem+json          |
+| errors.APIError                   | 500, 503                          | application/problem+json          |
+| errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
 
 ## start
 
-Starts a stopped MCP Box in front of its API Box, and returns at once with status starting; get the MCP Box until it is running. A stopped API Box starts too; one that is still stopping returns 409 apibox_not_stopped. Its token stays the same; its get returns it. A running, starting or stopping MCP Box returns 409 mcpbox_not_stopped, and one whose API Box was deleted 409 mcpbox_apibox_gone.
+Starts a stopped MCP Box in front of its API Box, and returns it running, with its connection. Its token stays the same. A stopped API Box starts too, and the response waits until both run. A running or starting MCP Box is returned once it runs and its API Box is not starting; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping MCP Box, or one whose API Box is stopping, returns 409 box_stopping, and one whose API Box was deleted 409 api_box_gone. An MCP Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="start-mcpbox" method="post" path="/v1/mcpbox/{id}/start" -->
+<!-- UsageSnippet language="typescript" operationID="start-mcp-box" method="post" path="/v1/mcp-boxes/{id}/start" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.start({
+  const result = await continuous.mcpBoxes.start({
     id: "<id>",
   });
 
@@ -506,23 +504,23 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesStart } from "@continuous-labs/sdk/funcs/mcpboxes-start.js";
+import { mcpBoxesStart } from "@continuous-labs/sdk/funcs/mcp-boxes-start.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesStart(continuous, {
+  const res = await mcpBoxesStart(continuous, {
     id: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("mcpboxesStart failed:", res.error);
+    console.log("mcpBoxesStart failed:", res.error);
   }
 }
 
@@ -533,7 +531,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.StartMcpboxRequest](../../models/operations/start-mcpbox-request.md)                                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.StartMcpBoxRequest](../../models/operations/start-mcp-box-request.md)                                                                                              | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -552,20 +550,20 @@ run();
 
 ## stop
 
-Stops a running MCP Box and releases its runtime, and its token stays for the next start. Its API Box stops too, unless another Web Box or MCP Box in front of it is starting or running. It returns at once with status stopping; get the MCP Box until it is stopped. A stopped MCP Box is returned unchanged; a starting one returns 409 mcpbox_starting.
+Stops a running MCP Box and returns it stopped, with its connection: its runtime is released, and its token stays for the next start. A stopped or stopping MCP Box is returned once it is stopped. Its API Box stops too, which saves its state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting MCP Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="stop-mcpbox" method="post" path="/v1/mcpbox/{id}/stop" -->
+<!-- UsageSnippet language="typescript" operationID="stop-mcp-box" method="post" path="/v1/mcp-boxes/{id}/stop" -->
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.mcpboxes.stop({
+  const result = await continuous.mcpBoxes.stop({
     id: "<id>",
   });
 
@@ -581,23 +579,23 @@ The standalone function version of this method:
 
 ```typescript
 import { ContinuousCore } from "@continuous-labs/sdk/core.js";
-import { mcpboxesStop } from "@continuous-labs/sdk/funcs/mcpboxes-stop.js";
+import { mcpBoxesStop } from "@continuous-labs/sdk/funcs/mcp-boxes-stop.js";
 
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const res = await mcpboxesStop(continuous, {
+  const res = await mcpBoxesStop(continuous, {
     id: "<id>",
   });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
   } else {
-    console.log("mcpboxesStop failed:", res.error);
+    console.log("mcpBoxesStop failed:", res.error);
   }
 }
 
@@ -608,7 +606,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.StopMcpboxRequest](../../models/operations/stop-mcpbox-request.md)                                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [operations.StopMcpBoxRequest](../../models/operations/stop-mcp-box-request.md)                                                                                                | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |

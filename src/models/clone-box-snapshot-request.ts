@@ -7,7 +7,7 @@ import { remap as remap$ } from "../lib/primitives.js";
 
 export type CloneBoxSnapshotRequest = {
   /**
-   * Name for the clone. Defaults to the source Snapshot's name.
+   * Name for the clone. Omission keeps the source Snapshot's name.
    */
   name?: string | undefined;
   /**

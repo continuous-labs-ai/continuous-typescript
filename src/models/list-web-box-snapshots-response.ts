@@ -15,13 +15,13 @@ import {
 
 export type ListWebBoxSnapshotsResponse = {
   /**
+   * Snapshots in this page.
+   */
+  data: Array<WebBoxSnapshot>;
+  /**
    * Cursor for the next page, or null.
    */
   nextCursor: string | null;
-  /**
-   * Web Box Snapshots in this page.
-   */
-  snapshots: Array<WebBoxSnapshot>;
 };
 
 /** @internal */
@@ -30,8 +30,8 @@ export const ListWebBoxSnapshotsResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    data: z.array(WebBoxSnapshot$inboundSchema),
     next_cursor: types.nullable(types.string()),
-    snapshots: z.array(WebBoxSnapshot$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

@@ -1,6 +1,6 @@
 # WebBoxStatus
 
-starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+starting while its runtime boots; running while it serves its app; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Web Boxes. A start resumes the saved state.
 
 ## Example Usage
 
@@ -15,5 +15,5 @@ let value: WebBoxStatus = "stopped";
 ## Values
 
 ```typescript
-"starting" | "running" | "stopping" | "stopped" | Unrecognized<string>
+"starting" | "running" | "stopping" | "stopped" | "deleted" | Unrecognized<string>
 ```

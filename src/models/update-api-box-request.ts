@@ -6,9 +6,9 @@ import * as z from "zod/v4-mini";
 
 export type UpdateAPIBoxRequest = {
   /**
-   * Replacement customer JSON metadata, up to 16 KiB and 64 nesting levels, or null to clear it.
+   * Replacement customer metadata, or null to clear it. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
    */
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | null | undefined;
   /**
    * New name.
    */
@@ -17,7 +17,7 @@ export type UpdateAPIBoxRequest = {
 
 /** @internal */
 export type UpdateAPIBoxRequest$Outbound = {
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | null | undefined;
   name?: string | undefined;
 };
 
@@ -26,7 +26,7 @@ export const UpdateAPIBoxRequest$outboundSchema: z.ZodMiniType<
   UpdateAPIBoxRequest$Outbound,
   UpdateAPIBoxRequest
 > = z.object({
-  metadata: z.optional(z.any()),
+  metadata: z.optional(z.nullable(z.record(z.string(), z.string()))),
   name: z.optional(z.string()),
 });
 

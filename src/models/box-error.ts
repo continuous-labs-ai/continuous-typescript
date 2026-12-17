@@ -4,35 +4,15 @@
 
 import * as z from "zod/v4-mini";
 import { safeParse } from "../lib/schemas.js";
-import * as openEnums from "../types/enums.js";
-import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
-/**
- * Stable Box error code: <box>_start_failed when its runtime did not start, <box>_runtime_lost when its runtime was lost, mcpbox_apibox_gone when an MCP Box's API Box was deleted, and mcpbox_apibox_unissued when that API Box has no stored token.
- */
-export const BoxErrorCode = {
-  ApiboxStartFailed: "apibox_start_failed",
-  ApiboxRuntimeLost: "apibox_runtime_lost",
-  WebboxStartFailed: "webbox_start_failed",
-  WebboxRuntimeLost: "webbox_runtime_lost",
-  McpboxStartFailed: "mcpbox_start_failed",
-  McpboxRuntimeLost: "mcpbox_runtime_lost",
-  McpboxApiboxGone: "mcpbox_apibox_gone",
-  McpboxApiboxUnissued: "mcpbox_apibox_unissued",
-} as const;
-/**
- * Stable Box error code: <box>_start_failed when its runtime did not start, <box>_runtime_lost when its runtime was lost, mcpbox_apibox_gone when an MCP Box's API Box was deleted, and mcpbox_apibox_unissued when that API Box has no stored token.
- */
-export type BoxErrorCode = OpenEnum<typeof BoxErrorCode>;
-
 export type BoxError = {
   /**
-   * Stable Box error code: <box>_start_failed when its runtime did not start, <box>_runtime_lost when its runtime was lost, mcpbox_apibox_gone when an MCP Box's API Box was deleted, and mcpbox_apibox_unissued when that API Box has no stored token.
+   * Stable error code, such as box_start_failed when its runtime did not start and box_runtime_lost when its runtime was lost.
    */
-  code: BoxErrorCode;
+  code: string;
   /**
    * Safe human-readable error detail.
    */
@@ -40,13 +20,9 @@ export type BoxError = {
 };
 
 /** @internal */
-export const BoxErrorCode$inboundSchema: z.ZodMiniType<BoxErrorCode, unknown> =
-  openEnums.inboundSchema(BoxErrorCode);
-
-/** @internal */
 export const BoxError$inboundSchema: z.ZodMiniType<BoxError, unknown> = z
   .object({
-    code: BoxErrorCode$inboundSchema,
+    code: types.string(),
     detail: types.string(),
   });
 

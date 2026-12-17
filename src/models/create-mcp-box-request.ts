@@ -9,11 +9,11 @@ export type CreateMCPBoxRequest = {
   /**
    * An API Box of the workspace, started from the API Box Snapshot the MCP Box Snapshot was built against.
    */
-  apiboxId: string;
+  apiBoxId: string;
   /**
-   * Customer JSON metadata, up to 16 KiB and 64 nesting levels.
+   * Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
    */
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | undefined;
   /**
    * Name for the MCP Box. Omission generates a name.
    */
@@ -26,8 +26,8 @@ export type CreateMCPBoxRequest = {
 
 /** @internal */
 export type CreateMCPBoxRequest$Outbound = {
-  apibox_id: string;
-  metadata?: any | undefined;
+  api_box_id: string;
+  metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
   snapshot_id: string;
 };
@@ -38,14 +38,14 @@ export const CreateMCPBoxRequest$outboundSchema: z.ZodMiniType<
   CreateMCPBoxRequest
 > = z.pipe(
   z.object({
-    apiboxId: z.string(),
-    metadata: z.optional(z.any()),
+    apiBoxId: z.string(),
+    metadata: z.optional(z.record(z.string(), z.string())),
     name: z.optional(z.string()),
     snapshotId: z.string(),
   }),
   z.transform((v) => {
     return remap$(v, {
-      apiboxId: "apibox_id",
+      apiBoxId: "api_box_id",
       snapshotId: "snapshot_id",
     });
   }),

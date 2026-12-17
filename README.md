@@ -82,11 +82,11 @@ For supported JavaScript runtimes, please consult [RUNTIMES.md](RUNTIMES.md).
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiBoxBuilds.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -105,20 +105,20 @@ run();
 
 This SDK supports the following security scheme globally:
 
-| Name         | Type | Scheme      | Environment Variable      |
-| ------------ | ---- | ----------- | ------------------------- |
-| `apiKeyAuth` | http | HTTP Bearer | `CONTINUOUS_API_KEY_AUTH` |
+| Name     | Type | Scheme      | Environment Variable |
+| -------- | ---- | ----------- | -------------------- |
+| `apiKey` | http | HTTP Bearer | `CONTINUOUS_API_KEY` |
 
-To authenticate with the API the `apiKeyAuth` parameter must be set when initializing the SDK client instance. For example:
+To authenticate with the API the `apiKey` parameter must be set when initializing the SDK client instance. For example:
 ```typescript
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiBoxBuilds.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -136,20 +136,24 @@ run();
 <details open>
 <summary>Available methods</summary>
 
-### [ApiboxSnapshots](docs/sdks/apiboxsnapshots/README.md)
+### [ApiBoxBuilds](docs/sdks/apiboxbuilds/README.md)
+
+* [list](docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
+* [create](docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+* [get](docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
+* [cancel](docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
+* [pause](docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
+* [resume](docs/sdks/apiboxbuilds/README.md#resume) - Resume API Box build
+
+### [ApiBoxSnapshots](docs/sdks/apiboxsnapshots/README.md)
 
 * [list](docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
-* [create](docs/sdks/apiboxsnapshots/README.md#create) - Create API Box Snapshot
 * [delete](docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
 * [get](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
 * [update](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
-* [cancel](docs/sdks/apiboxsnapshots/README.md#cancel) - Cancel API Box Snapshot build
 * [clone](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
-* [getModel](docs/sdks/apiboxsnapshots/README.md#getmodel) - Get API Box Snapshot model
-* [pause](docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
-* [resume](docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
 
-### [Apiboxes](docs/sdks/apiboxes/README.md)
+### [ApiBoxes](docs/sdks/apiboxes/README.md)
 
 * [list](docs/sdks/apiboxes/README.md#list) - List API Boxes
 * [create](docs/sdks/apiboxes/README.md#create) - Create API Box
@@ -160,19 +164,19 @@ run();
 * [listRecords](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
 * [importRecords](docs/sdks/apiboxes/README.md#importrecords) - Import API Box records
 * [listRecordCounts](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
-* [saveSnapshot](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
+* [save](docs/sdks/apiboxes/README.md#save) - Save API Box as Snapshot
 * [start](docs/sdks/apiboxes/README.md#start) - Start API Box
 * [listSteps](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
 * [stop](docs/sdks/apiboxes/README.md#stop) - Stop API Box
 
-### [CloudboxSnapshots](docs/sdks/cloudboxsnapshots/README.md)
+### [CloudBoxSnapshots](docs/sdks/cloudboxsnapshots/README.md)
 
 * [list](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
 * [delete](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
 * [get](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
 * [update](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
 
-### [Cloudboxes](docs/sdks/cloudboxes/README.md)
+### [CloudBoxes](docs/sdks/cloudboxes/README.md)
 
 * [list](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
 * [create](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
@@ -180,7 +184,7 @@ run();
 * [get](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
 * [update](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
 * [listPublicAddresses](docs/sdks/cloudboxes/README.md#listpublicaddresses) - List Cloud Box public addresses
-* [saveSnapshot](docs/sdks/cloudboxes/README.md#savesnapshot) - Save Cloud Box as Snapshot
+* [save](docs/sdks/cloudboxes/README.md#save) - Save Cloud Box as Snapshot
 * [start](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
 * [stop](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
 
@@ -192,43 +196,52 @@ run();
 * [get](docs/sdks/credentials/README.md#get) - Get credential
 * [update](docs/sdks/credentials/README.md#update) - Update credential
 
-### [McpboxSnapshots](docs/sdks/mcpboxsnapshots/README.md)
+### [McpBoxBuilds](docs/sdks/mcpboxbuilds/README.md)
+
+* [list](docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
+* [create](docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+* [get](docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
+* [cancel](docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
+* [pause](docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
+* [resume](docs/sdks/mcpboxbuilds/README.md#resume) - Resume MCP Box build
+
+### [McpBoxSnapshots](docs/sdks/mcpboxsnapshots/README.md)
 
 * [list](docs/sdks/mcpboxsnapshots/README.md#list) - List MCP Box Snapshots
-* [create](docs/sdks/mcpboxsnapshots/README.md#create) - Create MCP Box Snapshot
 * [delete](docs/sdks/mcpboxsnapshots/README.md#delete) - Delete MCP Box Snapshot
 * [get](docs/sdks/mcpboxsnapshots/README.md#get) - Get MCP Box Snapshot
 * [update](docs/sdks/mcpboxsnapshots/README.md#update) - Update MCP Box Snapshot
-* [cancel](docs/sdks/mcpboxsnapshots/README.md#cancel) - Cancel MCP Box Snapshot build
 * [clone](docs/sdks/mcpboxsnapshots/README.md#clone) - Clone MCP Box Snapshot
-* [pause](docs/sdks/mcpboxsnapshots/README.md#pause) - Pause MCP Box Snapshot build
-* [resume](docs/sdks/mcpboxsnapshots/README.md#resume) - Resume MCP Box Snapshot build
 
-### [Mcpboxes](docs/sdks/mcpboxes/README.md)
+### [McpBoxes](docs/sdks/mcpboxes/README.md)
 
 * [list](docs/sdks/mcpboxes/README.md#list) - List MCP Boxes
 * [create](docs/sdks/mcpboxes/README.md#create) - Create MCP Box
 * [delete](docs/sdks/mcpboxes/README.md#delete) - Delete MCP Box
 * [get](docs/sdks/mcpboxes/README.md#get) - Get MCP Box
 * [update](docs/sdks/mcpboxes/README.md#update) - Update MCP Box
-* [saveSnapshot](docs/sdks/mcpboxes/README.md#savesnapshot) - Save MCP Box as Snapshot
+* [save](docs/sdks/mcpboxes/README.md#save) - Save MCP Box as Snapshot
 * [start](docs/sdks/mcpboxes/README.md#start) - Start MCP Box
 * [stop](docs/sdks/mcpboxes/README.md#stop) - Stop MCP Box
 
-### [WebboxSnapshots](docs/sdks/webboxsnapshots/README.md)
+### [WebBoxBuilds](docs/sdks/webboxbuilds/README.md)
+
+* [list](docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
+* [create](docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+* [get](docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
+* [cancel](docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
+* [pause](docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
+* [resume](docs/sdks/webboxbuilds/README.md#resume) - Resume Web Box build
+
+### [WebBoxSnapshots](docs/sdks/webboxsnapshots/README.md)
 
 * [list](docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
-* [create](docs/sdks/webboxsnapshots/README.md#create) - Create Web Box Snapshot
 * [delete](docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
 * [get](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
 * [update](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
-* [cancel](docs/sdks/webboxsnapshots/README.md#cancel) - Cancel Web Box Snapshot build
 * [clone](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
-* [getModel](docs/sdks/webboxsnapshots/README.md#getmodel) - Get Web Box Snapshot model
-* [pause](docs/sdks/webboxsnapshots/README.md#pause) - Pause Web Box Snapshot build
-* [resume](docs/sdks/webboxsnapshots/README.md#resume) - Resume Web Box Snapshot build
 
-### [Webboxes](docs/sdks/webboxes/README.md)
+### [WebBoxes](docs/sdks/webboxes/README.md)
 
 * [list](docs/sdks/webboxes/README.md#list) - List Web Boxes
 * [create](docs/sdks/webboxes/README.md#create) - Create Web Box
@@ -239,7 +252,7 @@ run();
 * [listRecords](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
 * [importRecords](docs/sdks/webboxes/README.md#importrecords) - Import Web Box records
 * [listRecordCounts](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
-* [saveSnapshot](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
+* [save](docs/sdks/webboxes/README.md#save) - Save Web Box as Snapshot
 * [start](docs/sdks/webboxes/README.md#start) - Start Web Box
 * [listSteps](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
 * [stop](docs/sdks/webboxes/README.md#stop) - Stop Web Box
@@ -262,87 +275,91 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 
 <summary>Available standalone functions</summary>
 
-- [`apiboxesCreate`](docs/sdks/apiboxes/README.md#create) - Create API Box
-- [`apiboxesDelete`](docs/sdks/apiboxes/README.md#delete) - Delete API Box
-- [`apiboxesGet`](docs/sdks/apiboxes/README.md#get) - Get API Box
-- [`apiboxesImportFiles`](docs/sdks/apiboxes/README.md#importfiles) - Import API Box files
-- [`apiboxesImportRecords`](docs/sdks/apiboxes/README.md#importrecords) - Import API Box records
-- [`apiboxesList`](docs/sdks/apiboxes/README.md#list) - List API Boxes
-- [`apiboxesListRecordCounts`](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
-- [`apiboxesListRecords`](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
-- [`apiboxesListSteps`](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
-- [`apiboxesSaveSnapshot`](docs/sdks/apiboxes/README.md#savesnapshot) - Save API Box as Snapshot
-- [`apiboxesStart`](docs/sdks/apiboxes/README.md#start) - Start API Box
-- [`apiboxesStop`](docs/sdks/apiboxes/README.md#stop) - Stop API Box
-- [`apiboxesUpdate`](docs/sdks/apiboxes/README.md#update) - Update API Box
-- [`apiboxSnapshotsCancel`](docs/sdks/apiboxsnapshots/README.md#cancel) - Cancel API Box Snapshot build
-- [`apiboxSnapshotsClone`](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
-- [`apiboxSnapshotsCreate`](docs/sdks/apiboxsnapshots/README.md#create) - Create API Box Snapshot
-- [`apiboxSnapshotsDelete`](docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
-- [`apiboxSnapshotsGet`](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
-- [`apiboxSnapshotsGetModel`](docs/sdks/apiboxsnapshots/README.md#getmodel) - Get API Box Snapshot model
-- [`apiboxSnapshotsList`](docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
-- [`apiboxSnapshotsPause`](docs/sdks/apiboxsnapshots/README.md#pause) - Pause API Box Snapshot build
-- [`apiboxSnapshotsResume`](docs/sdks/apiboxsnapshots/README.md#resume) - Resume API Box Snapshot build
-- [`apiboxSnapshotsUpdate`](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
-- [`cloudboxesCreate`](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
-- [`cloudboxesDelete`](docs/sdks/cloudboxes/README.md#delete) - Delete Cloud Box
-- [`cloudboxesGet`](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
-- [`cloudboxesList`](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
-- [`cloudboxesListPublicAddresses`](docs/sdks/cloudboxes/README.md#listpublicaddresses) - List Cloud Box public addresses
-- [`cloudboxesSaveSnapshot`](docs/sdks/cloudboxes/README.md#savesnapshot) - Save Cloud Box as Snapshot
-- [`cloudboxesStart`](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
-- [`cloudboxesStop`](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
-- [`cloudboxesUpdate`](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
-- [`cloudboxSnapshotsDelete`](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
-- [`cloudboxSnapshotsGet`](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
-- [`cloudboxSnapshotsList`](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
-- [`cloudboxSnapshotsUpdate`](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
+- [`apiBoxBuildsCancel`](docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
+- [`apiBoxBuildsCreate`](docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+- [`apiBoxBuildsGet`](docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
+- [`apiBoxBuildsList`](docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
+- [`apiBoxBuildsPause`](docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
+- [`apiBoxBuildsResume`](docs/sdks/apiboxbuilds/README.md#resume) - Resume API Box build
+- [`apiBoxesCreate`](docs/sdks/apiboxes/README.md#create) - Create API Box
+- [`apiBoxesDelete`](docs/sdks/apiboxes/README.md#delete) - Delete API Box
+- [`apiBoxesGet`](docs/sdks/apiboxes/README.md#get) - Get API Box
+- [`apiBoxesImportFiles`](docs/sdks/apiboxes/README.md#importfiles) - Import API Box files
+- [`apiBoxesImportRecords`](docs/sdks/apiboxes/README.md#importrecords) - Import API Box records
+- [`apiBoxesList`](docs/sdks/apiboxes/README.md#list) - List API Boxes
+- [`apiBoxesListRecordCounts`](docs/sdks/apiboxes/README.md#listrecordcounts) - List API Box record counts
+- [`apiBoxesListRecords`](docs/sdks/apiboxes/README.md#listrecords) - List API Box records
+- [`apiBoxesListSteps`](docs/sdks/apiboxes/README.md#liststeps) - List API Box steps
+- [`apiBoxesSave`](docs/sdks/apiboxes/README.md#save) - Save API Box as Snapshot
+- [`apiBoxesStart`](docs/sdks/apiboxes/README.md#start) - Start API Box
+- [`apiBoxesStop`](docs/sdks/apiboxes/README.md#stop) - Stop API Box
+- [`apiBoxesUpdate`](docs/sdks/apiboxes/README.md#update) - Update API Box
+- [`apiBoxSnapshotsClone`](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
+- [`apiBoxSnapshotsDelete`](docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
+- [`apiBoxSnapshotsGet`](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
+- [`apiBoxSnapshotsList`](docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
+- [`apiBoxSnapshotsUpdate`](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
+- [`cloudBoxesCreate`](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
+- [`cloudBoxesDelete`](docs/sdks/cloudboxes/README.md#delete) - Delete Cloud Box
+- [`cloudBoxesGet`](docs/sdks/cloudboxes/README.md#get) - Get Cloud Box
+- [`cloudBoxesList`](docs/sdks/cloudboxes/README.md#list) - List Cloud Boxes
+- [`cloudBoxesListPublicAddresses`](docs/sdks/cloudboxes/README.md#listpublicaddresses) - List Cloud Box public addresses
+- [`cloudBoxesSave`](docs/sdks/cloudboxes/README.md#save) - Save Cloud Box as Snapshot
+- [`cloudBoxesStart`](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
+- [`cloudBoxesStop`](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
+- [`cloudBoxesUpdate`](docs/sdks/cloudboxes/README.md#update) - Update Cloud Box
+- [`cloudBoxSnapshotsDelete`](docs/sdks/cloudboxsnapshots/README.md#delete) - Delete Cloud Box Snapshot
+- [`cloudBoxSnapshotsGet`](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
+- [`cloudBoxSnapshotsList`](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
+- [`cloudBoxSnapshotsUpdate`](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
 - [`credentialsCreate`](docs/sdks/credentials/README.md#create) - Create credential
 - [`credentialsDelete`](docs/sdks/credentials/README.md#delete) - Delete credential
 - [`credentialsGet`](docs/sdks/credentials/README.md#get) - Get credential
 - [`credentialsList`](docs/sdks/credentials/README.md#list) - List credentials
 - [`credentialsUpdate`](docs/sdks/credentials/README.md#update) - Update credential
-- [`mcpboxesCreate`](docs/sdks/mcpboxes/README.md#create) - Create MCP Box
-- [`mcpboxesDelete`](docs/sdks/mcpboxes/README.md#delete) - Delete MCP Box
-- [`mcpboxesGet`](docs/sdks/mcpboxes/README.md#get) - Get MCP Box
-- [`mcpboxesList`](docs/sdks/mcpboxes/README.md#list) - List MCP Boxes
-- [`mcpboxesSaveSnapshot`](docs/sdks/mcpboxes/README.md#savesnapshot) - Save MCP Box as Snapshot
-- [`mcpboxesStart`](docs/sdks/mcpboxes/README.md#start) - Start MCP Box
-- [`mcpboxesStop`](docs/sdks/mcpboxes/README.md#stop) - Stop MCP Box
-- [`mcpboxesUpdate`](docs/sdks/mcpboxes/README.md#update) - Update MCP Box
-- [`mcpboxSnapshotsCancel`](docs/sdks/mcpboxsnapshots/README.md#cancel) - Cancel MCP Box Snapshot build
-- [`mcpboxSnapshotsClone`](docs/sdks/mcpboxsnapshots/README.md#clone) - Clone MCP Box Snapshot
-- [`mcpboxSnapshotsCreate`](docs/sdks/mcpboxsnapshots/README.md#create) - Create MCP Box Snapshot
-- [`mcpboxSnapshotsDelete`](docs/sdks/mcpboxsnapshots/README.md#delete) - Delete MCP Box Snapshot
-- [`mcpboxSnapshotsGet`](docs/sdks/mcpboxsnapshots/README.md#get) - Get MCP Box Snapshot
-- [`mcpboxSnapshotsList`](docs/sdks/mcpboxsnapshots/README.md#list) - List MCP Box Snapshots
-- [`mcpboxSnapshotsPause`](docs/sdks/mcpboxsnapshots/README.md#pause) - Pause MCP Box Snapshot build
-- [`mcpboxSnapshotsResume`](docs/sdks/mcpboxsnapshots/README.md#resume) - Resume MCP Box Snapshot build
-- [`mcpboxSnapshotsUpdate`](docs/sdks/mcpboxsnapshots/README.md#update) - Update MCP Box Snapshot
-- [`webboxesCreate`](docs/sdks/webboxes/README.md#create) - Create Web Box
-- [`webboxesDelete`](docs/sdks/webboxes/README.md#delete) - Delete Web Box
-- [`webboxesGet`](docs/sdks/webboxes/README.md#get) - Get Web Box
-- [`webboxesImportFiles`](docs/sdks/webboxes/README.md#importfiles) - Import Web Box files
-- [`webboxesImportRecords`](docs/sdks/webboxes/README.md#importrecords) - Import Web Box records
-- [`webboxesList`](docs/sdks/webboxes/README.md#list) - List Web Boxes
-- [`webboxesListRecordCounts`](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
-- [`webboxesListRecords`](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
-- [`webboxesListSteps`](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
-- [`webboxesSaveSnapshot`](docs/sdks/webboxes/README.md#savesnapshot) - Save Web Box as Snapshot
-- [`webboxesStart`](docs/sdks/webboxes/README.md#start) - Start Web Box
-- [`webboxesStop`](docs/sdks/webboxes/README.md#stop) - Stop Web Box
-- [`webboxesUpdate`](docs/sdks/webboxes/README.md#update) - Update Web Box
-- [`webboxSnapshotsCancel`](docs/sdks/webboxsnapshots/README.md#cancel) - Cancel Web Box Snapshot build
-- [`webboxSnapshotsClone`](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
-- [`webboxSnapshotsCreate`](docs/sdks/webboxsnapshots/README.md#create) - Create Web Box Snapshot
-- [`webboxSnapshotsDelete`](docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
-- [`webboxSnapshotsGet`](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
-- [`webboxSnapshotsGetModel`](docs/sdks/webboxsnapshots/README.md#getmodel) - Get Web Box Snapshot model
-- [`webboxSnapshotsList`](docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
-- [`webboxSnapshotsPause`](docs/sdks/webboxsnapshots/README.md#pause) - Pause Web Box Snapshot build
-- [`webboxSnapshotsResume`](docs/sdks/webboxsnapshots/README.md#resume) - Resume Web Box Snapshot build
-- [`webboxSnapshotsUpdate`](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
+- [`mcpBoxBuildsCancel`](docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
+- [`mcpBoxBuildsCreate`](docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+- [`mcpBoxBuildsGet`](docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
+- [`mcpBoxBuildsList`](docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
+- [`mcpBoxBuildsPause`](docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
+- [`mcpBoxBuildsResume`](docs/sdks/mcpboxbuilds/README.md#resume) - Resume MCP Box build
+- [`mcpBoxesCreate`](docs/sdks/mcpboxes/README.md#create) - Create MCP Box
+- [`mcpBoxesDelete`](docs/sdks/mcpboxes/README.md#delete) - Delete MCP Box
+- [`mcpBoxesGet`](docs/sdks/mcpboxes/README.md#get) - Get MCP Box
+- [`mcpBoxesList`](docs/sdks/mcpboxes/README.md#list) - List MCP Boxes
+- [`mcpBoxesSave`](docs/sdks/mcpboxes/README.md#save) - Save MCP Box as Snapshot
+- [`mcpBoxesStart`](docs/sdks/mcpboxes/README.md#start) - Start MCP Box
+- [`mcpBoxesStop`](docs/sdks/mcpboxes/README.md#stop) - Stop MCP Box
+- [`mcpBoxesUpdate`](docs/sdks/mcpboxes/README.md#update) - Update MCP Box
+- [`mcpBoxSnapshotsClone`](docs/sdks/mcpboxsnapshots/README.md#clone) - Clone MCP Box Snapshot
+- [`mcpBoxSnapshotsDelete`](docs/sdks/mcpboxsnapshots/README.md#delete) - Delete MCP Box Snapshot
+- [`mcpBoxSnapshotsGet`](docs/sdks/mcpboxsnapshots/README.md#get) - Get MCP Box Snapshot
+- [`mcpBoxSnapshotsList`](docs/sdks/mcpboxsnapshots/README.md#list) - List MCP Box Snapshots
+- [`mcpBoxSnapshotsUpdate`](docs/sdks/mcpboxsnapshots/README.md#update) - Update MCP Box Snapshot
+- [`webBoxBuildsCancel`](docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
+- [`webBoxBuildsCreate`](docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+- [`webBoxBuildsGet`](docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
+- [`webBoxBuildsList`](docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
+- [`webBoxBuildsPause`](docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
+- [`webBoxBuildsResume`](docs/sdks/webboxbuilds/README.md#resume) - Resume Web Box build
+- [`webBoxesCreate`](docs/sdks/webboxes/README.md#create) - Create Web Box
+- [`webBoxesDelete`](docs/sdks/webboxes/README.md#delete) - Delete Web Box
+- [`webBoxesGet`](docs/sdks/webboxes/README.md#get) - Get Web Box
+- [`webBoxesImportFiles`](docs/sdks/webboxes/README.md#importfiles) - Import Web Box files
+- [`webBoxesImportRecords`](docs/sdks/webboxes/README.md#importrecords) - Import Web Box records
+- [`webBoxesList`](docs/sdks/webboxes/README.md#list) - List Web Boxes
+- [`webBoxesListRecordCounts`](docs/sdks/webboxes/README.md#listrecordcounts) - List Web Box record counts
+- [`webBoxesListRecords`](docs/sdks/webboxes/README.md#listrecords) - List Web Box records
+- [`webBoxesListSteps`](docs/sdks/webboxes/README.md#liststeps) - List Web Box steps
+- [`webBoxesSave`](docs/sdks/webboxes/README.md#save) - Save Web Box as Snapshot
+- [`webBoxesStart`](docs/sdks/webboxes/README.md#start) - Start Web Box
+- [`webBoxesStop`](docs/sdks/webboxes/README.md#stop) - Stop Web Box
+- [`webBoxesUpdate`](docs/sdks/webboxes/README.md#update) - Update Web Box
+- [`webBoxSnapshotsClone`](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
+- [`webBoxSnapshotsDelete`](docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
+- [`webBoxSnapshotsGet`](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
+- [`webBoxSnapshotsList`](docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
+- [`webBoxSnapshotsUpdate`](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
 
 </details>
 <!-- End Standalone functions [standalone-funcs] -->
@@ -363,11 +380,11 @@ Here's an example of one such pagination call:
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiBoxBuilds.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -397,11 +414,11 @@ Certain SDK methods accept files as part of a multi-part request. It is possible
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxSnapshots.create({
+  const result = await continuous.apiBoxBuilds.create({
     body: {
       request: {},
     },
@@ -425,11 +442,11 @@ To change the default retry strategy for a single API call, simply provide a ret
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({}, {
+  const result = await continuous.apiBoxBuilds.list({}, {
     retries: {
       strategy: "backoff",
       backoff: {
@@ -466,11 +483,11 @@ const continuous = new Continuous({
     },
     retryConnectionErrors: false,
   },
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiBoxBuilds.list({});
 
   for await (const page of result) {
     console.log(page);
@@ -502,12 +519,12 @@ import { Continuous } from "@continuous-labs/sdk";
 import * as errors from "@continuous-labs/sdk/models/errors";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
   try {
-    const result = await continuous.apiboxes.list({});
+    const result = await continuous.apiBoxBuilds.list({});
 
     for await (const page of result) {
       console.log(page);
@@ -538,7 +555,7 @@ run();
 ### Error Classes
 **Primary errors:**
 * [`ContinuousError`](./src/models/errors/continuous-error.ts): The base class for HTTP error responses.
-  * [`APIError`](./src/models/errors/api-error.ts): Generic error.
+  * [`APIError`](./src/models/errors/api-error.ts): Bad Request.
 
 <details><summary>Less common errors (6)</summary>
 
@@ -569,11 +586,11 @@ import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
   serverURL: "https://api.continuouslabs.ai",
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiBoxBuilds.list({});
 
   for await (const page of result) {
     console.log(page);

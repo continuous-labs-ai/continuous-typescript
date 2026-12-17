@@ -9,10 +9,6 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
-import {
-  CloudBoxSnapshotError,
-  CloudBoxSnapshotError$inboundSchema,
-} from "./cloud-box-snapshot-error.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 /**
@@ -28,27 +24,24 @@ export const CloudBoxSnapshotSource = {
 export type CloudBoxSnapshotSource = OpenEnum<typeof CloudBoxSnapshotSource>;
 
 /**
- * creating while a save runs. A Cloud Box can start from a ready Snapshot. unavailable is a catalog Snapshot a newer revision replaced.
+ * Always ready: Cloud Boxes can start from every Snapshot these paths return.
  */
 export const CloudBoxSnapshotStatus = {
-  Creating: "creating",
   Ready: "ready",
-  Failed: "failed",
-  Unavailable: "unavailable",
 } as const;
 /**
- * creating while a save runs. A Cloud Box can start from a ready Snapshot. unavailable is a catalog Snapshot a newer revision replaced.
+ * Always ready: Cloud Boxes can start from every Snapshot these paths return.
  */
 export type CloudBoxSnapshotStatus = OpenEnum<typeof CloudBoxSnapshotStatus>;
 
 /**
- * Platform the Snapshot is compatible with. Cloud Boxes take their Snapshot's type.
+ * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
  */
 export const CloudBoxSnapshotType = {
   Aws: "aws",
 } as const;
 /**
- * Platform the Snapshot is compatible with. Cloud Boxes take their Snapshot's type.
+ * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
  */
 export type CloudBoxSnapshotType = OpenEnum<typeof CloudBoxSnapshotType>;
 
@@ -57,17 +50,16 @@ export type CloudBoxSnapshot = {
    * Snapshot creation time.
    */
   createdAt: Date;
-  error: CloudBoxSnapshotError | null;
   /**
-   * Snapshot ID.
+   * Cloud Box Snapshot ID.
    */
   id: string;
   /**
-   * Customer JSON metadata, or null.
+   * Customer metadata, or null.
    */
-  metadata: any;
+  metadata: { [k: string]: string } | null;
   /**
-   * Snapshot name, for example aws for the catalog's empty Snapshot.
+   * Snapshot name, for example aws for the catalog's empty Snapshot. The ID is its identity, and names need not be unique.
    */
   name: string;
   /**
@@ -75,15 +67,15 @@ export type CloudBoxSnapshot = {
    */
   source: CloudBoxSnapshotSource;
   /**
-   * ID of the Cloud Box a saved Snapshot captured, which it keeps after that Cloud Box is deleted, or null for the catalog.
+   * The Cloud Box the Snapshot was saved from, which it keeps after that Cloud Box is deleted, or null for the catalog.
    */
   sourceBoxId: string | null;
   /**
-   * creating while a save runs. A Cloud Box can start from a ready Snapshot. unavailable is a catalog Snapshot a newer revision replaced.
+   * Always ready: Cloud Boxes can start from every Snapshot these paths return.
    */
   status: CloudBoxSnapshotStatus;
   /**
-   * Platform the Snapshot is compatible with. Cloud Boxes take their Snapshot's type.
+   * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
    */
   type: CloudBoxSnapshotType;
 };
@@ -113,9 +105,8 @@ export const CloudBoxSnapshot$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     created_at: types.date(),
-    error: types.nullable(CloudBoxSnapshotError$inboundSchema),
     id: types.string(),
-    metadata: z.any(),
+    metadata: types.nullable(z.record(z.string(), types.string())),
     name: types.string(),
     source: CloudBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),
