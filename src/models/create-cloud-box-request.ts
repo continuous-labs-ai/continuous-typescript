@@ -7,22 +7,22 @@ import { remap as remap$ } from "../lib/primitives.js";
 
 export type CreateCloudBoxRequest = {
   /**
-   * Customer JSON metadata, up to 16 KiB and 64 nesting levels. Omission uses null.
+   * Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
    */
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | undefined;
   /**
-   * Cloud Box name. Omission generates a name.
+   * Name for the Cloud Box. Omission generates a name.
    */
   name?: string | undefined;
   /**
-   * ID of a ready Snapshot. A Cloud Box from a saved Snapshot keeps the account of the Cloud Box it was saved from.
+   * A ready Cloud Box Snapshot of the workspace or the catalog.
    */
   snapshotId: string;
 };
 
 /** @internal */
 export type CreateCloudBoxRequest$Outbound = {
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
   snapshot_id: string;
 };
@@ -33,7 +33,7 @@ export const CreateCloudBoxRequest$outboundSchema: z.ZodMiniType<
   CreateCloudBoxRequest
 > = z.pipe(
   z.object({
-    metadata: z.optional(z.any()),
+    metadata: z.optional(z.record(z.string(), z.string())),
     name: z.optional(z.string()),
     snapshotId: z.string(),
   }),

@@ -9,36 +9,41 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import {
+  APIBoxConnection,
+  APIBoxConnection$inboundSchema,
+} from "./api-box-connection.js";
 import { BoxError, BoxError$inboundSchema } from "./box-error.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 /**
- * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+ * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted API Boxes. A start resumes the saved state.
  */
 export const APIBoxStatus = {
   Starting: "starting",
   Running: "running",
   Stopping: "stopping",
   Stopped: "stopped",
+  Deleted: "deleted",
 } as const;
 /**
- * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+ * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted API Boxes. A start resumes the saved state.
  */
 export type APIBoxStatus = OpenEnum<typeof APIBoxStatus>;
 
 export type APIBox = {
   /**
+   * How to reach the API Box. Null on each API Box of a list; get the API Box to read it.
+   */
+  connection: APIBoxConnection | null;
+  /**
    * API Box creation time.
    */
   createdAt: Date;
   /**
-   * When the Box was deleted, in a list of deleted Boxes; null otherwise.
+   * When the API Box was deleted, or null.
    */
   deletedAt: Date | null;
-  /**
-   * Base URL of the API Box's API. Send the API Box's token in X-Continuous-Token.
-   */
-  endpoint: string;
   error: BoxError | null;
   /**
    * API Box ID.
@@ -49,27 +54,27 @@ export type APIBox = {
    */
   includeSampleData: boolean;
   /**
-   * Time of the Box's last data-plane activity.
+   * Time of the API Box's last data-plane activity.
    */
   lastActiveAt: Date;
   /**
-   * Customer JSON metadata, or null.
+   * Customer metadata, or null.
    */
-  metadata: any;
+  metadata: { [k: string]: string } | null;
   /**
    * API Box name. The ID is its identity, and names need not be unique.
    */
   name: string;
   /**
-   * The API Box Snapshot it started from; empty for a deleted API Box whose Snapshot is deleted too.
+   * The API Box Snapshot it started from, or null for a deleted API Box whose Snapshot is deleted too.
    */
-  snapshotId: string;
+  snapshotId: string | null;
   /**
-   * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime. A start resumes the saved state.
+   * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted API Boxes. A start resumes the saved state.
    */
   status: APIBoxStatus;
   /**
-   * When the Box entered its current status, such as how long it has been starting.
+   * When the API Box entered its current status.
    */
   statusChangedAt: Date;
 };
@@ -81,16 +86,16 @@ export const APIBoxStatus$inboundSchema: z.ZodMiniType<APIBoxStatus, unknown> =
 /** @internal */
 export const APIBox$inboundSchema: z.ZodMiniType<APIBox, unknown> = z.pipe(
   z.object({
+    connection: types.nullable(APIBoxConnection$inboundSchema),
     created_at: types.date(),
     deleted_at: types.nullable(types.date()),
-    endpoint: types.string(),
     error: types.nullable(BoxError$inboundSchema),
     id: types.string(),
     include_sample_data: types.boolean(),
     last_active_at: types.date(),
-    metadata: z.any(),
+    metadata: types.nullable(z.record(z.string(), types.string())),
     name: types.string(),
-    snapshot_id: types.string(),
+    snapshot_id: types.nullable(types.string()),
     status: APIBoxStatus$inboundSchema,
     status_changed_at: types.date(),
   }),

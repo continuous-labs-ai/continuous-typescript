@@ -4,22 +4,46 @@
 
 import * as z from "zod/v4-mini";
 import { safeParse } from "../lib/schemas.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
+/**
+ * How a client connects: with a browser.
+ */
+export const WebBoxConnectionType = {
+  Browser: "browser",
+} as const;
+/**
+ * How a client connects: with a browser.
+ */
+export type WebBoxConnectionType = OpenEnum<typeof WebBoxConnectionType>;
+
 export type WebBoxConnection = {
   /**
-   * URL that opens the Web Box's app.
+   * How a client connects: with a browser.
+   */
+  type: WebBoxConnectionType;
+  /**
+   * URL that opens the Web Box's app, at a host of its own.
    */
   url: string;
 };
+
+/** @internal */
+export const WebBoxConnectionType$inboundSchema: z.ZodMiniType<
+  WebBoxConnectionType,
+  unknown
+> = openEnums.inboundSchema(WebBoxConnectionType);
 
 /** @internal */
 export const WebBoxConnection$inboundSchema: z.ZodMiniType<
   WebBoxConnection,
   unknown
 > = z.object({
+  type: WebBoxConnectionType$inboundSchema,
   url: types.string(),
 });
 

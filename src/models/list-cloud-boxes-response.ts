@@ -12,9 +12,9 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ListCloudBoxesResponse = {
   /**
-   * Cloud Boxes in this page, newest first.
+   * Cloud Boxes in this page.
    */
-  cloudboxes: Array<CloudBox>;
+  data: Array<CloudBox>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +27,7 @@ export const ListCloudBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    cloudboxes: z.array(CloudBox$inboundSchema),
+    data: z.array(CloudBox$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {

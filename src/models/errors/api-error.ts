@@ -7,30 +7,36 @@ import * as types from "../../types/primitives.js";
 import * as models from "../index.js";
 import { ContinuousError } from "./continuous-error.js";
 
+/**
+ * Bad Request
+ */
 export type APIErrorData = {
   /**
-   * Stable machine-readable error code.
+   * Stable machine-readable error code. It names the condition, not the Box family.
    */
   code: string;
   /**
    * Safe human-readable error detail.
    */
   detail: string;
-  records: models.RecordsRefusal | null;
-  validation: models.SpecificationValidation | null;
+  records?: models.RecordsRefusal | null | undefined;
+  validation?: models.SpecificationValidation | null | undefined;
 };
 
+/**
+ * Bad Request
+ */
 export class APIError extends ContinuousError {
   /**
-   * Stable machine-readable error code.
+   * Stable machine-readable error code. It names the condition, not the Box family.
    */
   code: string;
   /**
    * Safe human-readable error detail.
    */
   detail: string;
-  records: models.RecordsRefusal | null;
-  validation: models.SpecificationValidation | null;
+  records?: models.RecordsRefusal | null | undefined;
+  validation?: models.SpecificationValidation | null | undefined;
 
   /** The original data that was passed to this error instance. */
   data$: APIErrorData;
@@ -46,8 +52,8 @@ export class APIError extends ContinuousError {
     this.data$ = err;
     this.code = err.code;
     this.detail = err.detail;
-    this.records = err.records;
-    this.validation = err.validation;
+    if (err.records != null) this.records = err.records;
+    if (err.validation != null) this.validation = err.validation;
 
     this.name = "APIError";
   }
@@ -58,8 +64,10 @@ export const APIError$inboundSchema: z.ZodMiniType<APIError, unknown> = z.pipe(
   z.object({
     code: types.string(),
     detail: types.string(),
-    records: types.nullable(models.RecordsRefusal$inboundSchema),
-    validation: types.nullable(models.SpecificationValidation$inboundSchema),
+    records: z.optional(z.nullable(models.RecordsRefusal$inboundSchema)),
+    validation: z.optional(
+      z.nullable(models.SpecificationValidation$inboundSchema),
+    ),
     request$: z.custom<Request>(x => x instanceof Request),
     response$: z.custom<Response>(x => x instanceof Response),
     body$: z.string(),

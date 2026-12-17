@@ -6,63 +6,31 @@
 import { ListWebBoxSnapshotsResponse } from "@continuous-labs/sdk/models";
 
 let value: ListWebBoxSnapshotsResponse = {
-  nextCursor: "<value>",
-  snapshots: [
+  data: [
     {
-      actors: [],
-      apiboxSnapshotId: "<id>",
-      build: {
-        agentState: "<value>",
-        hiddenLimitations: 999940,
-        lastActivityAt: new Date("2025-07-03T07:22:21.692Z"),
-        lastSubmission: "<value>",
-        lastTool: "<value>",
-        limitations: [],
-        model: "combined",
-        phase: "<value>",
-        qa: false,
-        reviewRound: 190163,
-        reviewRounds: 170650,
-        stage: "<value>",
-        submissions: 992879,
-        toolCalls: 468781,
-        waitedSeconds: 23888,
-        waiting: {
-          credentialIds: [],
-          deadline: new Date("2024-06-11T02:34:42.777Z"),
-          reason: "<value>",
-          since: new Date("2026-12-17T12:44:55.990Z"),
-          type: "time_limit",
-          userMessage: "<value>",
+      actors: [
+        {
+          default: true,
+          entity: "<value>",
+          id: "<id>",
+          name: "<value>",
+          role: "<value>",
         },
-        waitingUntil: new Date("2025-10-05T06:09:26.950Z"),
-        warnings: [
-          {
-            code: "spec.path_parameter_optional",
-            location: "<value>",
-            message: "<value>",
-            operations: [],
-          },
-        ],
-      },
+      ],
+      apiBoxSnapshotId: "<id>",
+      buildId: "<id>",
       composition: {
-        entities: 575503,
-        operations: 627005,
-        sample: false,
+        entities: 158126,
+        operations: 241870,
+        sample: true,
       },
-      createdAt: new Date("2025-11-03T20:53:19.559Z"),
-      credentialIds: [],
-      error: {
-        agentMessage: "<value>",
-        code: "specification_validation_failed",
-        detail: "<value>",
-        reason: "canceled",
-        userMessage: "<value>",
-        validation: {
-          issues: [],
-        },
-      },
-      hiddenLimitations: 66547,
+      createdAt: new Date("2026-09-08T09:23:30.240Z"),
+      credentialIds: [
+        "<value 1>",
+        "<value 2>",
+        "<value 3>",
+      ],
+      hiddenLimitations: 677287,
       id: "<id>",
       instructions: "<value>",
       limitations: [
@@ -72,27 +40,34 @@ let value: ListWebBoxSnapshotsResponse = {
           operations: [
             "<value 1>",
             "<value 2>",
-            "<value 3>",
           ],
-          reviewed: false,
+          reviewed: true,
         },
       ],
-      metadata: "<value>",
-      name: "<value>",
-      parentId: "<id>",
-      reference: "screenshots",
-      research: {
-        bytes: 763228,
-        pages: 871965,
-        status: "running",
+      metadata: {
+        "key": "<value>",
+        "key1": "<value>",
+        "key2": "<value>",
       },
-      source: "build",
-      sourceBoxId: "<id>",
+      name: "<value>",
+      parentSnapshotId: "<id>",
+      reference: "screenshots",
+      source: "catalog",
+      sourceBoxId: null,
       sourceSnapshotId: "<id>",
-      specKind: "recorded",
-      status: "canceled",
+      specKind: "wsdl",
+      status: "ready",
+      warnings: [
+        {
+          code: "spec.schema_limit",
+          location: "<value>",
+          message: "<value>",
+          operations: [],
+        },
+      ],
     },
   ],
+  nextCursor: "<value>",
 };
 ```
 
@@ -100,5 +75,5 @@ let value: ListWebBoxSnapshotsResponse = {
 
 | Field                                                    | Type                                                     | Required                                                 | Description                                              |
 | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `data`                                                   | [models.WebBoxSnapshot](../models/web-box-snapshot.md)[] | :heavy_check_mark:                                       | Snapshots in this page.                                  |
 | `nextCursor`                                             | *string*                                                 | :heavy_check_mark:                                       | Cursor for the next page, or null.                       |
-| `snapshots`                                              | [models.WebBoxSnapshot](../models/web-box-snapshot.md)[] | :heavy_check_mark:                                       | Web Box Snapshots in this page.                          |

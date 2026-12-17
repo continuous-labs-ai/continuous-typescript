@@ -104,8 +104,8 @@ async function $do(
     ),
   }));
 
-  const secConfig = await extractSecurity(client._options.apiKeyAuth);
-  const securityInput = secConfig == null ? {} : { apiKeyAuth: secConfig };
+  const secConfig = await extractSecurity(client._options.apiKey);
+  const securityInput = secConfig == null ? {} : { apiKey: secConfig };
   const requestSecurity = resolveGlobalSecurity(securityInput);
 
   const context = {
@@ -116,7 +116,7 @@ async function $do(
 
     resolvedSecurity: requestSecurity,
 
-    securitySource: client._options.apiKeyAuth,
+    securitySource: client._options.apiKey,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -167,11 +167,9 @@ async function $do(
     | SDKValidationError
   >(
     M.json(201, models.Credential$inboundSchema),
-    M.jsonErr(
-      [400, 401, 408, 409, 413, 415, 422],
-      errors.APIError$inboundSchema,
-      { ctype: "application/problem+json" },
-    ),
+    M.jsonErr([400, 401, 408, 413, 415, 422], errors.APIError$inboundSchema, {
+      ctype: "application/problem+json",
+    }),
     M.jsonErr([500, 503], errors.APIError$inboundSchema, {
       ctype: "application/problem+json",
     }),

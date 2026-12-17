@@ -8,10 +8,12 @@ merge, the default, writes each record in place of the record of its key and kee
 import { Mode } from "@continuous-labs/sdk/models";
 
 let value: Mode = "replace";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"merge" | "replace"
+"merge" | "replace" | Unrecognized<string>
 ```

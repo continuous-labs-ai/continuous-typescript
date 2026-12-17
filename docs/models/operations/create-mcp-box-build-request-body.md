@@ -1,0 +1,18 @@
+# CreateMcpBoxBuildRequestBody
+
+## Example Usage
+
+```typescript
+import { CreateMcpBoxBuildRequestBody } from "@continuous-labs/sdk/models/operations";
+
+let value: CreateMcpBoxBuildRequestBody = {
+  request: {},
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                            | Type                                                                                                                                                                                                             | Required                                                                                                                                                                                                         | Description                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `document`                                                                                                                                                                                                       | [operations.CreateMcpBoxBuildDocument](../../models/operations/create-mcp-box-build-document.md)[]                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                               | Vendor documentation the builder and reviewer read before they start, as repeated file parts: UTF-8 text (.md, .txt, .html, .json, .yaml, .xml, .csv) or PDF (.pdf). The documents share the request body limit. |
+| `request`                                                                                                                                                                                                        | [models.MCPBoxBuildRequest](../../models/mcp-box-build-request.md)                                                                                                                                               | :heavy_check_mark:                                                                                                                                                                                               | N/A                                                                                                                                                                                                              |

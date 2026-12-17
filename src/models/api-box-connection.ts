@@ -5,9 +5,22 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
+
+/**
+ * How a client connects: over HTTP.
+ */
+export const APIBoxConnectionType = {
+  Http: "http",
+} as const;
+/**
+ * How a client connects: over HTTP.
+ */
+export type APIBoxConnectionType = OpenEnum<typeof APIBoxConnectionType>;
 
 export type APIBoxConnection = {
   /**
@@ -15,14 +28,24 @@ export type APIBoxConnection = {
    */
   endpoint: string;
   /**
-   * Base URL of the private API that the web app calls, for an API Box that runs a web app: one paired with a Web Box, or one started from an API Box Snapshot saved from a Web Box pair, or from a clone of it. It takes the same token and never reaches an operation of the API. Send the path the web app sends: its own paths as they are, and a call to another host under /_origin/{host}/. Empty for any other API Box.
+   * Base URL of the private API that the web app calls, for an API Box that runs a web app. It takes the same token. Empty for any other API Box.
    */
   privateEndpoint: string;
   /**
-   * The API Box's token. Send it in X-Continuous-Token on each request to either endpoint.
+   * The Box token. Send it in X-Continuous-Token on each request to either endpoint. It lasts until the API Box is deleted.
    */
   token: string;
+  /**
+   * How a client connects: over HTTP.
+   */
+  type: APIBoxConnectionType;
 };
+
+/** @internal */
+export const APIBoxConnectionType$inboundSchema: z.ZodMiniType<
+  APIBoxConnectionType,
+  unknown
+> = openEnums.inboundSchema(APIBoxConnectionType);
 
 /** @internal */
 export const APIBoxConnection$inboundSchema: z.ZodMiniType<
@@ -33,6 +56,7 @@ export const APIBoxConnection$inboundSchema: z.ZodMiniType<
     endpoint: types.string(),
     private_endpoint: types.string(),
     token: types.string(),
+    type: APIBoxConnectionType$inboundSchema,
   }),
   z.transform((v) => {
     return remap$(v, {

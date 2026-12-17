@@ -3,35 +3,43 @@
  */
 
 import { ClientSDK } from "../lib/sdks.js";
-import { ApiboxSnapshots } from "./apibox-snapshots.js";
-import { Apiboxes } from "./apiboxes.js";
-import { CloudboxSnapshots } from "./cloudbox-snapshots.js";
-import { Cloudboxes } from "./cloudboxes.js";
+import { ApiBoxBuilds } from "./api-box-builds.js";
+import { ApiBoxSnapshots } from "./api-box-snapshots.js";
+import { ApiBoxes } from "./api-boxes.js";
+import { CloudBoxSnapshots } from "./cloud-box-snapshots.js";
+import { CloudBoxes } from "./cloud-boxes.js";
 import { Credentials } from "./credentials.js";
-import { McpboxSnapshots } from "./mcpbox-snapshots.js";
-import { Mcpboxes } from "./mcpboxes.js";
-import { WebboxSnapshots } from "./webbox-snapshots.js";
-import { Webboxes } from "./webboxes.js";
+import { McpBoxBuilds } from "./mcp-box-builds.js";
+import { McpBoxSnapshots } from "./mcp-box-snapshots.js";
+import { McpBoxes } from "./mcp-boxes.js";
+import { WebBoxBuilds } from "./web-box-builds.js";
+import { WebBoxSnapshots } from "./web-box-snapshots.js";
+import { WebBoxes } from "./web-boxes.js";
 
 export class Continuous extends ClientSDK {
-  private _apiboxes?: Apiboxes;
-  get apiboxes(): Apiboxes {
-    return (this._apiboxes ??= new Apiboxes(this._options));
+  private _apiBoxBuilds?: ApiBoxBuilds;
+  get apiBoxBuilds(): ApiBoxBuilds {
+    return (this._apiBoxBuilds ??= new ApiBoxBuilds(this._options));
   }
 
-  private _apiboxSnapshots?: ApiboxSnapshots;
-  get apiboxSnapshots(): ApiboxSnapshots {
-    return (this._apiboxSnapshots ??= new ApiboxSnapshots(this._options));
+  private _apiBoxSnapshots?: ApiBoxSnapshots;
+  get apiBoxSnapshots(): ApiBoxSnapshots {
+    return (this._apiBoxSnapshots ??= new ApiBoxSnapshots(this._options));
   }
 
-  private _cloudboxes?: Cloudboxes;
-  get cloudboxes(): Cloudboxes {
-    return (this._cloudboxes ??= new Cloudboxes(this._options));
+  private _apiBoxes?: ApiBoxes;
+  get apiBoxes(): ApiBoxes {
+    return (this._apiBoxes ??= new ApiBoxes(this._options));
   }
 
-  private _cloudboxSnapshots?: CloudboxSnapshots;
-  get cloudboxSnapshots(): CloudboxSnapshots {
-    return (this._cloudboxSnapshots ??= new CloudboxSnapshots(this._options));
+  private _cloudBoxSnapshots?: CloudBoxSnapshots;
+  get cloudBoxSnapshots(): CloudBoxSnapshots {
+    return (this._cloudBoxSnapshots ??= new CloudBoxSnapshots(this._options));
+  }
+
+  private _cloudBoxes?: CloudBoxes;
+  get cloudBoxes(): CloudBoxes {
+    return (this._cloudBoxes ??= new CloudBoxes(this._options));
   }
 
   private _credentials?: Credentials;
@@ -39,23 +47,33 @@ export class Continuous extends ClientSDK {
     return (this._credentials ??= new Credentials(this._options));
   }
 
-  private _mcpboxes?: Mcpboxes;
-  get mcpboxes(): Mcpboxes {
-    return (this._mcpboxes ??= new Mcpboxes(this._options));
+  private _mcpBoxBuilds?: McpBoxBuilds;
+  get mcpBoxBuilds(): McpBoxBuilds {
+    return (this._mcpBoxBuilds ??= new McpBoxBuilds(this._options));
   }
 
-  private _mcpboxSnapshots?: McpboxSnapshots;
-  get mcpboxSnapshots(): McpboxSnapshots {
-    return (this._mcpboxSnapshots ??= new McpboxSnapshots(this._options));
+  private _mcpBoxSnapshots?: McpBoxSnapshots;
+  get mcpBoxSnapshots(): McpBoxSnapshots {
+    return (this._mcpBoxSnapshots ??= new McpBoxSnapshots(this._options));
   }
 
-  private _webboxes?: Webboxes;
-  get webboxes(): Webboxes {
-    return (this._webboxes ??= new Webboxes(this._options));
+  private _mcpBoxes?: McpBoxes;
+  get mcpBoxes(): McpBoxes {
+    return (this._mcpBoxes ??= new McpBoxes(this._options));
   }
 
-  private _webboxSnapshots?: WebboxSnapshots;
-  get webboxSnapshots(): WebboxSnapshots {
-    return (this._webboxSnapshots ??= new WebboxSnapshots(this._options));
+  private _webBoxBuilds?: WebBoxBuilds;
+  get webBoxBuilds(): WebBoxBuilds {
+    return (this._webBoxBuilds ??= new WebBoxBuilds(this._options));
+  }
+
+  private _webBoxSnapshots?: WebBoxSnapshots;
+  get webBoxSnapshots(): WebBoxSnapshots {
+    return (this._webBoxSnapshots ??= new WebBoxSnapshots(this._options));
+  }
+
+  private _webBoxes?: WebBoxes;
+  get webBoxes(): WebBoxes {
+    return (this._webBoxes ??= new WebBoxes(this._options));
   }
 }

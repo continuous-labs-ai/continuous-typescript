@@ -14,7 +14,7 @@ export type ListMCPBoxesResponse = {
   /**
    * MCP Boxes in this page.
    */
-  mcpboxes: Array<MCPBox>;
+  data: Array<MCPBox>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +27,7 @@ export const ListMCPBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    mcpboxes: z.array(MCPBox$inboundSchema),
+    data: z.array(MCPBox$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {

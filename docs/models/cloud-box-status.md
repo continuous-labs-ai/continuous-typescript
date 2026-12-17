@@ -1,13 +1,13 @@
 # CloudBoxStatus
 
-Current status. starting until the Cloud Box first runs. running serves requests. stopping means its state is being saved, and requests are refused; stopped means its state is saved, and it does not count toward the workspace's limit of running Cloud Boxes until you start it.
+starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Cloud Boxes. A start restores the saved state.
 
 ## Example Usage
 
 ```typescript
 import { CloudBoxStatus } from "@continuous-labs/sdk/models";
 
-let value: CloudBoxStatus = "stopping";
+let value: CloudBoxStatus = "stopped";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: CloudBoxStatus = "stopping";
 ## Values
 
 ```typescript
-"starting" | "running" | "stopping" | "stopped" | Unrecognized<string>
+"starting" | "running" | "stopping" | "stopped" | "deleted" | Unrecognized<string>
 ```

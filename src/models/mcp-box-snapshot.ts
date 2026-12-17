@@ -10,24 +10,19 @@ import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { Actor, Actor$inboundSchema } from "./actor.js";
-import { BuildError, BuildError$inboundSchema } from "./build-error.js";
-import {
-  BuildProgress,
-  BuildProgress$inboundSchema,
-} from "./build-progress.js";
-import {
-  BuildResearch,
-  BuildResearch$inboundSchema,
-} from "./build-research.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 import { Limitation, Limitation$inboundSchema } from "./limitation.js";
 import {
   SnapshotComposition,
   SnapshotComposition$inboundSchema,
 } from "./snapshot-composition.js";
+import {
+  SpecificationWarning,
+  SpecificationWarning$inboundSchema,
+} from "./specification-warning.js";
 
 /**
- * catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies.
+ * catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies.
  */
 export const MCPBoxSnapshotSource = {
   Catalog: "catalog",
@@ -35,52 +30,48 @@ export const MCPBoxSnapshotSource = {
   Box: "box",
 } as const;
 /**
- * catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies.
+ * catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies.
  */
 export type MCPBoxSnapshotSource = OpenEnum<typeof MCPBoxSnapshotSource>;
 
 /**
- * The specification of the API Box Snapshot it was built against, or null until the build has read it.
+ * The specification of the API Box Snapshot it was built against, or null when it records none.
  */
 export const MCPBoxSnapshotSpecKind = {
   Openapi: "openapi",
   Graphql: "graphql",
 } as const;
 /**
- * The specification of the API Box Snapshot it was built against, or null until the build has read it.
+ * The specification of the API Box Snapshot it was built against, or null when it records none.
  */
 export type MCPBoxSnapshotSpecKind = OpenEnum<typeof MCPBoxSnapshotSpecKind>;
 
 /**
- * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
+ * Always ready: Boxes can start from every Snapshot these paths return.
  */
 export const MCPBoxSnapshotStatus = {
-  Pending: "pending",
-  Building: "building",
   Ready: "ready",
-  Failed: "failed",
-  Canceled: "canceled",
 } as const;
 /**
- * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
+ * Always ready: Boxes can start from every Snapshot these paths return.
  */
 export type MCPBoxSnapshotStatus = OpenEnum<typeof MCPBoxSnapshotStatus>;
 
 export type MCPBoxSnapshot = {
   /**
-   * The callers a request to a Box started from the Snapshot can act as by sending an actor's id in the X-Continuous-Actor header. Without the header, a request acts as the default actor, until an import of records into the Box names another with actor. An MCP Box Snapshot lists its API Box Snapshot's actors. A Web Box Snapshot lists its one actor, which no header selects: the account every page is served as, until an import of records into the Web Box names another with actor. Empty before the Snapshot is ready, when its build names none, or in a list until the Snapshot's actors are first read.
+   * The callers a request to a Box started from the Snapshot can act as. Empty when its build names none, or in a list until the Snapshot's actors are first read.
    */
   actors: Array<Actor>;
   /**
-   * The API Box Snapshot the MCP Box was built against, whose API it calls.
+   * The API Box Snapshot it was built against, whose API it calls.
    */
-  apiboxSnapshotId: string;
+  apiBoxSnapshotId: string | null;
   /**
-   * The build's latest progress report, or null before the first report. A settled Snapshot keeps its last report. A waiting build resumes when the Snapshot's resume is requested.
+   * The build that made the Snapshot, or null for a Snapshot saved from a Box, cloned, published or in the catalog. Treat it as opaque.
    */
-  build: BuildProgress | null;
+  buildId: string | null;
   /**
-   * What a ready Snapshot serves, or null.
+   * What the Snapshot serves, or null when it records none.
    */
   composition: SnapshotComposition | null;
   /**
@@ -88,10 +79,9 @@ export type MCPBoxSnapshot = {
    */
   createdAt: Date;
   /**
-   * Workspace credentials the build used, such as a web app login or credentials it was allowed to call real systems with. Empty when none.
+   * Workspace credentials its build used. Empty when none.
    */
   credentialIds: Array<string>;
-  error: BuildError | null;
   /**
    * Limitations the Snapshot records beyond those listed in limitations.
    */
@@ -101,7 +91,7 @@ export type MCPBoxSnapshot = {
    */
   id: string;
   /**
-   * The instructions the build followed, or empty when none were given.
+   * The instructions its build followed, or empty when none were given.
    */
   instructions: string;
   /**
@@ -109,45 +99,45 @@ export type MCPBoxSnapshot = {
    */
   limitations: Array<Limitation>;
   /**
-   * Customer JSON metadata, or null.
+   * Customer metadata, or null.
    */
-  metadata: any;
+  metadata: { [k: string]: string } | null;
   /**
    * Snapshot name. The ID is its identity, and names need not be unique.
    */
   name: string;
   /**
-   * The Snapshot an incremental build started from, or null for any other Snapshot or once that Snapshot is deleted.
+   * The Snapshot its build started from, or null for any other Snapshot or once that Snapshot is deleted.
    */
-  parentId: string | null;
+  parentSnapshotId: string | null;
   /**
-   * The build's research stage, or null when research did not run.
-   */
-  research: BuildResearch | null;
-  /**
-   * catalog for a Snapshot Continuous publishes, build for one built in the workspace, box for one saved from an MCP Box. A clone keeps the source of the Snapshot it copies.
+   * catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies.
    */
   source: MCPBoxSnapshotSource;
   /**
-   * The box the Snapshot was saved from, or null for a Snapshot not saved from a box.
+   * The Box the Snapshot was saved from, or null.
    */
   sourceBoxId: string | null;
   /**
-   * The Snapshot the box it was saved from started from, or null for a Snapshot not saved from a box, or once that Snapshot is deleted.
+   * The Snapshot the Box it was saved from started from, or null for a Snapshot not saved from a Box, or once that Snapshot is deleted.
    */
   sourceSnapshotId: string | null;
   /**
-   * The source MCP server whose tools the MCP Box serves, or empty when the build called no live source.
+   * The source MCP server whose tools it serves, or empty when its build called no live source.
    */
   sourceUrl: string;
   /**
-   * The specification of the API Box Snapshot it was built against, or null until the build has read it.
+   * The specification of the API Box Snapshot it was built against, or null when it records none.
    */
   specKind: MCPBoxSnapshotSpecKind | null;
   /**
-   * pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
+   * Always ready: Boxes can start from every Snapshot these paths return.
    */
   status: MCPBoxSnapshotStatus;
+  /**
+   * What its build found in the specification and how it handled it. Empty when none.
+   */
+  warnings: Array<SpecificationWarning>;
 };
 
 /** @internal */
@@ -175,34 +165,34 @@ export const MCPBoxSnapshot$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     actors: z.array(Actor$inboundSchema),
-    apibox_snapshot_id: types.string(),
-    build: types.nullable(BuildProgress$inboundSchema),
+    api_box_snapshot_id: types.nullable(types.string()),
+    build_id: types.nullable(types.string()),
     composition: types.nullable(SnapshotComposition$inboundSchema),
     created_at: types.date(),
     credential_ids: z.array(types.string()),
-    error: types.nullable(BuildError$inboundSchema),
     hidden_limitations: types.number(),
     id: types.string(),
     instructions: types.string(),
     limitations: z.array(Limitation$inboundSchema),
-    metadata: z.any(),
+    metadata: types.nullable(z.record(z.string(), types.string())),
     name: types.string(),
-    parent_id: types.nullable(types.string()),
-    research: types.nullable(BuildResearch$inboundSchema),
+    parent_snapshot_id: types.nullable(types.string()),
     source: MCPBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),
     source_snapshot_id: types.nullable(types.string()),
     source_url: types.string(),
     spec_kind: types.nullable(MCPBoxSnapshotSpecKind$inboundSchema),
     status: MCPBoxSnapshotStatus$inboundSchema,
+    warnings: z.array(SpecificationWarning$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
-      "apibox_snapshot_id": "apiboxSnapshotId",
+      "api_box_snapshot_id": "apiBoxSnapshotId",
+      "build_id": "buildId",
       "created_at": "createdAt",
       "credential_ids": "credentialIds",
       "hidden_limitations": "hiddenLimitations",
-      "parent_id": "parentId",
+      "parent_snapshot_id": "parentSnapshotId",
       "source_box_id": "sourceBoxId",
       "source_snapshot_id": "sourceSnapshotId",
       "source_url": "sourceUrl",

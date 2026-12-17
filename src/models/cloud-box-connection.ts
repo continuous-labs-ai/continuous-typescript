@@ -3,21 +3,62 @@
  */
 
 import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
-import {
-  CloudBoxConnectionAWS,
-  CloudBoxConnectionAWS$inboundSchema,
-} from "./cloud-box-connection-aws.js";
+import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
-export type CloudBoxConnection = CloudBoxConnectionAWS;
+/**
+ * How a client connects: with an AWS SDK or CLI.
+ */
+export const CloudBoxConnectionType = {
+  Aws: "aws",
+} as const;
+/**
+ * How a client connects: with an AWS SDK or CLI.
+ */
+export type CloudBoxConnectionType = OpenEnum<typeof CloudBoxConnectionType>;
+
+export type CloudBoxConnection = {
+  /**
+   * Opens the Cloud Box's web console in a browser.
+   */
+  consoleUrl: string;
+  /**
+   * Environment variables ready to export: the endpoint, region and the Cloud Box's credential.
+   */
+  env: { [k: string]: string };
+  /**
+   * How a client connects: with an AWS SDK or CLI.
+   */
+  type: CloudBoxConnectionType;
+};
+
+/** @internal */
+export const CloudBoxConnectionType$inboundSchema: z.ZodMiniType<
+  CloudBoxConnectionType,
+  unknown
+> = openEnums.inboundSchema(CloudBoxConnectionType);
 
 /** @internal */
 export const CloudBoxConnection$inboundSchema: z.ZodMiniType<
   CloudBoxConnection,
   unknown
-> = CloudBoxConnectionAWS$inboundSchema;
+> = z.pipe(
+  z.object({
+    console_url: types.string(),
+    env: z.record(z.string(), types.string()),
+    type: CloudBoxConnectionType$inboundSchema,
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "console_url": "consoleUrl",
+    });
+  }),
+);
 
 export function cloudBoxConnectionFromJSON(
   jsonString: string,

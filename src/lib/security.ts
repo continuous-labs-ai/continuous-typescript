@@ -252,7 +252,7 @@ export function resolveGlobalSecurity(
       {
         fieldName: "Authorization",
         type: "http:bearer",
-        value: security?.apiKeyAuth ?? env().CONTINUOUS_API_KEY_AUTH,
+        value: security?.apiKey ?? env().CONTINUOUS_API_KEY,
       },
     ],
   ];

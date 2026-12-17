@@ -15,13 +15,13 @@ import {
 
 export type ListMCPBoxSnapshotsResponse = {
   /**
+   * Snapshots in this page.
+   */
+  data: Array<MCPBoxSnapshot>;
+  /**
    * Cursor for the next page, or null.
    */
   nextCursor: string | null;
-  /**
-   * MCP Box Snapshots in this page.
-   */
-  snapshots: Array<MCPBoxSnapshot>;
 };
 
 /** @internal */
@@ -30,8 +30,8 @@ export const ListMCPBoxSnapshotsResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    data: z.array(MCPBoxSnapshot$inboundSchema),
     next_cursor: types.nullable(types.string()),
-    snapshots: z.array(MCPBoxSnapshot$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

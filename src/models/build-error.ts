@@ -3,7 +3,6 @@
  */
 
 import * as z from "zod/v4-mini";
-import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
@@ -16,58 +15,30 @@ import {
 } from "./specification-validation.js";
 
 /**
- * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
+ * Stable failure code. live_credential_rejected and live_rate_limited are builds that waited for their live system and were not resumed within 7 days.
  */
 export const BuildErrorCode = {
-  BuildFailed: "build_failed",
-  BuildCanceled: "build_canceled",
-  SpecificationValidationFailed: "specification_validation_failed",
+  SpecificationInvalid: "specification_invalid",
   LiveCredentialRejected: "live_credential_rejected",
   LiveRateLimited: "live_rate_limited",
-  SaveFailed: "save_failed",
-  StateTooLarge: "state_too_large",
+  ServiceUnavailable: "service_unavailable",
+  TimeLimit: "time_limit",
+  BuildFailed: "build_failed",
 } as const;
 /**
- * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
+ * Stable failure code. live_credential_rejected and live_rate_limited are builds that waited for their live system and were not resumed within 7 days.
  */
 export type BuildErrorCode = OpenEnum<typeof BuildErrorCode>;
 
-/**
- * Bounded failure reason for selecting recovery guidance, or null when unavailable.
- */
-export const Reason = {
-  Canceled: "canceled",
-  SpecificationInvalid: "specification_invalid",
-  TimeLimit: "time_limit",
-  ServiceUnavailable: "service_unavailable",
-  BuildFailed: "build_failed",
-} as const;
-/**
- * Bounded failure reason for selecting recovery guidance, or null when unavailable.
- */
-export type Reason = OpenEnum<typeof Reason>;
-
 export type BuildError = {
   /**
-   * Plain-text explanation from the build agent when it could not continue, or the problems the check of the build's index found, for debugging. At most 4096 UTF-8 bytes.
-   */
-  agentMessage: string | null;
-  /**
-   * Stable build error code. live_credential_rejected is a build that waited for its rejected live credentials and was not resumed within 7 days; live_rate_limited is one that waited for the live system's rate limit and was not resumed within 7 days. save_failed is a save of a Box that could not finish, and state_too_large a save whose state is over the 1 GiB state limit.
+   * Stable failure code. live_credential_rejected and live_rate_limited are builds that waited for their live system and were not resumed within 7 days.
    */
   code: BuildErrorCode;
   /**
    * Safe human-readable error detail.
    */
   detail: string;
-  /**
-   * Bounded failure reason for selecting recovery guidance, or null when unavailable.
-   */
-  reason: Reason | null;
-  /**
-   * One or two plain sentences for the requester on what stopped the build and what to do, when the build's agent or the platform wrote them. Null otherwise, such as for a build that failed before builds wrote them. At most 4096 UTF-8 bytes.
-   */
-  userMessage: string | null;
   validation: SpecificationValidation | null;
 };
 
@@ -78,27 +49,12 @@ export const BuildErrorCode$inboundSchema: z.ZodMiniType<
 > = openEnums.inboundSchema(BuildErrorCode);
 
 /** @internal */
-export const Reason$inboundSchema: z.ZodMiniType<Reason, unknown> = openEnums
-  .inboundSchema(Reason);
-
-/** @internal */
 export const BuildError$inboundSchema: z.ZodMiniType<BuildError, unknown> = z
-  .pipe(
-    z.object({
-      agent_message: types.nullable(types.string()),
-      code: BuildErrorCode$inboundSchema,
-      detail: types.string(),
-      reason: types.nullable(Reason$inboundSchema),
-      user_message: types.nullable(types.string()),
-      validation: types.nullable(SpecificationValidation$inboundSchema),
-    }),
-    z.transform((v) => {
-      return remap$(v, {
-        "agent_message": "agentMessage",
-        "user_message": "userMessage",
-      });
-    }),
-  );
+  .object({
+    code: BuildErrorCode$inboundSchema,
+    detail: types.string(),
+    validation: types.nullable(SpecificationValidation$inboundSchema),
+  });
 
 export function buildErrorFromJSON(
   jsonString: string,

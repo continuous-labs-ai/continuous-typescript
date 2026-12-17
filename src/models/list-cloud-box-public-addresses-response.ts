@@ -6,6 +6,7 @@ import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import * as types from "../types/primitives.js";
 import {
   CloudBoxPublicAddress,
   CloudBoxPublicAddress$inboundSchema,
@@ -14,9 +15,13 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ListCloudBoxPublicAddressesResponse = {
   /**
-   * The Cloud Box's internet-facing resources' addresses, sorted by route. Empty where the API serves no public addresses.
+   * Public addresses in this page.
    */
-  publicAddresses: Array<CloudBoxPublicAddress>;
+  data: Array<CloudBoxPublicAddress>;
+  /**
+   * Cursor for the next page, or null.
+   */
+  nextCursor: string | null;
 };
 
 /** @internal */
@@ -25,11 +30,12 @@ export const ListCloudBoxPublicAddressesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    public_addresses: z.array(CloudBoxPublicAddress$inboundSchema),
+    data: z.array(CloudBoxPublicAddress$inboundSchema),
+    next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
-      "public_addresses": "publicAddresses",
+      "next_cursor": "nextCursor",
     });
   }),
 );

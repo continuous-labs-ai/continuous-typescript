@@ -9,51 +9,53 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import { BoxError, BoxError$inboundSchema } from "./box-error.js";
 import {
-  CloudBoxError,
-  CloudBoxError$inboundSchema,
-} from "./cloud-box-error.js";
+  CloudBoxConnection,
+  CloudBoxConnection$inboundSchema,
+} from "./cloud-box-connection.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 /**
- * Current status. starting until the Cloud Box first runs. running serves requests. stopping means its state is being saved, and requests are refused; stopped means its state is saved, and it does not count toward the workspace's limit of running Cloud Boxes until you start it.
+ * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Cloud Boxes. A start restores the saved state.
  */
 export const CloudBoxStatus = {
   Starting: "starting",
   Running: "running",
   Stopping: "stopping",
   Stopped: "stopped",
+  Deleted: "deleted",
 } as const;
 /**
- * Current status. starting until the Cloud Box first runs. running serves requests. stopping means its state is being saved, and requests are refused; stopped means its state is saved, and it does not count toward the workspace's limit of running Cloud Boxes until you start it.
+ * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Cloud Boxes. A start restores the saved state.
  */
 export type CloudBoxStatus = OpenEnum<typeof CloudBoxStatus>;
 
 /**
- * Platform the Cloud Box is compatible with, copied from its Snapshot.
+ * Cloud Box type: the cloud it emulates.
  */
 export const CloudBoxType = {
   Aws: "aws",
 } as const;
 /**
- * Platform the Cloud Box is compatible with, copied from its Snapshot.
+ * Cloud Box type: the cloud it emulates.
  */
 export type CloudBoxType = OpenEnum<typeof CloudBoxType>;
 
 export type CloudBox = {
   /**
-   * Opens the Cloud Box's web console in a browser, signing it in through Continuous.
+   * How to reach the Cloud Box. Null on each Cloud Box of a list, and while the Cloud Box has no credential; get the Cloud Box to read it.
    */
-  consoleUrl: string;
+  connection: CloudBoxConnection | null;
   /**
    * Cloud Box creation time.
    */
   createdAt: Date;
   /**
-   * When the Cloud Box was deleted, in a list of deleted Cloud Boxes; null otherwise.
+   * When the Cloud Box was deleted, or null.
    */
   deletedAt: Date | null;
-  error: CloudBoxError | null;
+  error: BoxError | null;
   /**
    * Cloud Box ID.
    */
@@ -63,27 +65,27 @@ export type CloudBox = {
    */
   lastActiveAt: Date;
   /**
-   * Customer JSON metadata, or null.
+   * Customer metadata, or null.
    */
-  metadata: any;
+  metadata: { [k: string]: string } | null;
   /**
    * Cloud Box name. The ID is its identity, and names need not be unique.
    */
   name: string;
   /**
-   * The Snapshot the Cloud Box started from; empty once that Snapshot is deleted.
+   * The Cloud Box Snapshot it started from, or null once that Snapshot is deleted.
    */
-  snapshotId: string;
+  snapshotId: string | null;
   /**
-   * Current status. starting until the Cloud Box first runs. running serves requests. stopping means its state is being saved, and requests are refused; stopped means its state is saved, and it does not count toward the workspace's limit of running Cloud Boxes until you start it.
+   * starting while its runtime boots; running while it serves requests; stopping while it saves its state; stopped when it holds no runtime; deleted in a list of deleted Cloud Boxes. A start restores the saved state.
    */
   status: CloudBoxStatus;
   /**
-   * When the Cloud Box entered its current status, such as how long it has been starting.
+   * When the Cloud Box entered its current status.
    */
   statusChangedAt: Date;
   /**
-   * Platform the Cloud Box is compatible with, copied from its Snapshot.
+   * Cloud Box type: the cloud it emulates.
    */
   type: CloudBoxType;
 };
@@ -101,22 +103,21 @@ export const CloudBoxType$inboundSchema: z.ZodMiniType<CloudBoxType, unknown> =
 /** @internal */
 export const CloudBox$inboundSchema: z.ZodMiniType<CloudBox, unknown> = z.pipe(
   z.object({
-    console_url: types.string(),
+    connection: types.nullable(CloudBoxConnection$inboundSchema),
     created_at: types.date(),
     deleted_at: types.nullable(types.date()),
-    error: types.nullable(CloudBoxError$inboundSchema),
+    error: types.nullable(BoxError$inboundSchema),
     id: types.string(),
     last_active_at: types.date(),
-    metadata: z.any(),
+    metadata: types.nullable(z.record(z.string(), types.string())),
     name: types.string(),
-    snapshot_id: types.string(),
+    snapshot_id: types.nullable(types.string()),
     status: CloudBoxStatus$inboundSchema,
     status_changed_at: types.date(),
     type: CloudBoxType$inboundSchema,
   }),
   z.transform((v) => {
     return remap$(v, {
-      "console_url": "consoleUrl",
       "created_at": "createdAt",
       "deleted_at": "deletedAt",
       "last_active_at": "lastActiveAt",

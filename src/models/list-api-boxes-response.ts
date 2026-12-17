@@ -14,7 +14,7 @@ export type ListAPIBoxesResponse = {
   /**
    * API Boxes in this page.
    */
-  apiboxes: Array<APIBox>;
+  data: Array<APIBox>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +27,7 @@ export const ListAPIBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    apiboxes: z.array(APIBox$inboundSchema),
+    data: z.array(APIBox$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {

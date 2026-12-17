@@ -3,11 +3,11 @@
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
-  const result = await continuous.apiboxes.list({});
+  const result = await continuous.apiBoxBuilds.list({});
 
   for await (const page of result) {
     console.log(page);

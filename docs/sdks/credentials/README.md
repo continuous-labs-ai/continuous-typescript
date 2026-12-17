@@ -23,7 +23,7 @@ Returns the workspace's credentials, newest first. Credential values are never r
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -48,7 +48,7 @@ import { credentialsList } from "@continuous-labs/sdk/funcs/credentials-list.js"
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -98,7 +98,7 @@ Stores a connection to a real system: an API base URL and the header that carrie
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -128,7 +128,7 @@ import { credentialsCreate } from "@continuous-labs/sdk/funcs/credentials-create
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -166,11 +166,11 @@ run();
 
 ### Errors
 
-| Error Type                        | Status Code                       | Content Type                      |
-| --------------------------------- | --------------------------------- | --------------------------------- |
-| errors.APIError                   | 400, 401, 408, 409, 413, 415, 422 | application/problem+json          |
-| errors.APIError                   | 500, 503                          | application/problem+json          |
-| errors.ContinuousDefaultError     | 4XX, 5XX                          | \*/\*                             |
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.APIError               | 400, 401, 408, 413, 415, 422  | application/problem+json      |
+| errors.APIError               | 500, 503                      | application/problem+json      |
+| errors.ContinuousDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## delete
 
@@ -183,7 +183,7 @@ Deletes a credential and its stored value.
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -208,7 +208,7 @@ import { credentialsDelete } from "@continuous-labs/sdk/funcs/credentials-delete
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -258,7 +258,7 @@ Returns a credential without its value.
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -283,7 +283,7 @@ import { credentialsGet } from "@continuous-labs/sdk/funcs/credentials-get.js";
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -333,7 +333,7 @@ Renames a credential, changes its base URL and header or its login, or replaces 
 import { Continuous } from "@continuous-labs/sdk";
 
 const continuous = new Continuous({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {
@@ -359,7 +359,7 @@ import { credentialsUpdate } from "@continuous-labs/sdk/funcs/credentials-update
 // Use `ContinuousCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const continuous = new ContinuousCore({
-  apiKeyAuth: process.env["CONTINUOUS_API_KEY_AUTH"] ?? "",
+  apiKey: process.env["CONTINUOUS_API_KEY"] ?? "",
 });
 
 async function run() {

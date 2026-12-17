@@ -11,9 +11,9 @@ export type CreateWebBoxRequest = {
    */
   includeSampleData?: boolean | undefined;
   /**
-   * Customer JSON metadata, up to 16 KiB and 64 nesting levels.
+   * Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
    */
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | undefined;
   /**
    * Name for the Web Box. Omission generates a name.
    */
@@ -27,7 +27,7 @@ export type CreateWebBoxRequest = {
 /** @internal */
 export type CreateWebBoxRequest$Outbound = {
   include_sample_data?: boolean | undefined;
-  metadata?: any | undefined;
+  metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
   snapshot_id: string;
 };
@@ -39,7 +39,7 @@ export const CreateWebBoxRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     includeSampleData: z.optional(z.boolean()),
-    metadata: z.optional(z.any()),
+    metadata: z.optional(z.record(z.string(), z.string())),
     name: z.optional(z.string()),
     snapshotId: z.string(),
   }),

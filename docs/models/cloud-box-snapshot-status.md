@@ -1,13 +1,13 @@
 # CloudBoxSnapshotStatus
 
-creating while a save runs. A Cloud Box can start from a ready Snapshot. unavailable is a catalog Snapshot a newer revision replaced.
+Always ready: Cloud Boxes can start from every Snapshot these paths return.
 
 ## Example Usage
 
 ```typescript
 import { CloudBoxSnapshotStatus } from "@continuous-labs/sdk/models";
 
-let value: CloudBoxSnapshotStatus = "unavailable";
+let value: CloudBoxSnapshotStatus = "ready";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: CloudBoxSnapshotStatus = "unavailable";
 ## Values
 
 ```typescript
-"creating" | "ready" | "failed" | "unavailable" | Unrecognized<string>
+"ready" | Unrecognized<string>
 ```

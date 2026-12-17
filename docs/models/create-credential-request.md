@@ -6,10 +6,7 @@
 import { CreateCredentialRequest } from "@continuous-labs/sdk/models";
 
 let value: CreateCredentialRequest = {
-  baseUrl: "https://api.stripe.com",
-  header: "Authorization",
-  name: "stripe-test",
-  value: "Bearer <redacted>",
+  name: "<value>",
 };
 ```
 

@@ -1,6 +1,6 @@
 # APIBoxSnapshotStatus
 
-pending while waiting for capacity; building while the build runs; ready when boxes can start from it; failed when the build failed; canceled when a cancel request took effect.
+Always ready: Boxes can start from every Snapshot these paths return.
 
 ## Example Usage
 
@@ -15,5 +15,5 @@ let value: APIBoxSnapshotStatus = "ready";
 ## Values
 
 ```typescript
-"pending" | "building" | "ready" | "failed" | "canceled" | Unrecognized<string>
+"ready" | Unrecognized<string>
 ```

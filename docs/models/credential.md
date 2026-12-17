@@ -6,13 +6,24 @@
 import { Credential } from "@continuous-labs/sdk/models";
 
 let value: Credential = {
-  baseUrl: "https://api.stripe.com",
-  createdAt: new Date("2026-01-15T12:00:00Z"),
-  header: "Authorization",
-  id: "crd_01J8Z5X4K7M2N9P0Q1R2S3T4VA",
-  login: null,
-  name: "stripe-test",
-  oauth: null,
+  baseUrl: "https://dead-marten.com",
+  createdAt: new Date("2026-11-29T05:07:47.155Z"),
+  header: "<value>",
+  id: "<id>",
+  login: {
+    signedInAt: null,
+    url: "https://elastic-annual.info/",
+  },
+  name: "<value>",
+  oauth: {
+    algorithm: "<value>",
+    authMethod: "client_secret",
+    clientId: "<id>",
+    grantType: "refresh_token",
+    keyId: "<id>",
+    scope: "<value>",
+    tokenUrl: "https://amused-ostrich.com/",
+  },
 };
 ```
 
