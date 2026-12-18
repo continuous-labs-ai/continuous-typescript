@@ -193,7 +193,7 @@ async function $do(
     M.json(200, operations.ListCredentialsResponse$inboundSchema, {
       key: "Result",
     }),
-    M.jsonErr([400, 401, 422], errors.APIError$inboundSchema, {
+    M.jsonErr([400, 401], errors.APIError$inboundSchema, {
       ctype: "application/problem+json",
     }),
     M.jsonErr([500, 503], errors.APIError$inboundSchema, {

@@ -167,7 +167,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(201, models.Credential$inboundSchema),
-    M.jsonErr([400, 401, 408, 413, 415, 422], errors.APIError$inboundSchema, {
+    M.jsonErr([400, 401, 408, 413, 415], errors.APIError$inboundSchema, {
       ctype: "application/problem+json",
     }),
     M.jsonErr([500, 503], errors.APIError$inboundSchema, {

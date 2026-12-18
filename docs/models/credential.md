@@ -11,18 +11,18 @@ let value: Credential = {
   header: "<value>",
   id: "<id>",
   login: {
-    signedInAt: null,
-    url: "https://elastic-annual.info/",
+    signedInAt: new Date("2025-11-29T23:40:37.967Z"),
+    url: "https://sociable-sport.net/",
   },
   name: "<value>",
   oauth: {
     algorithm: "<value>",
     authMethod: "client_secret",
     clientId: "<id>",
-    grantType: "refresh_token",
+    grantType: "client_credentials",
     keyId: "<id>",
     scope: "<value>",
-    tokenUrl: "https://amused-ostrich.com/",
+    tokenUrl: "https://tame-kick.org/",
   },
 };
 ```
@@ -33,7 +33,7 @@ let value: Credential = {
 | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `baseUrl`                                                                                                                                              | *string*                                                                                                                                               | :heavy_check_mark:                                                                                                                                     | The https URL of the real system, or null for a login credential or one created without a URL. An API build can use only a credential with a base URL. |
 | `createdAt`                                                                                                                                            | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                                                          | :heavy_check_mark:                                                                                                                                     | Credential creation time.                                                                                                                              |
-| `header`                                                                                                                                               | *string*                                                                                                                                               | :heavy_check_mark:                                                                                                                                     | The HTTP header that carries the value, or empty for a login credential.                                                                               |
+| `header`                                                                                                                                               | *string*                                                                                                                                               | :heavy_check_mark:                                                                                                                                     | The HTTP header that carries the value, or null for a login credential.                                                                                |
 | `id`                                                                                                                                                   | *string*                                                                                                                                               | :heavy_check_mark:                                                                                                                                     | Credential ID.                                                                                                                                         |
 | `login`                                                                                                                                                | [models.CredentialLogin](../models/credential-login.md)                                                                                                | :heavy_check_mark:                                                                                                                                     | N/A                                                                                                                                                    |
 | `name`                                                                                                                                                 | *string*                                                                                                                                               | :heavy_check_mark:                                                                                                                                     | Credential name. Names need not be unique.                                                                                                             |
