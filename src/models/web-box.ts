@@ -37,7 +37,7 @@ export type WebBox = {
    */
   apiBoxId: string | null;
   /**
-   * How to reach the Web Box. Null on each Web Box of a list, and where the API serves no Web Box hosts; get the Web Box to read it.
+   * How to reach the Web Box, or null where the API serves no Web Box hosts.
    */
   connection: WebBoxConnection | null;
   /**
@@ -62,9 +62,9 @@ export type WebBox = {
    */
   lastActiveAt: Date;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * Web Box name. The ID is its identity, and names need not be unique.
    */
@@ -98,7 +98,7 @@ export const WebBox$inboundSchema: z.ZodMiniType<WebBox, unknown> = z.pipe(
     id: types.string(),
     include_sample_data: types.boolean(),
     last_active_at: types.date(),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     snapshot_id: types.nullable(types.string()),
     status: WebBoxStatus$inboundSchema,

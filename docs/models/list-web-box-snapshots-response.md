@@ -37,11 +37,8 @@ let value: ListWebBoxSnapshotsResponse = {
         {
           location: "<value>",
           message: "<value>",
-          operations: [
-            "<value 1>",
-            "<value 2>",
-          ],
-          reviewed: true,
+          operations: [],
+          reviewed: false,
         },
       ],
       metadata: {

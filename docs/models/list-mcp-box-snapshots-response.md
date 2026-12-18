@@ -24,17 +24,7 @@ let value: ListMCPBoxSnapshotsResponse = {
       hiddenLimitations: 793214,
       id: "<id>",
       instructions: "<value>",
-      limitations: [
-        {
-          location: "<value>",
-          message: "<value>",
-          operations: [
-            "<value 1>",
-            "<value 2>",
-          ],
-          reviewed: true,
-        },
-      ],
+      limitations: [],
       metadata: {
         "key": "<value>",
         "key1": "<value>",
@@ -44,20 +34,13 @@ let value: ListMCPBoxSnapshotsResponse = {
       source: "build",
       sourceBoxId: "<id>",
       sourceSnapshotId: null,
-      sourceUrl: "https://outgoing-hydrolyze.net/",
-      specKind: "openapi",
+      sourceUrl: "https://juvenile-platypus.com",
+      specKind: "graphql",
       status: "ready",
-      warnings: [
-        {
-          code: "spec.schema_limit",
-          location: "<value>",
-          message: "<value>",
-          operations: [],
-        },
-      ],
+      warnings: [],
     },
   ],
-  nextCursor: "<value>",
+  nextCursor: null,
 };
 ```
 

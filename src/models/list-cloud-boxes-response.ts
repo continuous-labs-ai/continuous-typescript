@@ -7,14 +7,17 @@ import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
-import { CloudBox, CloudBox$inboundSchema } from "./cloud-box.js";
+import {
+  CloudBoxSummary,
+  CloudBoxSummary$inboundSchema,
+} from "./cloud-box-summary.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ListCloudBoxesResponse = {
   /**
    * Cloud Boxes in this page.
    */
-  data: Array<CloudBox>;
+  data: Array<CloudBoxSummary>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +30,7 @@ export const ListCloudBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    data: z.array(CloudBox$inboundSchema),
+    data: z.array(CloudBoxSummary$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {

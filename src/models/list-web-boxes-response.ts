@@ -8,13 +8,16 @@ import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
-import { WebBox, WebBox$inboundSchema } from "./web-box.js";
+import {
+  WebBoxSummary,
+  WebBoxSummary$inboundSchema,
+} from "./web-box-summary.js";
 
 export type ListWebBoxesResponse = {
   /**
    * Web Boxes in this page.
    */
-  data: Array<WebBox>;
+  data: Array<WebBoxSummary>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +30,7 @@ export const ListWebBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    data: z.array(WebBox$inboundSchema),
+    data: z.array(WebBoxSummary$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {

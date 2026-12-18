@@ -13,7 +13,7 @@ let value: ListWebBoxesResponse = {
 
 ## Fields
 
-| Field                                   | Type                                    | Required                                | Description                             |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| `data`                                  | [models.WebBox](../models/web-box.md)[] | :heavy_check_mark:                      | Web Boxes in this page.                 |
-| `nextCursor`                            | *string*                                | :heavy_check_mark:                      | Cursor for the next page, or null.      |
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `data`                                                 | [models.WebBoxSummary](../models/web-box-summary.md)[] | :heavy_check_mark:                                     | Web Boxes in this page.                                |
+| `nextCursor`                                           | *string*                                               | :heavy_check_mark:                                     | Cursor for the next page, or null.                     |

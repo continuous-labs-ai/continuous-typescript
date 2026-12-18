@@ -9,24 +9,23 @@ let value: ListMCPBoxesResponse = {
   data: [
     {
       apiBoxId: "<id>",
-      connection: {
-        endpoint: "https://golden-derby.org/",
-        token: "<value>",
-        type: "mcp",
-      },
-      createdAt: new Date("2026-12-10T14:30:55.659Z"),
-      deletedAt: new Date("2025-06-06T00:59:53.427Z"),
+      createdAt: new Date("2024-08-18T14:33:54.811Z"),
+      deletedAt: new Date("2024-12-22T05:01:47.200Z"),
       error: {
         code: "<value>",
         detail: "<value>",
       },
       id: "<id>",
-      lastActiveAt: new Date("2024-07-22T06:57:50.451Z"),
-      metadata: {},
+      lastActiveAt: new Date("2026-08-07T06:43:13.559Z"),
+      metadata: {
+        "key": "<value>",
+        "key1": "<value>",
+        "key2": "<value>",
+      },
       name: "<value>",
       snapshotId: "<id>",
-      status: "deleted",
-      statusChangedAt: new Date("2025-11-14T02:59:59.991Z"),
+      status: "stopping",
+      statusChangedAt: new Date("2025-07-23T19:09:09.244Z"),
     },
   ],
   nextCursor: "<value>",
@@ -35,7 +34,7 @@ let value: ListMCPBoxesResponse = {
 
 ## Fields
 
-| Field                                   | Type                                    | Required                                | Description                             |
-| --------------------------------------- | --------------------------------------- | --------------------------------------- | --------------------------------------- |
-| `data`                                  | [models.MCPBox](../models/mcp-box.md)[] | :heavy_check_mark:                      | MCP Boxes in this page.                 |
-| `nextCursor`                            | *string*                                | :heavy_check_mark:                      | Cursor for the next page, or null.      |
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `data`                                                 | [models.MCPBoxSummary](../models/mcp-box-summary.md)[] | :heavy_check_mark:                                     | MCP Boxes in this page.                                |
+| `nextCursor`                                           | *string*                                               | :heavy_check_mark:                                     | Cursor for the next page, or null.                     |

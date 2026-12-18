@@ -55,9 +55,9 @@ export type CloudBoxSnapshot = {
    */
   id: string;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * Snapshot name, for example aws for the catalog's empty Snapshot. The ID is its identity, and names need not be unique.
    */
@@ -106,7 +106,7 @@ export const CloudBoxSnapshot$inboundSchema: z.ZodMiniType<
   z.object({
     created_at: types.date(),
     id: types.string(),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     source: CloudBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),

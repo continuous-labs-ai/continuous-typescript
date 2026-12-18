@@ -9,28 +9,21 @@ let value: ListCloudBoxesResponse = {
   result: {
     data: [
       {
-        connection: {
-          consoleUrl: "https://incomparable-pillbox.com",
-          env: {
-            "key": "<value>",
-          },
-          type: "aws",
-        },
-        createdAt: new Date("2024-06-02T04:21:54.266Z"),
-        deletedAt: new Date("2026-06-04T12:34:26.079Z"),
+        createdAt: new Date("2026-05-09T17:49:05.796Z"),
+        deletedAt: new Date("2025-03-24T07:50:16.255Z"),
         error: {
           code: "<value>",
           detail: "<value>",
         },
         id: "<id>",
-        lastActiveAt: new Date("2025-01-18T06:55:54.965Z"),
+        lastActiveAt: new Date("2024-03-01T06:44:19.817Z"),
         metadata: {
           "key": "<value>",
         },
         name: "<value>",
         snapshotId: "<id>",
-        status: "running",
-        statusChangedAt: new Date("2025-08-07T08:15:36.776Z"),
+        status: "deleted",
+        statusChangedAt: new Date("2026-06-04T12:34:26.079Z"),
         type: "aws",
       },
     ],

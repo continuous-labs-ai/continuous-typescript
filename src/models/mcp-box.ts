@@ -37,7 +37,7 @@ export type MCPBox = {
    */
   apiBoxId: string | null;
   /**
-   * How to reach the MCP Box. Null on each MCP Box of a list; get the MCP Box to read it.
+   * How to reach the MCP Box.
    */
   connection: MCPBoxConnection | null;
   /**
@@ -58,9 +58,9 @@ export type MCPBox = {
    */
   lastActiveAt: Date;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * MCP Box name. The ID is its identity, and names need not be unique.
    */
@@ -93,7 +93,7 @@ export const MCPBox$inboundSchema: z.ZodMiniType<MCPBox, unknown> = z.pipe(
     error: types.nullable(BoxError$inboundSchema),
     id: types.string(),
     last_active_at: types.date(),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     snapshot_id: types.nullable(types.string()),
     status: MCPBoxStatus$inboundSchema,

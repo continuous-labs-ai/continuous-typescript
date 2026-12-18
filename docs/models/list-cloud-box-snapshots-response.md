@@ -12,6 +12,7 @@ let value: ListCloudBoxSnapshotsResponse = {
       id: "<id>",
       metadata: {
         "key": "<value>",
+        "key1": "<value>",
       },
       name: "<value>",
       source: "catalog",
