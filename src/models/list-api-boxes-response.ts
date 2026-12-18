@@ -7,14 +7,17 @@ import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
-import { APIBox, APIBox$inboundSchema } from "./api-box.js";
+import {
+  APIBoxSummary,
+  APIBoxSummary$inboundSchema,
+} from "./api-box-summary.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type ListAPIBoxesResponse = {
   /**
    * API Boxes in this page.
    */
-  data: Array<APIBox>;
+  data: Array<APIBoxSummary>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +30,7 @@ export const ListAPIBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    data: z.array(APIBox$inboundSchema),
+    data: z.array(APIBoxSummary$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {

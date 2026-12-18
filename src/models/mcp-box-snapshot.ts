@@ -91,17 +91,17 @@ export type MCPBoxSnapshot = {
    */
   id: string;
   /**
-   * The instructions its build followed, or empty when none were given.
+   * The instructions its build followed. Null or empty when none were given.
    */
-  instructions: string;
+  instructions: string | null;
   /**
    * Behavior the Snapshot does not serve like the real system, most important first. Empty when none.
    */
   limitations: Array<Limitation>;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * Snapshot name. The ID is its identity, and names need not be unique.
    */
@@ -123,9 +123,9 @@ export type MCPBoxSnapshot = {
    */
   sourceSnapshotId: string | null;
   /**
-   * The source MCP server whose tools it serves, or empty when its build called no live source.
+   * The source MCP server whose tools it serves. Null or empty when its build called no live source.
    */
-  sourceUrl: string;
+  sourceUrl: string | null;
   /**
    * The specification of the API Box Snapshot it was built against, or null when it records none.
    */
@@ -172,15 +172,15 @@ export const MCPBoxSnapshot$inboundSchema: z.ZodMiniType<
     credential_ids: z.array(types.string()),
     hidden_limitations: types.number(),
     id: types.string(),
-    instructions: types.string(),
+    instructions: types.nullable(types.string()),
     limitations: z.array(Limitation$inboundSchema),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     parent_snapshot_id: types.nullable(types.string()),
     source: MCPBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),
     source_snapshot_id: types.nullable(types.string()),
-    source_url: types.string(),
+    source_url: types.nullable(types.string()),
     spec_kind: types.nullable(MCPBoxSnapshotSpecKind$inboundSchema),
     status: MCPBoxSnapshotStatus$inboundSchema,
     warnings: z.array(SpecificationWarning$inboundSchema),

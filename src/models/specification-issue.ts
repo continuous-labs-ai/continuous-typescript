@@ -43,9 +43,9 @@ export type SpecificationIssue = {
    */
   message: string;
   /**
-   * Affected operation ID or method and path, when available. Empty for document-level issues.
+   * Affected operation ID or method and path, when available. Null or empty for document-level issues.
    */
-  operation: string;
+  operation: string | null;
   /**
    * How to correct or address the problem.
    */
@@ -65,7 +65,7 @@ export const SpecificationIssue$inboundSchema: z.ZodMiniType<
   kind: Kind$inboundSchema,
   location: types.string(),
   message: types.string(),
-  operation: types.string(),
+  operation: types.nullable(types.string()),
   suggestion: types.string(),
 });
 

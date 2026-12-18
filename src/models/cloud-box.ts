@@ -44,7 +44,7 @@ export type CloudBoxType = OpenEnum<typeof CloudBoxType>;
 
 export type CloudBox = {
   /**
-   * How to reach the Cloud Box. Null on each Cloud Box of a list, and while the Cloud Box has no credential; get the Cloud Box to read it.
+   * How to reach the Cloud Box, or null while it has no credential.
    */
   connection: CloudBoxConnection | null;
   /**
@@ -65,9 +65,9 @@ export type CloudBox = {
    */
   lastActiveAt: Date;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * Cloud Box name. The ID is its identity, and names need not be unique.
    */
@@ -109,7 +109,7 @@ export const CloudBox$inboundSchema: z.ZodMiniType<CloudBox, unknown> = z.pipe(
     error: types.nullable(BoxError$inboundSchema),
     id: types.string(),
     last_active_at: types.date(),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     snapshot_id: types.nullable(types.string()),
     status: CloudBoxStatus$inboundSchema,

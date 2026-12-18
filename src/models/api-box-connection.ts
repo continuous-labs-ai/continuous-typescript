@@ -28,9 +28,9 @@ export type APIBoxConnection = {
    */
   endpoint: string;
   /**
-   * Base URL of the private API that the web app calls, for an API Box that runs a web app. It takes the same token. Empty for any other API Box.
+   * Base URL of the private API that the web app calls, for an API Box that runs a web app. It takes the same token. Null for any other API Box.
    */
-  privateEndpoint: string;
+  privateEndpoint: string | null;
   /**
    * The Box token. Send it in X-Continuous-Token on each request to either endpoint. It lasts until the API Box is deleted.
    */
@@ -54,7 +54,7 @@ export const APIBoxConnection$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     endpoint: types.string(),
-    private_endpoint: types.string(),
+    private_endpoint: types.nullable(types.string()),
     token: types.string(),
     type: APIBoxConnectionType$inboundSchema,
   }),

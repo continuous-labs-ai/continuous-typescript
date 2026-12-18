@@ -22,7 +22,7 @@ let value: Credential = {
     grantType: "client_credentials",
     keyId: "<id>",
     scope: "<value>",
-    tokenUrl: "https://tame-kick.org/",
+    tokenUrl: "https://elegant-alliance.name",
   },
 };
 ```

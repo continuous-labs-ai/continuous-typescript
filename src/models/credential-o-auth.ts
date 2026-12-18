@@ -37,9 +37,9 @@ export type GrantType = OpenEnum<typeof GrantType>;
 
 export type CredentialOAuth = {
   /**
-   * The JWS algorithm of a private_key_jwt client's assertion, or empty.
+   * The JWS algorithm of a private_key_jwt client's assertion. Null or empty for any other client.
    */
-  algorithm: string;
+  algorithm: string | null;
   /**
    * How the client authenticates: client_secret, or private_key_jwt, a JWT assertion signed with its private key.
    */
@@ -53,13 +53,13 @@ export type CredentialOAuth = {
    */
   grantType: GrantType;
   /**
-   * The kid of a private_key_jwt client's key, such as a NetSuite certificate ID, or empty.
+   * The kid of a private_key_jwt client's key, such as a NetSuite certificate ID. Null or empty for any other client.
    */
-  keyId: string;
+  keyId: string | null;
   /**
-   * The space-separated scopes the token is requested with, or empty for the client's default. Empty with refresh_token, whose token carries the scopes the person granted.
+   * The space-separated scopes the token is requested with. Null or empty for the client's default, and with refresh_token, whose token carries the scopes the person granted.
    */
-  scope: string;
+  scope: string | null;
   /**
    * The https URL of the OAuth 2.0 token endpoint.
    */
@@ -80,12 +80,12 @@ export const CredentialOAuth$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    algorithm: types.string(),
+    algorithm: types.nullable(types.string()),
     auth_method: AuthMethod$inboundSchema,
     client_id: types.string(),
     grant_type: GrantType$inboundSchema,
-    key_id: types.string(),
-    scope: types.string(),
+    key_id: types.nullable(types.string()),
+    scope: types.nullable(types.string()),
     token_url: types.string(),
   }),
   z.transform((v) => {

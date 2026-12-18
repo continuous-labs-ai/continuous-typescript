@@ -92,17 +92,17 @@ export type APIBoxSnapshot = {
    */
   id: string;
   /**
-   * The instructions its build followed, or empty when none were given.
+   * The instructions its build followed. Null or empty when none were given.
    */
-  instructions: string;
+  instructions: string | null;
   /**
    * Behavior the Snapshot does not serve like the real system, most important first. Empty when none.
    */
   limitations: Array<Limitation>;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * Snapshot name. The ID is its identity, and names need not be unique.
    */
@@ -169,9 +169,9 @@ export const APIBoxSnapshot$inboundSchema: z.ZodMiniType<
     filter: z.array(types.string()),
     hidden_limitations: types.number(),
     id: types.string(),
-    instructions: types.string(),
+    instructions: types.nullable(types.string()),
     limitations: z.array(Limitation$inboundSchema),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     parent_snapshot_id: types.nullable(types.string()),
     source: APIBoxSnapshotSource$inboundSchema,

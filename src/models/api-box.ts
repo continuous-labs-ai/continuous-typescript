@@ -33,7 +33,7 @@ export type APIBoxStatus = OpenEnum<typeof APIBoxStatus>;
 
 export type APIBox = {
   /**
-   * How to reach the API Box. Null on each API Box of a list; get the API Box to read it.
+   * How to reach the API Box.
    */
   connection: APIBoxConnection | null;
   /**
@@ -58,9 +58,9 @@ export type APIBox = {
    */
   lastActiveAt: Date;
   /**
-   * Customer metadata, or null.
+   * Customer metadata, empty when none.
    */
-  metadata: { [k: string]: string } | null;
+  metadata: { [k: string]: string };
   /**
    * API Box name. The ID is its identity, and names need not be unique.
    */
@@ -93,7 +93,7 @@ export const APIBox$inboundSchema: z.ZodMiniType<APIBox, unknown> = z.pipe(
     id: types.string(),
     include_sample_data: types.boolean(),
     last_active_at: types.date(),
-    metadata: types.nullable(z.record(z.string(), types.string())),
+    metadata: z.record(z.string(), types.string()),
     name: types.string(),
     snapshot_id: types.nullable(types.string()),
     status: APIBoxStatus$inboundSchema,

@@ -8,13 +8,16 @@ import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
 import { SDKValidationError } from "./errors/sdk-validation-error.js";
-import { MCPBox, MCPBox$inboundSchema } from "./mcp-box.js";
+import {
+  MCPBoxSummary,
+  MCPBoxSummary$inboundSchema,
+} from "./mcp-box-summary.js";
 
 export type ListMCPBoxesResponse = {
   /**
    * MCP Boxes in this page.
    */
-  data: Array<MCPBox>;
+  data: Array<MCPBoxSummary>;
   /**
    * Cursor for the next page, or null.
    */
@@ -27,7 +30,7 @@ export const ListMCPBoxesResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    data: z.array(MCPBox$inboundSchema),
+    data: z.array(MCPBoxSummary$inboundSchema),
     next_cursor: types.nullable(types.string()),
   }),
   z.transform((v) => {
