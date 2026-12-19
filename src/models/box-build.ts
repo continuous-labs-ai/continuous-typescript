@@ -9,6 +9,10 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import * as types from "../types/primitives.js";
+import {
+  BoxBuildProgress,
+  BoxBuildProgress$inboundSchema,
+} from "./box-build-progress.js";
 import { BuildError, BuildError$inboundSchema } from "./build-error.js";
 import {
   BuildResearch,
@@ -33,6 +37,32 @@ export const Phase = {
 export type Phase = OpenEnum<typeof Phase>;
 
 /**
+ * For a Web Box build, what it builds from; null otherwise.
+ */
+export const BoxBuildReference = {
+  LiveApp: "live_app",
+  Screenshots: "screenshots",
+} as const;
+/**
+ * For a Web Box build, what it builds from; null otherwise.
+ */
+export type BoxBuildReference = OpenEnum<typeof BoxBuildReference>;
+
+/**
+ * The specification the build reads, or null until it has read one: recorded for a Web Box build on no API Box Snapshot.
+ */
+export const BoxBuildSpecKind = {
+  Openapi: "openapi",
+  Wsdl: "wsdl",
+  Graphql: "graphql",
+  Recorded: "recorded",
+} as const;
+/**
+ * The specification the build reads, or null until it has read one: recorded for a Web Box build on no API Box Snapshot.
+ */
+export type BoxBuildSpecKind = OpenEnum<typeof BoxBuildSpecKind>;
+
+/**
  * pending until the build starts; running while it builds; waiting while it waits for the requester, as waiting describes; succeeded, failed and canceled are final.
  */
 export const BoxBuildStatus = {
@@ -50,6 +80,10 @@ export type BoxBuildStatus = OpenEnum<typeof BoxBuildStatus>;
 
 export type BoxBuild = {
   /**
+   * For a Web or MCP Box build, the API Box Snapshot it builds on; null otherwise.
+   */
+  apiBoxSnapshotId: string | null;
+  /**
    * Build creation time.
    */
   createdAt: Date;
@@ -62,6 +96,10 @@ export type BoxBuild = {
    * Build ID.
    */
   id: string;
+  /**
+   * The builder's instructions, or null when none were given.
+   */
+  instructions: string | null;
   /**
    * When the builder was last seen acting, or null. It tells a slow build from a stuck one.
    */
@@ -78,6 +116,11 @@ export type BoxBuild = {
    * What the build is doing, for display only, or null. The values can change.
    */
   phase: Phase | null;
+  progress: BoxBuildProgress | null;
+  /**
+   * For a Web Box build, what it builds from; null otherwise.
+   */
+  reference: BoxBuildReference | null;
   /**
    * The build's research stage, or null for a build without one.
    */
@@ -86,6 +129,14 @@ export type BoxBuild = {
    * The Snapshot the build made, or null until it succeeds.
    */
   snapshotId: string | null;
+  /**
+   * For an MCP Box build, the source MCP server whose tools it serves; null otherwise, or when it calls none.
+   */
+  sourceUrl: string | null;
+  /**
+   * The specification the build reads, or null until it has read one: recorded for a Web Box build on no API Box Snapshot.
+   */
+  specKind: BoxBuildSpecKind | null;
   /**
    * pending until the build starts; running while it builds; waiting while it waits for the requester, as waiting describes; succeeded, failed and canceled are final.
    */
@@ -102,6 +153,18 @@ export const Phase$inboundSchema: z.ZodMiniType<Phase, unknown> = openEnums
   .inboundSchema(Phase);
 
 /** @internal */
+export const BoxBuildReference$inboundSchema: z.ZodMiniType<
+  BoxBuildReference,
+  unknown
+> = openEnums.inboundSchema(BoxBuildReference);
+
+/** @internal */
+export const BoxBuildSpecKind$inboundSchema: z.ZodMiniType<
+  BoxBuildSpecKind,
+  unknown
+> = openEnums.inboundSchema(BoxBuildSpecKind);
+
+/** @internal */
 export const BoxBuildStatus$inboundSchema: z.ZodMiniType<
   BoxBuildStatus,
   unknown
@@ -110,27 +173,36 @@ export const BoxBuildStatus$inboundSchema: z.ZodMiniType<
 /** @internal */
 export const BoxBuild$inboundSchema: z.ZodMiniType<BoxBuild, unknown> = z.pipe(
   z.object({
+    api_box_snapshot_id: types.nullable(types.string()),
     created_at: types.date(),
     credential_ids: z.array(types.string()),
     error: types.nullable(BuildError$inboundSchema),
     id: types.string(),
+    instructions: types.nullable(types.string()),
     last_activity_at: types.nullable(types.date()),
     name: types.string(),
     parent_snapshot_id: types.nullable(types.string()),
     phase: types.nullable(Phase$inboundSchema),
+    progress: types.nullable(BoxBuildProgress$inboundSchema),
+    reference: types.nullable(BoxBuildReference$inboundSchema),
     research: types.nullable(BuildResearch$inboundSchema),
     snapshot_id: types.nullable(types.string()),
+    source_url: types.nullable(types.string()),
+    spec_kind: types.nullable(BoxBuildSpecKind$inboundSchema),
     status: BoxBuildStatus$inboundSchema,
     waiting: types.nullable(BuildWaiting$inboundSchema),
     waiting_until: types.nullable(types.date()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      "api_box_snapshot_id": "apiBoxSnapshotId",
       "created_at": "createdAt",
       "credential_ids": "credentialIds",
       "last_activity_at": "lastActivityAt",
       "parent_snapshot_id": "parentSnapshotId",
       "snapshot_id": "snapshotId",
+      "source_url": "sourceUrl",
+      "spec_kind": "specKind",
       "waiting_until": "waitingUntil",
     });
   }),

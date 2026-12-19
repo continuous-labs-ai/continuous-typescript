@@ -4,6 +4,23 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
+
+/**
+ * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+ */
+export const MCPBoxBuildRequestModel = {
+  Gpt62Astra: "gpt-6.2-astra",
+  Gpt62Sol: "gpt-6.2-sol",
+  ClaudeOpus55: "claude-opus-5-5",
+  ClaudeFable52: "claude-fable-5-2",
+  Combined: "combined",
+} as const;
+/**
+ * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+ */
+export type MCPBoxBuildRequestModel = OpenEnum<typeof MCPBoxBuildRequestModel>;
 
 export type MCPBoxBuildRequest = {
   /**
@@ -11,13 +28,17 @@ export type MCPBoxBuildRequest = {
    */
   apiBoxSnapshotId?: string | undefined;
   /**
-   * At most one workspace credential of the source MCP server: its base_url is the server's endpoint. With it, the build captures the live server's tools and QA compares the MCP Box with it. It must belong to the workspace. QA calls only tools the source marks read-only. Use a sandbox or test account.
+   * At most one workspace credential of the source MCP server: its base_url is the server's endpoint. With it, the build captures the live server's tools and QA compares the MCP Box with it. It must belong to the workspace. QA may call any of its tools, those that write included; the builder calls only tools the source marks read-only. Use a sandbox or test account.
    */
   credentialIds?: Array<string> | undefined;
   /**
    * Instructions for the builder, such as the open-source MCP server to copy. At most 16,384 characters and 65,536 UTF-8 bytes; must not be blank or contain U+0000.
    */
   instructions?: string | undefined;
+  /**
+   * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+   */
+  model?: MCPBoxBuildRequestModel | undefined;
   /**
    * Name for the Snapshot the build makes. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique.
    */
@@ -33,10 +54,17 @@ export type MCPBoxBuildRequest = {
 };
 
 /** @internal */
+export const MCPBoxBuildRequestModel$outboundSchema: z.ZodMiniType<
+  string,
+  MCPBoxBuildRequestModel
+> = openEnums.outboundSchema(MCPBoxBuildRequestModel);
+
+/** @internal */
 export type MCPBoxBuildRequest$Outbound = {
   api_box_snapshot_id?: string | undefined;
   credential_ids?: Array<string> | undefined;
   instructions?: string | undefined;
+  model?: string | undefined;
   name?: string | undefined;
   parent_snapshot_id?: string | undefined;
   timeout_seconds: number;
@@ -51,6 +79,7 @@ export const MCPBoxBuildRequest$outboundSchema: z.ZodMiniType<
     apiBoxSnapshotId: z.optional(z.string()),
     credentialIds: z.optional(z.array(z.string())),
     instructions: z.optional(z.string()),
+    model: z.optional(MCPBoxBuildRequestModel$outboundSchema),
     name: z.optional(z.string()),
     parentSnapshotId: z.optional(z.string()),
     timeoutSeconds: z._default(z.int(), 43200),

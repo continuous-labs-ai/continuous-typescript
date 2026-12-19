@@ -43,7 +43,7 @@ export type SpecificationIssue = {
    */
   message: string;
   /**
-   * Affected operation ID or method and path, when available. Null or empty for document-level issues.
+   * Affected operation ID or method and path, when available. Null for document-level issues.
    */
   operation: string | null;
   /**

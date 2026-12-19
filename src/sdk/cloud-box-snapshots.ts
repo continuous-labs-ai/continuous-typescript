@@ -53,7 +53,7 @@ export class CloudBoxSnapshots extends ClientSDK {
    * Get Cloud Box Snapshot
    *
    * @remarks
-   * Returns a Snapshot.
+   * Returns a Snapshot, including a replaced catalog revision that Cloud Boxes started from it still name in snapshot_id.
    */
   async get(
     request: operations.GetCloudBoxSnapshotRequest,

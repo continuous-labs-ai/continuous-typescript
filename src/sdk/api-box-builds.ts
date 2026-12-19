@@ -4,6 +4,7 @@
 
 import { apiBoxBuildsCancel } from "../funcs/api-box-builds-cancel.js";
 import { apiBoxBuildsCreate } from "../funcs/api-box-builds-create.js";
+import { apiBoxBuildsDelete } from "../funcs/api-box-builds-delete.js";
 import { apiBoxBuildsGet } from "../funcs/api-box-builds-get.js";
 import { apiBoxBuildsList } from "../funcs/api-box-builds-list.js";
 import { apiBoxBuildsPause } from "../funcs/api-box-builds-pause.js";
@@ -45,6 +46,23 @@ export class ApiBoxBuilds extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.BoxBuild> {
     return unwrapAsync(apiBoxBuildsCreate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete API Box build
+   *
+   * @remarks
+   * Deletes a build that did not succeed. One that has not ended is canceled, then deleted. A build that succeeded returns 409 build_succeeded: delete its Snapshot instead.
+   */
+  async delete(
+    request: operations.DeleteApiBoxBuildRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(apiBoxBuildsDelete(
       this,
       request,
       options,

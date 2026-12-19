@@ -4,6 +4,7 @@
 
 import { webBoxSnapshotsClone } from "../funcs/web-box-snapshots-clone.js";
 import { webBoxSnapshotsDelete } from "../funcs/web-box-snapshots-delete.js";
+import { webBoxSnapshotsGetModel } from "../funcs/web-box-snapshots-get-model.js";
 import { webBoxSnapshotsGet } from "../funcs/web-box-snapshots-get.js";
 import { webBoxSnapshotsList } from "../funcs/web-box-snapshots-list.js";
 import { webBoxSnapshotsUpdate } from "../funcs/web-box-snapshots-update.js";
@@ -95,6 +96,23 @@ export class WebBoxSnapshots extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.WebBoxSnapshot> {
     return unwrapAsync(webBoxSnapshotsClone(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get Web Box Snapshot model
+   *
+   * @remarks
+   * Returns the schema of the data a ready Snapshot's Web Boxes hold: its entities, each with its fields and key, and the relations between them. No Web Box needs to run. A Snapshot built before the data model returns 409 box_rebuild_required. The response carries an ETag; a request whose If-None-Match names it returns 304 with no body.
+   */
+  async getModel(
+    request: operations.GetWebBoxSnapshotModelRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetWebBoxSnapshotModelResponse | undefined> {
+    return unwrapAsync(webBoxSnapshotsGetModel(
       this,
       request,
       options,

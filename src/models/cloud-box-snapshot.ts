@@ -24,13 +24,14 @@ export const CloudBoxSnapshotSource = {
 export type CloudBoxSnapshotSource = OpenEnum<typeof CloudBoxSnapshotSource>;
 
 /**
- * Always ready: Cloud Boxes can start from every Snapshot these paths return.
+ * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only.
  */
 export const CloudBoxSnapshotStatus = {
   Ready: "ready",
+  Unavailable: "unavailable",
 } as const;
 /**
- * Always ready: Cloud Boxes can start from every Snapshot these paths return.
+ * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only.
  */
 export type CloudBoxSnapshotStatus = OpenEnum<typeof CloudBoxSnapshotStatus>;
 
@@ -71,7 +72,7 @@ export type CloudBoxSnapshot = {
    */
   sourceBoxId: string | null;
   /**
-   * Always ready: Cloud Boxes can start from every Snapshot these paths return.
+   * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only.
    */
   status: CloudBoxSnapshotStatus;
   /**

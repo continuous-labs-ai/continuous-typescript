@@ -9,7 +9,7 @@ export type CredentialOAuthRequest = {
   /**
    * The JWS algorithm that signs the assertion: PS256 (the default), PS384, PS512, RS256, RS384, RS512, ES256, ES384 or ES512. Only with private_key.
    */
-  algorithm?: string | undefined;
+  algorithm?: string | null | undefined;
   /**
    * The OAuth 2.0 client ID.
    */
@@ -21,7 +21,7 @@ export type CredentialOAuthRequest = {
   /**
    * The kid header of the assertion, such as the certificate ID NetSuite shows for the uploaded certificate. Only with private_key.
    */
-  keyId?: string | undefined;
+  keyId?: string | null | undefined;
   /**
    * The client's PEM private key (PKCS #8, PKCS #1 or SEC 1), which signs a JWT assertion for each token. Send exactly one of client_secret and private_key. The API never returns it.
    */
@@ -33,7 +33,7 @@ export type CredentialOAuthRequest = {
   /**
    * Space-separated scopes to request. A private_key_jwt client sends them in its assertion's scope claim, as NetSuite reads them.
    */
-  scope?: string | undefined;
+  scope?: string | null | undefined;
   /**
    * The https URL of the OAuth 2.0 token endpoint, with a literal host name or IP address and no user information. Its host must resolve to a public address.
    */
@@ -42,13 +42,13 @@ export type CredentialOAuthRequest = {
 
 /** @internal */
 export type CredentialOAuthRequest$Outbound = {
-  algorithm?: string | undefined;
+  algorithm?: string | null | undefined;
   client_id: string;
   client_secret?: string | undefined;
-  key_id?: string | undefined;
+  key_id?: string | null | undefined;
   private_key?: string | undefined;
   refresh_token?: string | undefined;
-  scope?: string | undefined;
+  scope?: string | null | undefined;
   token_url: string;
 };
 
@@ -58,13 +58,13 @@ export const CredentialOAuthRequest$outboundSchema: z.ZodMiniType<
   CredentialOAuthRequest
 > = z.pipe(
   z.object({
-    algorithm: z.optional(z.string()),
+    algorithm: z.optional(z.nullable(z.string())),
     clientId: z.string(),
     clientSecret: z.optional(z.string()),
-    keyId: z.optional(z.string()),
+    keyId: z.optional(z.nullable(z.string())),
     privateKey: z.optional(z.string()),
     refreshToken: z.optional(z.string()),
-    scope: z.optional(z.string()),
+    scope: z.optional(z.nullable(z.string())),
     tokenUrl: z.string(),
   }),
   z.transform((v) => {

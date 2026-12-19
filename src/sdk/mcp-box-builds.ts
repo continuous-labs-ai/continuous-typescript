@@ -4,6 +4,7 @@
 
 import { mcpBoxBuildsCancel } from "../funcs/mcp-box-builds-cancel.js";
 import { mcpBoxBuildsCreate } from "../funcs/mcp-box-builds-create.js";
+import { mcpBoxBuildsDelete } from "../funcs/mcp-box-builds-delete.js";
 import { mcpBoxBuildsGet } from "../funcs/mcp-box-builds-get.js";
 import { mcpBoxBuildsList } from "../funcs/mcp-box-builds-list.js";
 import { mcpBoxBuildsPause } from "../funcs/mcp-box-builds-pause.js";
@@ -45,6 +46,23 @@ export class McpBoxBuilds extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.BoxBuild> {
     return unwrapAsync(mcpBoxBuildsCreate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete MCP Box build
+   *
+   * @remarks
+   * Deletes a build that did not succeed. One that has not ended is canceled, then deleted. A build that succeeded returns 409 build_succeeded: delete its Snapshot instead.
+   */
+  async delete(
+    request: operations.DeleteMcpBoxBuildRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(mcpBoxBuildsDelete(
       this,
       request,
       options,

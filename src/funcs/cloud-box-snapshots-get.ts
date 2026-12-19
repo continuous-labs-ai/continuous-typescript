@@ -32,7 +32,7 @@ import { Result } from "../types/fp.js";
  * Get Cloud Box Snapshot
  *
  * @remarks
- * Returns a Snapshot.
+ * Returns a Snapshot, including a replaced catalog revision that Cloud Boxes started from it still name in snapshot_id.
  */
 export function cloudBoxSnapshotsGet(
   client: ContinuousCore,
