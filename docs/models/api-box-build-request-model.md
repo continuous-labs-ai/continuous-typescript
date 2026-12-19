@@ -1,0 +1,19 @@
+# APIBoxBuildRequestModel
+
+Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+
+## Example Usage
+
+```typescript
+import { APIBoxBuildRequestModel } from "@continuous-labs/sdk/models";
+
+let value: APIBoxBuildRequestModel = "gpt-6.2-astra";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"gpt-6.2-astra" | "gpt-6.2-sol" | "claude-opus-5-5" | "claude-fable-5-2" | "combined" | Unrecognized<string>
+```

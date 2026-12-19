@@ -4,6 +4,23 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../lib/primitives.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
+
+/**
+ * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+ */
+export const WebBoxBuildRequestModel = {
+  Gpt62Astra: "gpt-6.2-astra",
+  Gpt62Sol: "gpt-6.2-sol",
+  ClaudeOpus55: "claude-opus-5-5",
+  ClaudeFable52: "claude-fable-5-2",
+  Combined: "combined",
+} as const;
+/**
+ * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+ */
+export type WebBoxBuildRequestModel = OpenEnum<typeof WebBoxBuildRequestModel>;
 
 export type WebBoxBuildRequest = {
   /**
@@ -19,6 +36,10 @@ export type WebBoxBuildRequest = {
    */
   instructions?: string | undefined;
   /**
+   * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
+   */
+  model?: WebBoxBuildRequestModel | undefined;
+  /**
    * Name for the Snapshot the build makes. Omission generates a name. Names must not contain U+0000. The ID stays its identity, and names need not be unique.
    */
   name?: string | undefined;
@@ -33,10 +54,17 @@ export type WebBoxBuildRequest = {
 };
 
 /** @internal */
+export const WebBoxBuildRequestModel$outboundSchema: z.ZodMiniType<
+  string,
+  WebBoxBuildRequestModel
+> = openEnums.outboundSchema(WebBoxBuildRequestModel);
+
+/** @internal */
 export type WebBoxBuildRequest$Outbound = {
   api_box_snapshot_id?: string | undefined;
   credential_ids?: Array<string> | undefined;
   instructions?: string | undefined;
+  model?: string | undefined;
   name?: string | undefined;
   parent_snapshot_id?: string | undefined;
   timeout_seconds: number;
@@ -51,6 +79,7 @@ export const WebBoxBuildRequest$outboundSchema: z.ZodMiniType<
     apiBoxSnapshotId: z.optional(z.string()),
     credentialIds: z.optional(z.array(z.string())),
     instructions: z.optional(z.string()),
+    model: z.optional(WebBoxBuildRequestModel$outboundSchema),
     name: z.optional(z.string()),
     parentSnapshotId: z.optional(z.string()),
     timeoutSeconds: z._default(z.int(), 43200),

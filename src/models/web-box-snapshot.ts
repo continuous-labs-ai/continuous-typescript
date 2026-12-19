@@ -24,14 +24,14 @@ import {
 /**
  * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents.
  */
-export const Reference = {
+export const WebBoxSnapshotReference = {
   LiveApp: "live_app",
   Screenshots: "screenshots",
 } as const;
 /**
  * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents.
  */
-export type Reference = OpenEnum<typeof Reference>;
+export type WebBoxSnapshotReference = OpenEnum<typeof WebBoxSnapshotReference>;
 
 /**
  * catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies.
@@ -105,7 +105,7 @@ export type WebBoxSnapshot = {
    */
   id: string;
   /**
-   * The instructions its build followed. Null or empty when none were given.
+   * The instructions its build followed. Null when none were given.
    */
   instructions: string | null;
   /**
@@ -127,7 +127,7 @@ export type WebBoxSnapshot = {
   /**
    * What the Snapshot was built from: live_app, the vendor's live web app through a login, or screenshots, those in its documents.
    */
-  reference: Reference;
+  reference: WebBoxSnapshotReference;
   /**
    * catalog for a Snapshot Continuous publishes, build for one a build made in the workspace, box for one saved from a Box. A clone keeps the source of the Snapshot it copies.
    */
@@ -155,8 +155,10 @@ export type WebBoxSnapshot = {
 };
 
 /** @internal */
-export const Reference$inboundSchema: z.ZodMiniType<Reference, unknown> =
-  openEnums.inboundSchema(Reference);
+export const WebBoxSnapshotReference$inboundSchema: z.ZodMiniType<
+  WebBoxSnapshotReference,
+  unknown
+> = openEnums.inboundSchema(WebBoxSnapshotReference);
 
 /** @internal */
 export const WebBoxSnapshotSource$inboundSchema: z.ZodMiniType<
@@ -195,7 +197,7 @@ export const WebBoxSnapshot$inboundSchema: z.ZodMiniType<
     metadata: z.record(z.string(), types.string()),
     name: types.string(),
     parent_snapshot_id: types.nullable(types.string()),
-    reference: Reference$inboundSchema,
+    reference: WebBoxSnapshotReference$inboundSchema,
     source: WebBoxSnapshotSource$inboundSchema,
     source_box_id: types.nullable(types.string()),
     source_snapshot_id: types.nullable(types.string()),

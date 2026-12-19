@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6182e33f-95c7-452b-8af6-1fe3148548bf
 management:
-  docChecksum: f51439a5641deacf2e6d7e4ae21cd6a5
+  docChecksum: dd3f3f3d51c373edd4649a7cc69bab60
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.14.0
-  configChecksum: 29f8734e2d6949c8f301ce37995d83fb
+  releaseVersion: 0.14.1
+  configChecksum: 9713d5e85199af25e641dc02db042bfb
   repoURL: https://github.com/continuous-labs-ai/continuous-typescript.git
   installationURL: https://github.com/continuous-labs-ai/continuous-typescript
   published: true
 persistentEdits:
-  generation_id: df49e19a-4355-459e-b5ca-10fd0a1f4252
-  pristine_commit_hash: 72c3453f60d786a31591d8c7f609214b98794d8d
-  pristine_tree_hash: 1e71db971375fd7ab74fabf8c28d12fc65c205c8
+  generation_id: de3bd873-287e-43b5-a98e-6f1ca3f72be8
+  pristine_commit_hash: 1ec700e2d3acbb8b5bc10864c19e6ce7131fcdc3
+  pristine_tree_hash: 61e180013fc2963c55e8c063520033042ea02a13
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -77,14 +77,18 @@ trackedFiles:
     id: 206a38367ba1
     last_write_checksum: sha1:98a75eeef4e9fb7b5aed9f814e78665c8d3edbaf
     pristine_git_object: b1599f2a11d7f6df743374d1b974da6619f807ef
+  docs/models/api-box-build-request-model.md:
+    id: 98325b2a5b62
+    last_write_checksum: sha1:274543e33c78acd68d10a80345d6a0dc97b74ef3
+    pristine_git_object: 96b5a3963a78b709c7cff979743ede9419119dc0
   docs/models/api-box-build-request-spec-kind.md:
     id: 095e0f45c1a1
     last_write_checksum: sha1:a9c1369d1a44a3b893ecf7c484848f5b8835c3fe
     pristine_git_object: 0d6342f9f8f575cb33077d3b3d92ffee1d36b11a
   docs/models/api-box-build-request.md:
     id: 233da2513719
-    last_write_checksum: sha1:fc25c74b6701d1fabb4feecce866efd061b3350d
-    pristine_git_object: a2adf46b6e105137b2ba11e836540803854e1bbb
+    last_write_checksum: sha1:23331eb9e088d6e4472c09756b38a7cf76531ab3
+    pristine_git_object: 724af4007e33c2a62bf6e5ffacbab33825f03c56
   docs/models/api-box-connection-type.md:
     id: e61ac240cedf
     last_write_checksum: sha1:35486ed6310c724aad8fe0d8f172f0a4779ba250
@@ -107,8 +111,8 @@ trackedFiles:
     pristine_git_object: abc76368c77b1927f8689baea83d239785e1376c
   docs/models/api-box-snapshot.md:
     id: eb1dc2e7c36a
-    last_write_checksum: sha1:aacd8c5fbd9c7e93dda9bef752ea8ccc7006767a
-    pristine_git_object: d1830bf10584c74d161c823f2680dda30f5b237f
+    last_write_checksum: sha1:0e05bfe78679fbc2ef95d077f47321eee3f4cb67
+    pristine_git_object: c50743b3eb3744f26ca981c361bd6e772a0a74cc
   docs/models/api-box-status.md:
     id: 7d1b5fa9639f
     last_write_checksum: sha1:898524c186c1098c10892cc7ab8c6562c7cd0c42
@@ -129,14 +133,30 @@ trackedFiles:
     id: c5596e1192c5
     last_write_checksum: sha1:40842692555ba05d039026c11c757367d950401f
     pristine_git_object: 03938f3ba749258906cf305089a1ed4630c7451f
+  docs/models/box-build-progress-model.md:
+    id: c2c1a35a8fa1
+    last_write_checksum: sha1:0625a68328402ece1faa4bcf2a1729d3ef25d1de
+    pristine_git_object: 9e62bc200fb6436e935379960050e779132718fd
+  docs/models/box-build-progress.md:
+    id: 8390e0042720
+    last_write_checksum: sha1:50a5eb2ffaf20c31ce50b5efb80f2b591d8101b1
+    pristine_git_object: 725839df2ab58e37dbfbcfc5e0a3dd26e3f32033
+  docs/models/box-build-reference.md:
+    id: 5d3b7088f920
+    last_write_checksum: sha1:7ce475b555876ef2f0368c664f07b770e6052f0f
+    pristine_git_object: 3116e7d62d6bfe6360526bbbb532a0a9feb5c456
+  docs/models/box-build-spec-kind.md:
+    id: 799cefee83da
+    last_write_checksum: sha1:518edc72ef579de2fdc4026bcb866350b999acd8
+    pristine_git_object: 31f081972b63f4550d5202b1f08d13c46a176291
   docs/models/box-build-status.md:
     id: 98b0bea03170
     last_write_checksum: sha1:2f463e5ad3cdafdec5312e6f2fda69f642de0eab
     pristine_git_object: 1959395ef7996835ec2350fd7747fe831c003b9f
   docs/models/box-build.md:
     id: d8bd7b7afa91
-    last_write_checksum: sha1:694c0095b7b018afe2987703f4171236916fc0c8
-    pristine_git_object: 5f695faf4a015bb060f339cb1eda7b70c291073d
+    last_write_checksum: sha1:83439478a851ff8924ffec0368a9c42c6a69664a
+    pristine_git_object: 43bfb4cc1dda8f40c6106cd5ba6850fedfa0a024
   docs/models/box-error.md:
     id: 73baa547eaf3
     last_write_checksum: sha1:744b1c9f343e0e0b6f46d13b71c28236dcb99bed
@@ -165,6 +185,22 @@ trackedFiles:
     id: a6daca18970f
     last_write_checksum: sha1:b388851f3f52cf4c23d663498557e8534d46c9f7
     pristine_git_object: c9e09383c17a386fc2fb557fca2d39917d3e53c2
+  docs/models/box-snapshot-model-entity.md:
+    id: cb8507e3a198
+    last_write_checksum: sha1:c4d0b280ae23615baebec85aba7eb4fafa028b24
+    pristine_git_object: 222c8de6a63daa7b887e1cf14269ebe5a1ea6e65
+  docs/models/box-snapshot-model-field.md:
+    id: 76aebaa30f46
+    last_write_checksum: sha1:c12adff072259e13c724908095fa469ec721ca2a
+    pristine_git_object: b3e7bef834b709b13155882b7dcc48e746c22092
+  docs/models/box-snapshot-model-relation.md:
+    id: e4789b7a79f7
+    last_write_checksum: sha1:c669f8248d20260ed95ac3146fdfbb292f8c05df
+    pristine_git_object: 022ff72c32796424ea8871f22bf95ea9cbb47a85
+  docs/models/box-snapshot-model.md:
+    id: ecc36c103464
+    last_write_checksum: sha1:32ab7fa2c720ee866776550ccf17e4e2c8a809d6
+    pristine_git_object: 2ea100941d2f0bd54e0cd354acfbb5579fc311fd
   docs/models/box-step.md:
     id: b9f662f5d473
     last_write_checksum: sha1:94d9d8806404e39e7f1f7f2bf2bb6238951d08e2
@@ -219,16 +255,16 @@ trackedFiles:
     pristine_git_object: 22d322b10dcf94d739d9146704738658bdcd9a41
   docs/models/cloud-box-snapshot-status.md:
     id: b79c85c20c8b
-    last_write_checksum: sha1:83aced100b1a1bc2bdd87eed04211cb90d7f8d94
-    pristine_git_object: c31cb91bbe877e7a803586233b9672c30796184a
+    last_write_checksum: sha1:8b82f655f615d55654065e584be5bd65b0c8c809
+    pristine_git_object: 85ba52a4b28c730903a9b76a221b412b4ad69c70
   docs/models/cloud-box-snapshot-type.md:
     id: 364120f04f34
     last_write_checksum: sha1:fcff8ac2d7b7cd274a7cc417373d264f306bd2c4
     pristine_git_object: 9cbd99d613695a27a6b0aa0bf542f49acfe31965
   docs/models/cloud-box-snapshot.md:
     id: 7da918ca351c
-    last_write_checksum: sha1:0f3cfb999e7bf9ed82fae417f0b48c4bd52e85fd
-    pristine_git_object: 239b088aeea21203bd30527de3cb34061c3029a5
+    last_write_checksum: sha1:70dc2bec9ea732cbc1c4b39bf4f3f4264cf2a67a
+    pristine_git_object: fc5bb18652b570720d83540d2532a7c7416b13e5
   docs/models/cloud-box-status.md:
     id: 67dbdbdeb11c
     last_write_checksum: sha1:6265c921d6266b6572d500007140034947bfd7a0
@@ -291,8 +327,8 @@ trackedFiles:
     pristine_git_object: 9a742ead68e776ebb47eb4c8be351ff8987525e7
   docs/models/credential-o-auth.md:
     id: de5afaf885d7
-    last_write_checksum: sha1:949077b1a88372e9f1e80fcfee0b98860fa22046
-    pristine_git_object: adf7353afbff2f3e6bc48f86e2bd3c8442147cf7
+    last_write_checksum: sha1:d0b2c69bc8b86d31dadf0a22b7c8e096ab0a4d12
+    pristine_git_object: 443b73f9fdcfa7d1bf95f361fd8cbe543cff5c2f
   docs/models/credential.md:
     id: 937b5ba83c61
     last_write_checksum: sha1:13401829d1651b5e9894926c952775d2edcd8e66
@@ -343,16 +379,16 @@ trackedFiles:
     pristine_git_object: 22f50398c7b432e8d3a1cffe515e58695e1ad3a7
   docs/models/list-box-builds-response.md:
     id: cdc52e7c2eae
-    last_write_checksum: sha1:484e30a14005620e1eb46a3773124e0553c935d1
-    pristine_git_object: 8c815a289010cb079abfd36391e7cd2f563e162b
+    last_write_checksum: sha1:2ead3ea9b609c4b804b0f7e16f236ae0c7ab0770
+    pristine_git_object: d6d531ae63d4e3d70f8a2dedaefeb87adf55de7f
   docs/models/list-cloud-box-public-addresses-response.md:
     id: bc5ecf9f46c9
     last_write_checksum: sha1:c2ad7087332c1f135e39fe501042a89853b0ca59
     pristine_git_object: b7e7c5f15b30c11c611e529b61b15530b06a0ce2
   docs/models/list-cloud-box-snapshots-response.md:
     id: 1a44cd4e7662
-    last_write_checksum: sha1:f2435c091d2fe5b43f15c996cd6a34e4298042df
-    pristine_git_object: 051386d5ecbca6d7e675240bf6bba9f4d65d613c
+    last_write_checksum: sha1:532c6d898ab50c6e73819c4c446ddde00f72387f
+    pristine_git_object: dd661b72f2a674fe34f5e46a1ebf655405e66f0d
   docs/models/list-cloud-boxes-response.md:
     id: db3a4dd97c6c
     last_write_checksum: sha1:145142e135d0fa0aa8198cedad46eeabff26a669
@@ -371,16 +407,20 @@ trackedFiles:
     pristine_git_object: 3e6beb9376dd094ad72fcaffd91277b20642583c
   docs/models/list-web-box-snapshots-response.md:
     id: 58d1e529ac13
-    last_write_checksum: sha1:2505c29b75740f3f5aaa388730caad655196730c
-    pristine_git_object: cd8f382d8499c5e49462be5e1c43df5866677484
+    last_write_checksum: sha1:1f5f2612851c4013ee053e4b1a7c7dff72f16dd8
+    pristine_git_object: c1a5e5a5a95af963e34791fd8b2414683afd6986
   docs/models/list-web-boxes-response.md:
     id: fa193336f381
     last_write_checksum: sha1:ff4986adf08d413c5849c86a9bda5d25ffbc1d33
     pristine_git_object: e3e3814ee1d9922b58038abf491e5947cd4508f1
+  docs/models/mcp-box-build-request-model.md:
+    id: 4fafd78c0a83
+    last_write_checksum: sha1:91b946fcfed6cb51707fd81d479a13682ed18b74
+    pristine_git_object: 952c3fba709b7ef3d824b4e02d06ace40480ad57
   docs/models/mcp-box-build-request.md:
     id: ec7d41acfe5a
-    last_write_checksum: sha1:d075cdb7a2e74a6ab3d51da33df7de4423921773
-    pristine_git_object: acada36f601d0d8067fbc9e6424162c025e2a67a
+    last_write_checksum: sha1:4d099bd5831922ba797b945c0363698dc4c549cf
+    pristine_git_object: 9fb15678b93c2bf8098dc202ff97f7393e71c11e
   docs/models/mcp-box-connection-type.md:
     id: bb2c4734dbf3
     last_write_checksum: sha1:6f180d8c22ff6d76b66207559fdb64240e3b194e
@@ -403,8 +443,8 @@ trackedFiles:
     pristine_git_object: 04014deb53cb93ceff874f9c2aa9a0f02e921796
   docs/models/mcp-box-snapshot.md:
     id: 92ec36ec149f
-    last_write_checksum: sha1:bf227d7f9d7f965d7030470b420f367aac0a0d12
-    pristine_git_object: 0aca56f2ab00bda48b48f654b2edc9ac197c861f
+    last_write_checksum: sha1:bad04ae2fcae1b299af30cadfb2051eb90413d1a
+    pristine_git_object: 960a1cbe6154c7e69dd66d0f49942407fda1de8d
   docs/models/mcp-box-status.md:
     id: f808632fd4e6
     last_write_checksum: sha1:7a52c7e04a912dfd9cf9e05e7aa8d9fa17bfed48
@@ -505,6 +545,10 @@ trackedFiles:
     id: 28074c40384d
     last_write_checksum: sha1:c104b6913ea0acb3d20e29157f81578e3774661d
     pristine_git_object: 0c5579d682c2adf91e0b95354f3d238a5fa72f22
+  docs/models/operations/delete-api-box-build-request.md:
+    id: 9245ff12b1af
+    last_write_checksum: sha1:96daad852d3cd3f5ea5fd2bb79e7e9addf586ea3
+    pristine_git_object: 2ef08c27957bdf5ae91f315205e09e26e20f866f
   docs/models/operations/delete-api-box-request.md:
     id: b0cc5ac8dae6
     last_write_checksum: sha1:6212803b1680420f49e33c84eae95656e7320afc
@@ -525,6 +569,10 @@ trackedFiles:
     id: 5a4342144e27
     last_write_checksum: sha1:4a9904b15a58fee0685117ee6511533f61387722
     pristine_git_object: 96657de9e5c715482af6ab9f2f2c04a0cdb6bd98
+  docs/models/operations/delete-mcp-box-build-request.md:
+    id: 9e8960ed1ef2
+    last_write_checksum: sha1:41a9850e6faff6be7b6163484afa0542dcd32203
+    pristine_git_object: ec97e652ac98c68af6047204b062569daa062d8c
   docs/models/operations/delete-mcp-box-request.md:
     id: fb42f292120f
     last_write_checksum: sha1:afeee7eb557ea63313582a6c003f5424278ae4a3
@@ -533,6 +581,10 @@ trackedFiles:
     id: 4a88a0314667
     last_write_checksum: sha1:813dd19499b6120b19460e471977a9011806bb77
     pristine_git_object: e7241d78cbb5eaa0a4d224b1bd95a122029c727e
+  docs/models/operations/delete-web-box-build-request.md:
+    id: c52a04816842
+    last_write_checksum: sha1:c2668b1b9f3fc7a61d048a360daf9db038e72400
+    pristine_git_object: b278fdfb0c5b9389179af2fa15f5909e0c4e172e
   docs/models/operations/delete-web-box-request.md:
     id: 8f94f26829c0
     last_write_checksum: sha1:b32f6e1b3a66767be2d7a3cb71348e16cf61c3bc
@@ -549,6 +601,14 @@ trackedFiles:
     id: 3185d565e6eb
     last_write_checksum: sha1:214a54287b2b619c804e19c5a0638eedb8467c53
     pristine_git_object: 4f94c7c945e620e254c2284b844bee9c509441bf
+  docs/models/operations/get-api-box-snapshot-model-request.md:
+    id: 51b6de8b975b
+    last_write_checksum: sha1:e4b968181de6984cbfe45b89f23c4fded873db7f
+    pristine_git_object: c9c6d70a6745381af18cf8edf7238ed63cf97c6e
+  docs/models/operations/get-api-box-snapshot-model-response.md:
+    id: d64688d72aa7
+    last_write_checksum: sha1:9a8d365bb3418c5265316ad123342969dee9c5ce
+    pristine_git_object: d8d1f2ff4017dfc7e964ac5b5b93ff5b07b1896a
   docs/models/operations/get-api-box-snapshot-request.md:
     id: e8fbf06719eb
     last_write_checksum: sha1:19efa19d9859ee0fdaf5bd99c65c0f3fb2a82a55
@@ -585,6 +645,14 @@ trackedFiles:
     id: 5e08704e2118
     last_write_checksum: sha1:84e2878d9fbdff3d7cf910008660575845c3d076
     pristine_git_object: 75721ea7b5aba01aa6396d3ffa7e81235a561023
+  docs/models/operations/get-web-box-snapshot-model-request.md:
+    id: 982f2c11b8a8
+    last_write_checksum: sha1:8ab7680b6d76f000fadafe850a444f63a19728be
+    pristine_git_object: 358d7eea72c3f00e1f09cbe0a9e16b76895fe751
+  docs/models/operations/get-web-box-snapshot-model-response.md:
+    id: 9be42771a583
+    last_write_checksum: sha1:82c75e0539b5e59423c0455ccbcc31a5fa5901aa
+    pristine_git_object: ceb35c49cd527fcb0914b4ad55f1582bfe55155f
   docs/models/operations/get-web-box-snapshot-request.md:
     id: 440512b4424d
     last_write_checksum: sha1:b80a3b79510e30f6c9bcb82b8fd503a6e2455852
@@ -611,8 +679,8 @@ trackedFiles:
     pristine_git_object: fa5483537744d00fa425ba004d5918930d2fb459
   docs/models/operations/list-api-box-builds-response.md:
     id: 9b1f94335c0b
-    last_write_checksum: sha1:8fd877d381a52cb5b44ff91c781c33977545fb38
-    pristine_git_object: 71ce60898726b0273f50131521111433d75bf7be
+    last_write_checksum: sha1:fcc5c59a42de2603041d72780b84c308d47d7ff8
+    pristine_git_object: a420333a9c83c1d10aaa17c007cece4fe2ea55ac
   docs/models/operations/list-api-box-builds-status.md:
     id: 9b7f0f4d13d8
     last_write_checksum: sha1:518801c9ec0da11c733c90a0ee57ff44529f3ee6
@@ -679,8 +747,8 @@ trackedFiles:
     pristine_git_object: faa7664d0571b7f8a112b66f87275f61c28a297a
   docs/models/operations/list-cloud-box-snapshots-response.md:
     id: 53c813f3995f
-    last_write_checksum: sha1:c7b3661d8702ad3d51a2bfac24a7e1018f45cb6b
-    pristine_git_object: 045806cbf638635c425927e7308a0f16af789bee
+    last_write_checksum: sha1:9a2a891afdb5a21af6d599fd646bc8a4e9ff1720
+    pristine_git_object: f2193c0b986b955b080192f80d0ea1a3d07d50b7
   docs/models/operations/list-cloud-box-snapshots-source.md:
     id: 3aada59f928c
     last_write_checksum: sha1:553e6c0086ee38d340fc884e5f9f81d4902e5788
@@ -711,8 +779,8 @@ trackedFiles:
     pristine_git_object: f075d2b1dd541d97169fe4d86366d9d69e1ae4be
   docs/models/operations/list-mcp-box-builds-response.md:
     id: 676ce7dad26a
-    last_write_checksum: sha1:cc56e385947a3399fda106e64d9fbc4a4ba2d886
-    pristine_git_object: 4e1ed4add6d2b8f6c20d8bd2e186eb99ea8d568c
+    last_write_checksum: sha1:b6a4b1b9edb1c3ee640f56f627ac07626dc1823d
+    pristine_git_object: e7420793a1ae0af7f5baa57cc55fe1ddefce9d1b
   docs/models/operations/list-mcp-box-builds-status.md:
     id: b7ef73ebbf2e
     last_write_checksum: sha1:10497ac147080fc71018781cd3dd3be976bcfce5
@@ -747,8 +815,8 @@ trackedFiles:
     pristine_git_object: 8ce66823d3ca4eecc142406544f514cd04321ae1
   docs/models/operations/list-web-box-builds-response.md:
     id: 4e1853691744
-    last_write_checksum: sha1:9786442212fb4a0c5b0f0770294ace7c74781e0c
-    pristine_git_object: 8202a5b99f6e3d72f5f55a306f1a674f78f735c8
+    last_write_checksum: sha1:5138fa16be44037a10e949aa36323baa22312ea3
+    pristine_git_object: 1480f3ed8049566a6da5ab305e27626b22d96c93
   docs/models/operations/list-web-box-builds-status.md:
     id: 4acd8ad4d609
     last_write_checksum: sha1:d756eb72c77d2f82513a136eeebc371aa2813969
@@ -775,8 +843,8 @@ trackedFiles:
     pristine_git_object: a1673f2d2968ac579a3c47c0ae22817f653b9774
   docs/models/operations/list-web-box-snapshots-response.md:
     id: 54edadc65f60
-    last_write_checksum: sha1:d989b69652dc4b22d845bd19ebd3ad1bb5534db6
-    pristine_git_object: ea2ecb8391a0979517c38ad4505b12a655373db2
+    last_write_checksum: sha1:5e94af7ed4917914988bba52be51e14612c77fd7
+    pristine_git_object: 1cd8c4b9ca87fabcddfef4d0e82f5066e1b1f211
   docs/models/operations/list-web-box-snapshots-source.md:
     id: fb493991dd55
     last_write_checksum: sha1:9c091d017ef50ec2d73e9b8eaf67a3005bc21b89
@@ -925,10 +993,6 @@ trackedFiles:
     id: 36ea0740174e
     last_write_checksum: sha1:fe8e848671bf6f0c527191ad19567ff67fd82924
     pristine_git_object: c1f04a1b3ccd92eaf3a7ff3e0b73485ddab34d21
-  docs/models/reference.md:
-    id: e29a152ac594
-    last_write_checksum: sha1:20f6ee4083b6fbfb8805bbb531f1c6624ef02f00
-    pristine_git_object: d946d6e85cfb6ea5abe888f3541b3e9805cbc806
   docs/models/resume-build-request.md:
     id: 9b64c5b6377e
     last_write_checksum: sha1:0b222d1535c9699b2d7fd06499b6206b4b88972e
@@ -947,8 +1011,8 @@ trackedFiles:
     pristine_git_object: ff5f432d2398603c1678b93d127f4b1da13468f0
   docs/models/specification-issue.md:
     id: f568624827bf
-    last_write_checksum: sha1:6613b703d55302d35d7b6929cb759e0ddb757abc
-    pristine_git_object: 8dd465ae5f98b5689d945a4006733ce3045128ea
+    last_write_checksum: sha1:40c4778fea374c6ec753547cc84e26d02e7ed39f
+    pristine_git_object: 6965de25cb3b4006522b8cf4b79cee41a9fa3d3e
   docs/models/specification-validation.md:
     id: 06482d640913
     last_write_checksum: sha1:583e0dd1de6ebb596bc288b22f12d3e8215de90c
@@ -985,10 +1049,14 @@ trackedFiles:
     id: f849386fe670
     last_write_checksum: sha1:b8315fc9e1c263107a7e236d1cf51997e9c399c6
     pristine_git_object: 4e26b0df266c579a5666e09452167d9251fb2d63
+  docs/models/web-box-build-request-model.md:
+    id: e49d012b1df5
+    last_write_checksum: sha1:ff2ced1a46efdca44973143da8991fad86b40303
+    pristine_git_object: 162f2d3e03c95102d6f210655dc5d3f7077df6ff
   docs/models/web-box-build-request.md:
     id: d31485a78f10
-    last_write_checksum: sha1:c13804b8452b23f0dcf8a73d51d15f8aeb2147f9
-    pristine_git_object: 0754bdedef23f2f88cb3758979026dace8770e21
+    last_write_checksum: sha1:2865a2219380dea635a6dec0109054db1b8c4724
+    pristine_git_object: 0828acadca9f3fa879f173f0ba4356538c0149b6
   docs/models/web-box-connection-type.md:
     id: 9b935114f07f
     last_write_checksum: sha1:880b3b5154d27ca533ed74ab1d1fede80d5cdef3
@@ -997,6 +1065,10 @@ trackedFiles:
     id: f2d08a36fddd
     last_write_checksum: sha1:1b59b861e9936aec7159093e1b0dd3e7dea1b6ad
     pristine_git_object: 3135882152e25c50a00b6c19c9c2b62ae28d4d54
+  docs/models/web-box-snapshot-reference.md:
+    id: 40dc52b9f799
+    last_write_checksum: sha1:4c56f974a2aed7ce1ecab2b9e2dadac7a024f204
+    pristine_git_object: ce83945df3edddcd0b3bf02180c111be1cf93763
   docs/models/web-box-snapshot-source.md:
     id: 55a6e82fea26
     last_write_checksum: sha1:e03dfe576bc5308a371c8bdfb27ec02b99323dd8
@@ -1011,8 +1083,8 @@ trackedFiles:
     pristine_git_object: 21f4bac4ca2fb9d7495df2564b5c6822d6a82056
   docs/models/web-box-snapshot.md:
     id: 865f4b289590
-    last_write_checksum: sha1:380b83283211aa779395e1692ef1c1c549f5689d
-    pristine_git_object: 8fb53f44f6db799e5106760b28dcd60645881716
+    last_write_checksum: sha1:0de8a971860f0bf672fb37e9b96b82d521cc3752
+    pristine_git_object: 4be38839d45f520fa65f813d45bb2cd59ac6d397
   docs/models/web-box-status.md:
     id: 5cf9b97fb557
     last_write_checksum: sha1:51b6d502e2169235005873f8ddf36f18e3fc9a13
@@ -1031,32 +1103,32 @@ trackedFiles:
     pristine_git_object: 6c69cfc9881f9be03751942be99112943c8488f6
   docs/sdks/apiboxbuilds/README.md:
     id: 05d45d435295
-    last_write_checksum: sha1:32679e63927ee41ed14c88a879bcc19617fb515c
-    pristine_git_object: f7bc643ba50f7399ae26c614ed3d6c7432e840bc
+    last_write_checksum: sha1:25517664134d2595f93a90559c082ac2d7200ea9
+    pristine_git_object: 52cbf7505ea59475557072193305961d14f8a296
   docs/sdks/apiboxes/README.md:
     id: 13d119d8f9fc
     last_write_checksum: sha1:4cd8e8d6e2bc0ef8db9f0d3b9568a7c967f1851a
     pristine_git_object: c35a3dea6116a97a055091f31ee7236897e01bef
   docs/sdks/apiboxsnapshots/README.md:
     id: 1cdd53e655f6
-    last_write_checksum: sha1:28278fc627714415afff633cf6222615c3342420
-    pristine_git_object: abdb762dcd33cc9ad7de36a2180bd3312e7c8d7e
+    last_write_checksum: sha1:bbcdb140a39cb980a4ea93879fa3fa4a85812aa8
+    pristine_git_object: 743e627fb0df64b40ee910b0ee160b9fdadd1c20
   docs/sdks/cloudboxes/README.md:
     id: e0ad34446e8d
     last_write_checksum: sha1:2a2394a7c3b7f61a4a5967d5f69c12df46932869
     pristine_git_object: 56db97afc6bca7e77a789e3cadb4744f2036450a
   docs/sdks/cloudboxsnapshots/README.md:
     id: a3a67987ed18
-    last_write_checksum: sha1:156963de53810679b2b4111c63a8e97eaf5a5df8
-    pristine_git_object: d839e3749ec1bd99185fbee05ae9109f3538d6cf
+    last_write_checksum: sha1:6abb16caac33becc8425be5c0fc24debb8de689b
+    pristine_git_object: 489cedd5e9257d5ca0a1fbef97dcb8796b5ef6e0
   docs/sdks/credentials/README.md:
     id: fb7e49751327
     last_write_checksum: sha1:b1194ae030fe308a9f4b5e78909e2f93d0087acc
     pristine_git_object: f311e8d64cd99d82dee0da34b6cb3fd9135f8722
   docs/sdks/mcpboxbuilds/README.md:
     id: ed08371c9650
-    last_write_checksum: sha1:327f844140cd7e80433158e2de5e0575972901f6
-    pristine_git_object: 85a94b4a406d2de9618d9c2981ae82c92d4a9d6f
+    last_write_checksum: sha1:257a29d7252ea5cf8b9cd3fb92eed6f4e20a836d
+    pristine_git_object: a474fe70083483c03d7a70f53550215d435e07d5
   docs/sdks/mcpboxes/README.md:
     id: de306b6d63bc
     last_write_checksum: sha1:ef98d69715c234c56a5d3c55cf41c718ee6e5f7c
@@ -1067,16 +1139,16 @@ trackedFiles:
     pristine_git_object: 2bf53bab3ffd035c7e6bb0050a19e1bd94d8708a
   docs/sdks/webboxbuilds/README.md:
     id: e79c74a995c2
-    last_write_checksum: sha1:76e7f5e71f87e2fcbc2ab7d5e134e543794c2ff2
-    pristine_git_object: 07aba7177f28f8bc8b178f31dcd1c1d99ef51956
+    last_write_checksum: sha1:5b6cab421d911df7fbdc62c76fa80da88dedcc01
+    pristine_git_object: 14ede4e6333051074518f0baa119bbed5f0cb454
   docs/sdks/webboxes/README.md:
     id: 40c97909b902
     last_write_checksum: sha1:c0beb5c211d457d922f60348493b19f5b99830b8
     pristine_git_object: c660584a370d16f99b42061ca2462e3bee67bc82
   docs/sdks/webboxsnapshots/README.md:
     id: fcfe151b7749
-    last_write_checksum: sha1:fcdffb323862f3431d036622d06bd87436f1484b
-    pristine_git_object: b37ffc64441e243962d8b3d28fca7c6ff32d485f
+    last_write_checksum: sha1:33796aab7c58bccc088d3f03a38e63895f2d0ba9
+    pristine_git_object: a815d52c1de4be4f71a090280f9a329d2558ea0e
   examples/.env.template:
     id: 52cbe5afed92
     last_write_checksum: sha1:55aca96aa5a1aa32c6a8c3be4480c2ed71d7b05e
@@ -1095,12 +1167,12 @@ trackedFiles:
     pristine_git_object: a8174ac1b126a1796e076b9f3122a0ede68d2d7d
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:651ffa401d232b3a9e599e9c7d31abedf30faa44
-    pristine_git_object: 90d22b570583df5bb866e897d04a29aba03ca3cc
+    last_write_checksum: sha1:c9bcc9f9b06a0d55cd694eed6882c1aac901952e
+    pristine_git_object: e245fb2c201d7fb0c60017155a6eca41a9e2d3f1
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:557b2012f9389f6d816dcd9161039731b2375ce5
-    pristine_git_object: f74de8be5e9c3a78f5e7cdf53f4cd2661c42e6d3
+    last_write_checksum: sha1:33d0ea082e398bb77425b578476278a7d35fedff
+    pristine_git_object: 50384ef5a9a845d8f4b6395902c313f9744f02c4
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0c958215ad60b6e060a2a3bea994f464e4151a2e
@@ -1113,6 +1185,10 @@ trackedFiles:
     id: 915450dbcdb6
     last_write_checksum: sha1:f25a8e1c5c18b8c9db1063e9978c82aafbfa873f
     pristine_git_object: c7a618d9fe121e7619c309bf2a61002342a7f6b8
+  src/funcs/api-box-builds-delete.ts:
+    id: "988367414881"
+    last_write_checksum: sha1:0b7f9d010b23741d91b1defc209d2f1018ec620b
+    pristine_git_object: 0ea355671c0370446dffa073ff365e7fc7e045fc
   src/funcs/api-box-builds-get.ts:
     id: 37c96376ae26
     last_write_checksum: sha1:aa203738af3ae5ddb4bda1e9c592f1f9b16ac69b
@@ -1137,6 +1213,10 @@ trackedFiles:
     id: 375fb264065e
     last_write_checksum: sha1:f8ef35c26ed3a74f91c192f72a577c0c6f19a53d
     pristine_git_object: bad13cc7bbe86dfd2425179124d20aeaf456f3c7
+  src/funcs/api-box-snapshots-get-model.ts:
+    id: 2e2da56071e7
+    last_write_checksum: sha1:b812e2e179c11c4ed83047fa0ad8e8a4ee2398a0
+    pristine_git_object: 54ad448bb0d238ef69ea0e20bc07438659d69dd9
   src/funcs/api-box-snapshots-get.ts:
     id: 92e849a1ee8f
     last_write_checksum: sha1:10f3a70d13ffb5dc4606dcfa6c0021cad9e51a3d
@@ -1207,8 +1287,8 @@ trackedFiles:
     pristine_git_object: 34af518ebd2aad48fca2d0afed6c86018fa7412d
   src/funcs/cloud-box-snapshots-get.ts:
     id: 9672230e13d1
-    last_write_checksum: sha1:358da6e1483a4b93d540b65cda59306bd809d4ab
-    pristine_git_object: 1c7c8ed4738803efa869594b0378bab0a5956ab9
+    last_write_checksum: sha1:b485e7257f3f058e5f758cb3acfc815f0d181d5e
+    pristine_git_object: ae1a9d42d1acbbe644502d650e04422f5f19e10c
   src/funcs/cloud-box-snapshots-list.ts:
     id: 24519ce037c2
     last_write_checksum: sha1:9e8187897bb8d16844b171709b3e46d4cca5bab1
@@ -1281,6 +1361,10 @@ trackedFiles:
     id: dcd00b50148f
     last_write_checksum: sha1:0dd72d5dae3f75beced8c9c9ed0c6c8d785865c4
     pristine_git_object: c544acff5a6d899893f2101e6a9d97ed02138f7e
+  src/funcs/mcp-box-builds-delete.ts:
+    id: a8fa3221980e
+    last_write_checksum: sha1:be5c68c7f6c0067ef78279a5627230b4320b688d
+    pristine_git_object: 06e6f44a19c806f8cf3d036a953404d229c8dfad
   src/funcs/mcp-box-builds-get.ts:
     id: b7cc6405fa0b
     last_write_checksum: sha1:dca5831e93d6f91ae35f79cfec6294ef3ea8b886
@@ -1357,6 +1441,10 @@ trackedFiles:
     id: 5e0c5f9ad059
     last_write_checksum: sha1:90a3a0d353d715949d425cabd874096a561ceba0
     pristine_git_object: 9d6e9463aec56266069b078e967b81b76b9a7d9c
+  src/funcs/web-box-builds-delete.ts:
+    id: 1210edcd504c
+    last_write_checksum: sha1:ed0920081e11dfc5a7f80c602ef37a233ff7def3
+    pristine_git_object: 623f7e3eef8d908f8a30716775e5cfc4191e9ac0
   src/funcs/web-box-builds-get.ts:
     id: b652540af154
     last_write_checksum: sha1:dca98110914daac3eb065f17a754e19f21b7abe6
@@ -1381,6 +1469,10 @@ trackedFiles:
     id: 8363b119db10
     last_write_checksum: sha1:9f9267ab469044a7c6a2a209c80e9c68d06426ae
     pristine_git_object: d78319100ca85807b012276337b55255d6a63244
+  src/funcs/web-box-snapshots-get-model.ts:
+    id: 59f7db2981d3
+    last_write_checksum: sha1:d39d62b402427e3e58b90e3f5fb3d52bfe0e7a93
+    pristine_git_object: c4e80b0be46b415beffd31860cbc0f4119873b3f
   src/funcs/web-box-snapshots-get.ts:
     id: cff051c464cf
     last_write_checksum: sha1:b84eda57aa82cda65e26b8f62cc15b4f8157e256
@@ -1467,8 +1559,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:8490382adbfed7c1adb4fa09b7cfa3215cc78e88
-    pristine_git_object: 40f6d363b05f86591ddf57d425eef44c1cdc356d
+    last_write_checksum: sha1:9dd3d57d32bf3c8320ab2ebe571f41550ed0ef47
+    pristine_git_object: c712291ef5f6416880ddc8584bf50b0483e07521
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
@@ -1523,16 +1615,16 @@ trackedFiles:
     pristine_git_object: bdfd256dcc2c48cee94f5454919dd5bb23b5134e
   src/models/api-box-build-request.ts:
     id: ad276fcb43bd
-    last_write_checksum: sha1:73e1ece9f7b59dc83542478bec9616add7375d0b
-    pristine_git_object: a81e6492cdae78a65243903b0fde5ee5dcabe9d8
+    last_write_checksum: sha1:0ec1c1c23b933d4f161d05b62dbe913e3dc923dd
+    pristine_git_object: 63b009e0cd0cae48a593f2b9d262eec891fdabcf
   src/models/api-box-connection.ts:
     id: 5edda3c57a09
     last_write_checksum: sha1:fa76d3d88c22ec6744f00202977b61a8312bd65b
     pristine_git_object: 4efd37046fbafe7d8a736fc18549ee15d099fbde
   src/models/api-box-snapshot.ts:
     id: 49edbbe45787
-    last_write_checksum: sha1:8e723caa51b015965373d18cf36eead186fe43aa
-    pristine_git_object: fe8937f2ca767b83596ad8a50d9c3e050e5226ec
+    last_write_checksum: sha1:31f7cfcaa72a6f72ccd0e1ce64ece99644528c5b
+    pristine_git_object: d9a89f2c108274e53cdfd104dc5feb72d5000707
   src/models/api-box-summary.ts:
     id: 25e876fe4c3b
     last_write_checksum: sha1:192dafe90c5a6839c70d0dd6a202adbe6c91017b
@@ -1541,10 +1633,14 @@ trackedFiles:
     id: 1b04a8252a4f
     last_write_checksum: sha1:039717c369429ba87092f06229ea391dc08ab8ab
     pristine_git_object: 35a0d3039922e388b9f6e36914f83f15c212f986
+  src/models/box-build-progress.ts:
+    id: 82aaef413a18
+    last_write_checksum: sha1:58b0a0b754f738b2ceb466c039af3f5538365a67
+    pristine_git_object: 69eedd08bb36775ca6a80ed3308ebfa036c47c21
   src/models/box-build.ts:
     id: f0af6f80a2da
-    last_write_checksum: sha1:a181a3787a22cf198e27a0b8d59254279fd53fb3
-    pristine_git_object: 67dde3cfc1dd64e950f6c9516e4132f855dcfe34
+    last_write_checksum: sha1:73bc0ad00cf2b9708b6a95aa2a22a79f6ea53431
+    pristine_git_object: 33c4a8a92e6d25ab5714ff723356bcb534671d66
   src/models/box-error.ts:
     id: 8741e98e6940
     last_write_checksum: sha1:b55c20336b72e3fc655ea6a71409fca5b8748d99
@@ -1573,6 +1669,22 @@ trackedFiles:
     id: 7c8697882786
     last_write_checksum: sha1:7338fb8cf5910af811b118f1b5b8cc05f381abf2
     pristine_git_object: 9a1ac5ca48628990836d99806c8d5bf4af60fa4b
+  src/models/box-snapshot-model-entity.ts:
+    id: b43712d7eeb0
+    last_write_checksum: sha1:da377feda4836cb1249061c2ef46b5476f11789c
+    pristine_git_object: 6a01bc78885b51ff6d0fc98687f837baf9c9272a
+  src/models/box-snapshot-model-field.ts:
+    id: daa9f5760a4b
+    last_write_checksum: sha1:340c46c5175e9d0bbadc2a916f42a4d40464820e
+    pristine_git_object: cf91deb3216dfe7edc8b27f94eafd329bf24524c
+  src/models/box-snapshot-model-relation.ts:
+    id: 16d1c17f17af
+    last_write_checksum: sha1:d965d797191cd59dc59f5e9f99bd59c6490d829c
+    pristine_git_object: 86cb4c88ba67ef93c1c138674745ad1378f374e9
+  src/models/box-snapshot-model.ts:
+    id: 635bf2f5ed55
+    last_write_checksum: sha1:6d8e41b8cd3a527ea21aa0a24f2bf16b312c6200
+    pristine_git_object: ce7ba86ea0e255ba58499dcab0e85fed7501d084
   src/models/box-step.ts:
     id: 337c691f11a3
     last_write_checksum: sha1:b1bffe7f9fd0be7902b0bc1725e7ce88e20ed15f
@@ -1607,8 +1719,8 @@ trackedFiles:
     pristine_git_object: 73de2da0870987eea1c36ebf7bbbcdd4d4f3bec1
   src/models/cloud-box-snapshot.ts:
     id: 50c8cccdf161
-    last_write_checksum: sha1:9420043a12384ebc30c88b33f3497048829ebed7
-    pristine_git_object: f98bc11d447445bdd1b1e54de5fda71a07506732
+    last_write_checksum: sha1:496f3df2b5ddd442f96e512d1b1c39950d8b7fc5
+    pristine_git_object: 79cd670dca736cadbcd5bedf6bcd2c7ae5f06cbf
   src/models/cloud-box-summary.ts:
     id: e2f40aa08c56
     last_write_checksum: sha1:c009d64ced896e39f437e0179dd22d9413189ae7
@@ -1651,12 +1763,12 @@ trackedFiles:
     pristine_git_object: 3a4073145612acf3309c6880ea1db4ad7f97ce3e
   src/models/credential-o-auth-request.ts:
     id: 0e94092d55eb
-    last_write_checksum: sha1:b58a17bf918550d83dd81b1ab2af1c5afbdccc5d
-    pristine_git_object: 96138e0b65ee773fd565debde33ebd7745d43a62
+    last_write_checksum: sha1:4deb59ed25dfd8b91e04b953fc057ca479bcb7d7
+    pristine_git_object: 77ed5589bde0ec2efc65d8e1a798e591fd84d023
   src/models/credential-o-auth.ts:
     id: 2a82f39306c5
-    last_write_checksum: sha1:39d555e97d32f0985402b7d7b34e7e5e28c1f28a
-    pristine_git_object: 9a9bb83fbb67aff558537649e432d6fd05793fe9
+    last_write_checksum: sha1:0aff7dfe95728933863c021de7878b404906bbc3
+    pristine_git_object: e73267f3dab7c4f02f6347bbaeaabe25b0a31a84
   src/models/credential.ts:
     id: 47c1eca31b7b
     last_write_checksum: sha1:2d80e4d18d671a5e703c8105e607f708259aba91
@@ -1711,8 +1823,8 @@ trackedFiles:
     pristine_git_object: da861ea531d7e94cca16cbcf67c737a9371cd97e
   src/models/index.ts:
     id: f93644b0f37e
-    last_write_checksum: sha1:13714d3ed801ee02b92d811d7fd37492bf859ca1
-    pristine_git_object: e78203dd69dbbfe3889947baac5333993dbc6e93
+    last_write_checksum: sha1:92c47291ca09ff2ea337c48ccb7635535d1257ab
+    pristine_git_object: aa6db0ea41388f251fa13ecf59c46f312aaa32b3
   src/models/limitation.ts:
     id: f246fad7e459
     last_write_checksum: sha1:107157cc1f4cd4139a823e39c5b863c9dcfb7e4e
@@ -1763,16 +1875,16 @@ trackedFiles:
     pristine_git_object: c994be4754e585a518008650b5dd946cb07d87ab
   src/models/mcp-box-build-request.ts:
     id: 708d286b2bfa
-    last_write_checksum: sha1:d76daac3bf30a901abbc8276f4ac3a005dcc9d44
-    pristine_git_object: 8431cc0c0cc17939a12b66eaa1bf314235bec829
+    last_write_checksum: sha1:6457caf0fc28dd73166bc5facdbba47d40f246d5
+    pristine_git_object: 0857cef7b8a3f905e3314a885355b25e78dce2a3
   src/models/mcp-box-connection.ts:
     id: 88e193b877c9
     last_write_checksum: sha1:05be23257eabaf794b451e87d66f803fee16ccfb
     pristine_git_object: 7d54aed45018e133b89f331613bff4f26872d591
   src/models/mcp-box-snapshot.ts:
     id: ecd0c0a85625
-    last_write_checksum: sha1:6f689e33cacf427b5abc02c37539335fda3ba77e
-    pristine_git_object: d711be1f601e8ef676bd768e80d22a45cce64f4d
+    last_write_checksum: sha1:6628f0a07972f78cb5c82d2ba348359e51f3214d
+    pristine_git_object: f516ff0fb08b017db6f651bed8c125420a9fbe09
   src/models/mcp-box-summary.ts:
     id: 8de401622031
     last_write_checksum: sha1:ba0dbe3b3474f52a517808bd5a274d494b092ad1
@@ -1837,6 +1949,10 @@ trackedFiles:
     id: 8cf8caa500cd
     last_write_checksum: sha1:59dd0aaedf236285c4c2294d911fd61392c4d768
     pristine_git_object: 4ae9025e69643a9bd666c181b6514825e97bfdde
+  src/models/operations/delete-api-box-build.ts:
+    id: 28982c9a3b2d
+    last_write_checksum: sha1:21cfa57e4862c2cfb86604e9d73922e6c48dfe08
+    pristine_git_object: 003d04323d9f859e9ab9c4974a4bdfa1eee8896a
   src/models/operations/delete-api-box-snapshot.ts:
     id: 0bc2f7c51067
     last_write_checksum: sha1:67660fc222d65d2baa82d8631329b4d33f1ad587
@@ -1857,6 +1973,10 @@ trackedFiles:
     id: 5069f3b1959f
     last_write_checksum: sha1:f8af85edfac4a988334c649a3a42dffb9ebfefaf
     pristine_git_object: 9ffad1fc5469a132622708ffd847034c0c07a5a9
+  src/models/operations/delete-mcp-box-build.ts:
+    id: 2217ab011040
+    last_write_checksum: sha1:119daa0e5d74fb84c2900baa1d4c0b1e0753d3ac
+    pristine_git_object: 404f2994134dc8186c9c6d1408930aac0bf840a2
   src/models/operations/delete-mcp-box-snapshot.ts:
     id: a57047300579
     last_write_checksum: sha1:5183d323343be93d1fa9e2bccee31dc172f8708a
@@ -1865,6 +1985,10 @@ trackedFiles:
     id: 31849398b4d6
     last_write_checksum: sha1:dda3013dd4d095c50f7aa0a188b903595e461192
     pristine_git_object: 0f47096414c6bf420871d63cb196d4bda1dd6236
+  src/models/operations/delete-web-box-build.ts:
+    id: d5473d5d8de3
+    last_write_checksum: sha1:531e3443aac1c303088c2cc359c19d3ea5ab0b74
+    pristine_git_object: ffa3f61a5e2c5d11083bf39e9c60e4c884861326
   src/models/operations/delete-web-box-snapshot.ts:
     id: 752fdc1bd1ff
     last_write_checksum: sha1:eea63e52d8fdd6da84d61f4dd3717f1f09e75dba
@@ -1877,6 +2001,10 @@ trackedFiles:
     id: 5e7b0826cd47
     last_write_checksum: sha1:5a283e694e191223144f9337087ac724d9bfc6a7
     pristine_git_object: 302a40edf9ce21304a2d53fa425688bfba9ff717
+  src/models/operations/get-api-box-snapshot-model.ts:
+    id: d3e958e3d2e0
+    last_write_checksum: sha1:6f3338e15b7f8127a5b3d71c6f2d3450ef2f4778
+    pristine_git_object: 95b16ac406f63422aca6b753046d61a017a7702f
   src/models/operations/get-api-box-snapshot.ts:
     id: cfdba584dc2f
     last_write_checksum: sha1:6ccc5fc40039228b6268400f4d7c3e7648ab9797
@@ -1913,6 +2041,10 @@ trackedFiles:
     id: 1624b64813db
     last_write_checksum: sha1:19386222a5147b435127be5a55b5854b9dc4bf38
     pristine_git_object: 5982c1f044e8c134efa9bbf73723c431d4537525
+  src/models/operations/get-web-box-snapshot-model.ts:
+    id: b79bcb8e85af
+    last_write_checksum: sha1:ff9db8cce24c956beae01a1341308e8d12130a3e
+    pristine_git_object: 268398e8082f495e4260a6a868d959fbb3359e74
   src/models/operations/get-web-box-snapshot.ts:
     id: dfb0f483666e
     last_write_checksum: sha1:64ab6568d826f1df464e2b2c339b7ffce75b93e8
@@ -1939,8 +2071,8 @@ trackedFiles:
     pristine_git_object: 249be40138df87abf647788df74792d90c237765
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:0efbcdb0b380aa41c531796766b24f8942ee0db7
-    pristine_git_object: adbcd4c2f892f63a38b2ee7a86ebe3d89763b0fa
+    last_write_checksum: sha1:5660b6724b1a548d1208697462d9cf4470829fed
+    pristine_git_object: 1bae6ecb227180a72b44b0ad48e11c0ce420f1d1
   src/models/operations/list-api-box-builds.ts:
     id: 6a06cf33c659
     last_write_checksum: sha1:0f866225d610734c4ee469d3810bdbaa4852e1aa
@@ -2151,8 +2283,8 @@ trackedFiles:
     pristine_git_object: a57fd66dd2c0c49fb704caae97c2b1ef248d29bc
   src/models/specification-issue.ts:
     id: cfb2502ec2db
-    last_write_checksum: sha1:3671623fdaf75aa11637fa1415f4a758a6300acf
-    pristine_git_object: dc615e09f8c83dbce86788485d9f5bb7fc0bb46b
+    last_write_checksum: sha1:a93ecfbd4671da3162100b9dc8e49b764e85c9c3
+    pristine_git_object: 63689025f7fdd98d0c1565a6c312fb4e8a161f94
   src/models/specification-validation.ts:
     id: 798e25a0c044
     last_write_checksum: sha1:abd28309b81c81f5667d76c5236220a5c2d57ca9
@@ -2187,16 +2319,16 @@ trackedFiles:
     pristine_git_object: bd434b027b284e524b9d6c94e3d663f94feb08c2
   src/models/web-box-build-request.ts:
     id: 61f0368047b9
-    last_write_checksum: sha1:6c5b24467ccd647c55ca2a715ab5116ea58a3eaa
-    pristine_git_object: 13c3c2c5ec20abbb1d52fd5c246992565573a6ae
+    last_write_checksum: sha1:fe1abb5ea3cabdf4f43145c4de58e8e47da169d4
+    pristine_git_object: 1f60c348a37f36744c4c9b91db0e4858b1ec6200
   src/models/web-box-connection.ts:
     id: 293c3c0c1c19
     last_write_checksum: sha1:6ee365ed9aafca2b73ff02e462d467f2ff54b42b
     pristine_git_object: 50921695775e58078b8c12b99c02e3c328c993d4
   src/models/web-box-snapshot.ts:
     id: 43cc375ad136
-    last_write_checksum: sha1:87cfcec1896718ae131d7ecb870a4cbc480a94fd
-    pristine_git_object: 41f56263f516ec3a1dc959b9b22fd64842831fb5
+    last_write_checksum: sha1:30014261b0dfd7bafb1b492a056a4c0e2a1404f1
+    pristine_git_object: 3f5592dba8f186a07ed151c4a2dc626a7cb824c6
   src/models/web-box-summary.ts:
     id: 0d117d994be2
     last_write_checksum: sha1:fbb7430b29e86507a041004f70c72b9c1cdc5a83
@@ -2207,20 +2339,20 @@ trackedFiles:
     pristine_git_object: 43d643a8445e4ae9c58332f9f32ff38d3197c487
   src/sdk/api-box-builds.ts:
     id: fc53eef84471
-    last_write_checksum: sha1:82b022875ed7cea2d9f3a79ee97d5fb7f4d13eb7
-    pristine_git_object: 7140718fb096f3658081686fbda2a4ca74d1fae4
+    last_write_checksum: sha1:fc68e95388f12e5c4a582839925a9307844908c1
+    pristine_git_object: f7360f4f77cbcf6aeb154feab1b8ff813e5d6e54
   src/sdk/api-box-snapshots.ts:
     id: 250bbf4aa509
-    last_write_checksum: sha1:7c212584dcee43f57c0ea5028717b9efe4f675ed
-    pristine_git_object: ad8f5018781ae708b8adbb449f8c0f9104866929
+    last_write_checksum: sha1:79cdd9729eaeba0424c1343b3b5fd664a2302535
+    pristine_git_object: 289354e11493969978e9dc4b6617c0eb1f447736
   src/sdk/api-boxes.ts:
     id: baa5d6baf14d
     last_write_checksum: sha1:846dc779580a8f854164e883f6e7ca36d4ad3bff
     pristine_git_object: d83fda510d4d4ec3f2a190c3b35dc6c92d3973e1
   src/sdk/cloud-box-snapshots.ts:
     id: e7999da6c2e3
-    last_write_checksum: sha1:1f198e5085b1d1e5e9330dc4a6863792ef05a865
-    pristine_git_object: 543f3daeebf8c09a644a8f07151fdd7e4c7a1393
+    last_write_checksum: sha1:a718bcc1ffca5487e11c6646954ba2d6130e17a8
+    pristine_git_object: 730c0bad17e2bead4a2165995ca48ec8c63c8a1c
   src/sdk/cloud-boxes.ts:
     id: 549c18706c69
     last_write_checksum: sha1:f42849e6e30516d9d3e12680553a9740274f1cea
@@ -2235,8 +2367,8 @@ trackedFiles:
     pristine_git_object: ecac2264817bb369ff2dbf0f0e9029807e67ff77
   src/sdk/mcp-box-builds.ts:
     id: 0c3f1ee98f8b
-    last_write_checksum: sha1:7b7aa46a46f1b3fa8f392a571c5fde4bcf1be069
-    pristine_git_object: e5c62c6501834d40b355e3df96bb308308ef8202
+    last_write_checksum: sha1:7fa75935e8dc02e766ae6e6b1f0f6769b6d36cf1
+    pristine_git_object: 4791335bff1a273f009044a32c9da70098154274
   src/sdk/mcp-box-snapshots.ts:
     id: 89be366ca22f
     last_write_checksum: sha1:a606ca966d9283ca65033832aec2270c63ef5edf
@@ -2251,12 +2383,12 @@ trackedFiles:
     pristine_git_object: 7efd324f5f4a035567c974b4b4bff02b1f4ecbd7
   src/sdk/web-box-builds.ts:
     id: 573eba2b67b6
-    last_write_checksum: sha1:60f035ebc762248bfcf9bfb7773cbebc587e167a
-    pristine_git_object: bcba0af8649e4006eb9d5a645d67d73d90f36bac
+    last_write_checksum: sha1:bee2c1e74642f397ec07f9cc44edfaa7d75268b0
+    pristine_git_object: 9dfffd887eef28d98015c649d0ee3fbbf4f37c01
   src/sdk/web-box-snapshots.ts:
     id: 04ea1f2c57cd
-    last_write_checksum: sha1:5a521fe3009e4a14b72c171bd594c475d60606bd
-    pristine_git_object: 8acc5d46f2110f8edca5b6081ca22b3bbd9f88bf
+    last_write_checksum: sha1:62a669d19eedf0df1ddee363778be59ab79110c1
+    pristine_git_object: 2c29776fd9a8de98547b7062247670aeb51ec4e3
   src/sdk/web-boxes.ts:
     id: ae4d49d906c4
     last_write_checksum: sha1:0d0ed4580780beaf67edfb1bc0d760644a4aecba
@@ -4820,7 +4952,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"data": [{"created_at": "2024-03-14T07:58:04.652Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "last_activity_at": "2024-06-02T22:27:58.042Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "review", "research": {"bytes": 504901, "pages": 744912, "status": "failed"}, "snapshot_id": "<id>", "status": "succeeded", "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-12-01T01:15:58.878Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2026-12-01T13:06:34.095Z"}], "next_cursor": "<value>"}
+          application/json: {"data": [{"api_box_snapshot_id": "<id>", "created_at": "2024-03-14T07:58:04.652Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "instructions": null, "last_activity_at": "2024-06-02T22:27:58.042Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "review", "progress": {"agent_state": "<value>", "hidden_limitations": 758515, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": false}], "model": "claude-opus-5-5", "qa": false, "stage": "<value>", "submissions": 527986, "tool_calls": 504901, "waited_seconds": 744912, "warnings": [{"code": "spec.path_parameter_optional", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"]}]}, "reference": "live_app", "research": {"bytes": 504901, "pages": 744912, "status": "failed"}, "snapshot_id": "<id>", "source_url": "https://judicious-vol.net", "spec_kind": "openapi", "status": "succeeded", "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-12-01T01:15:58.878Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2026-12-01T13:06:34.095Z"}], "next_cursor": "<value>"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -4831,7 +4963,7 @@ examples:
         multipart/form-data: {"request": {"timeout_seconds": 43200}}
       responses:
         "202":
-          application/json: {"created_at": "2025-12-18T19:03:45.576Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "last_activity_at": "2024-04-29T12:15:16.895Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "research": {"bytes": 817851, "pages": 876197, "status": "provided"}, "snapshot_id": "<id>", "status": "waiting", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2026-01-21T02:25:39.021Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2026-11-30T00:02:46.939Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2025-12-18T19:03:45.576Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2024-04-29T12:15:16.895Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "progress": {"agent_state": "<value>", "hidden_limitations": 201295, "last_submission": "<value>", "last_tool": "<value>", "limitations": [], "model": "gpt-6.2-astra", "qa": false, "stage": "<value>", "submissions": 268098, "tool_calls": 300758, "waited_seconds": 817851, "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "reference": "screenshots", "research": {"bytes": 817851, "pages": 876197, "status": "provided"}, "snapshot_id": "<id>", "source_url": "https://unripe-insolence.org", "spec_kind": "openapi", "status": "waiting", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2026-01-21T02:25:39.021Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2026-11-30T00:02:46.939Z"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -4843,7 +4975,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2025-01-27T20:44:32.917Z", "credential_ids": [], "error": {"code": "specification_invalid", "detail": "<value>", "validation": null}, "id": "<id>", "last_activity_at": "2024-01-23T17:31:13.813Z", "name": "<value>", "parent_snapshot_id": null, "phase": "build", "research": {"bytes": 492353, "pages": 922811, "status": "failed"}, "snapshot_id": "<id>", "status": "pending", "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-09-01T20:02:48.802Z", "detail": "<value>", "type": "live_credentials"}, "waiting_until": "2025-12-30T06:29:11.635Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2025-01-27T20:44:32.917Z", "credential_ids": [], "error": {"code": "specification_invalid", "detail": "<value>", "validation": null}, "id": "<id>", "instructions": null, "last_activity_at": "2024-01-23T17:31:13.813Z", "name": "<value>", "parent_snapshot_id": null, "phase": "build", "progress": {"agent_state": null, "hidden_limitations": 36085, "last_submission": "<value>", "last_tool": null, "limitations": [], "model": "claude-fable-5-2", "qa": true, "stage": "<value>", "submissions": 115784, "tool_calls": 492353, "waited_seconds": 922811, "warnings": [{"code": "spec.enum_duplicate", "location": "<value>", "message": "<value>", "operations": []}]}, "reference": "live_app", "research": {"bytes": 492353, "pages": 922811, "status": "failed"}, "snapshot_id": "<id>", "source_url": "https://noxious-pick.org/", "spec_kind": "openapi", "status": "pending", "waiting": {"credential_ids": ["<value 1>"], "deadline": "2024-09-01T20:02:48.802Z", "detail": "<value>", "type": "live_credentials"}, "waiting_until": "2025-12-30T06:29:11.635Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -4855,7 +4987,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2025-09-13T11:48:18.635Z", "credential_ids": ["<value 1>"], "error": {"code": "live_rate_limited", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2025-08-17T00:08:32.803Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": null, "research": {"bytes": 522423, "pages": 256158, "status": "running"}, "snapshot_id": null, "status": "running", "waiting": null, "waiting_until": "2024-10-01T02:48:18.289Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2025-09-13T11:48:18.635Z", "credential_ids": ["<value 1>"], "error": {"code": "live_rate_limited", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2025-08-17T00:08:32.803Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": null, "progress": {"agent_state": "<value>", "hidden_limitations": 863007, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "gpt-6.2-astra", "qa": true, "stage": "<value>", "submissions": 522423, "tool_calls": 256158, "waited_seconds": 306299, "warnings": []}, "reference": "live_app", "research": {"bytes": 522423, "pages": 256158, "status": "running"}, "snapshot_id": null, "source_url": "https://live-optimal.biz/", "spec_kind": "recorded", "status": "running", "waiting": null, "waiting_until": "2024-10-01T02:48:18.289Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -4867,7 +4999,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"created_at": "2026-10-02T08:42:46.954Z", "credential_ids": [], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "last_activity_at": "2026-02-15T05:59:46.440Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "qa", "research": {"bytes": 610581, "pages": 873971, "status": "running"}, "snapshot_id": "<id>", "status": "succeeded", "waiting": {"credential_ids": [], "deadline": "2026-03-23T06:30:03.761Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2024-04-09T09:20:11.690Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2026-10-02T08:42:46.954Z", "credential_ids": [], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2026-02-15T05:59:46.440Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "qa", "progress": {"agent_state": "<value>", "hidden_limitations": 254172, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "model": "claude-fable-5-2", "qa": false, "stage": "<value>", "submissions": 610581, "tool_calls": 873971, "waited_seconds": 330115, "warnings": [{"code": "spec.response_untyped", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"]}]}, "reference": null, "research": {"bytes": 610581, "pages": 873971, "status": "running"}, "snapshot_id": "<id>", "source_url": "https://quiet-bookcase.net", "spec_kind": "wsdl", "status": "succeeded", "waiting": {"credential_ids": [], "deadline": "2026-03-23T06:30:03.761Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2024-04-09T09:20:11.690Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -4879,7 +5011,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2026-02-04T04:24:56.252Z", "credential_ids": [], "error": {"code": "specification_invalid", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "last_activity_at": "2026-06-07T02:40:13.603Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": null, "research": {"bytes": 83888, "pages": 385891, "status": "provided"}, "snapshot_id": "<id>", "status": "running", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-03-12T10:50:18.043Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2025-09-25T07:47:36.049Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2026-02-04T04:24:56.252Z", "credential_ids": [], "error": {"code": "specification_invalid", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "instructions": null, "last_activity_at": "2026-06-07T02:40:13.603Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": null, "progress": {"agent_state": "<value>", "hidden_limitations": 114860, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "claude-opus-5-5", "qa": true, "stage": "<value>", "submissions": 385891, "tool_calls": 832462, "waited_seconds": 922081, "warnings": []}, "reference": "screenshots", "research": {"bytes": 83888, "pages": 385891, "status": "provided"}, "snapshot_id": "<id>", "source_url": "https://personal-minority.biz", "spec_kind": "graphql", "status": "running", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-03-12T10:50:18.043Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2025-09-25T07:47:36.049Z"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5276,7 +5408,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"data": [{"created_at": "2025-06-24T15:32:31.276Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2025-09-07T10:09:13.162Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "qa", "research": {"bytes": 617084, "pages": 195175, "status": "running"}, "snapshot_id": "<id>", "status": "running", "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2026-05-20T06:40:26.681Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2026-09-01T04:05:16.374Z"}], "next_cursor": "<value>"}
+          application/json: {"data": [{"api_box_snapshot_id": "<id>", "created_at": "2025-06-24T15:32:31.276Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2025-09-07T10:09:13.162Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "qa", "progress": {"agent_state": "<value>", "hidden_limitations": 871163, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "model": "gpt-6.2-sol", "qa": true, "stage": "<value>", "submissions": 700593, "tool_calls": 530910, "waited_seconds": 617084, "warnings": []}, "reference": "screenshots", "research": {"bytes": 617084, "pages": 195175, "status": "running"}, "snapshot_id": "<id>", "source_url": "https://minty-seal.name", "spec_kind": "recorded", "status": "running", "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2026-05-20T06:40:26.681Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2026-09-01T04:05:16.374Z"}], "next_cursor": "<value>"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5287,7 +5419,7 @@ examples:
         multipart/form-data: {"request": {"timeout_seconds": 43200}}
       responses:
         "202":
-          application/json: {"created_at": "2026-06-07T21:44:15.132Z", "credential_ids": ["<value 1>"], "error": {"code": "specification_invalid", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": null, "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "research": {"bytes": 637961, "pages": 623534, "status": "pending"}, "snapshot_id": "<id>", "status": "succeeded", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-06-14T06:05:20.569Z", "detail": "<value>", "type": "paused"}, "waiting_until": "2024-12-23T13:06:37.382Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2026-06-07T21:44:15.132Z", "credential_ids": ["<value 1>"], "error": {"code": "specification_invalid", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": null, "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "progress": {"agent_state": null, "hidden_limitations": 833229, "last_submission": "<value>", "last_tool": "<value>", "limitations": [], "model": "gpt-6.2-sol", "qa": true, "stage": "<value>", "submissions": 239949, "tool_calls": 233320, "waited_seconds": 637961, "warnings": [{"code": "spec.enum_duplicate", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "reference": "live_app", "research": {"bytes": 637961, "pages": 623534, "status": "pending"}, "snapshot_id": "<id>", "source_url": "https://back-certification.biz/", "spec_kind": "openapi", "status": "succeeded", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2025-06-14T06:05:20.569Z", "detail": "<value>", "type": "paused"}, "waiting_until": "2024-12-23T13:06:37.382Z"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5299,7 +5431,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2026-05-15T10:18:16.203Z", "credential_ids": ["<value 1>"], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "last_activity_at": "2026-08-19T15:05:44.671Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "review", "research": null, "snapshot_id": "<id>", "status": "running", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2024-05-05T15:55:39.278Z", "detail": "<value>", "type": "paused"}, "waiting_until": "2024-07-08T13:49:39.929Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2026-05-15T10:18:16.203Z", "credential_ids": ["<value 1>"], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2026-08-19T15:05:44.671Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "review", "progress": {"agent_state": "<value>", "hidden_limitations": 792255, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": false}], "model": "claude-opus-5-5", "qa": true, "stage": "<value>", "submissions": 412817, "tool_calls": 248879, "waited_seconds": 682316, "warnings": [{"code": "spec.enum_duplicate", "location": "<value>", "message": "<value>", "operations": []}]}, "reference": "live_app", "research": null, "snapshot_id": "<id>", "source_url": "https://glass-pear.com", "spec_kind": "openapi", "status": "running", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2024-05-05T15:55:39.278Z", "detail": "<value>", "type": "paused"}, "waiting_until": "2024-07-08T13:49:39.929Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5311,7 +5443,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2026-12-13T11:09:47.591Z", "credential_ids": [], "error": {"code": "time_limit", "detail": "<value>", "validation": null}, "id": "<id>", "last_activity_at": "2026-11-21T07:43:14.959Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "research": null, "snapshot_id": "<id>", "status": "waiting", "waiting": {"credential_ids": [], "deadline": "2026-09-28T21:53:24.986Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2026-10-02T23:00:38.922Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2026-12-13T11:09:47.591Z", "credential_ids": [], "error": {"code": "time_limit", "detail": "<value>", "validation": null}, "id": "<id>", "instructions": null, "last_activity_at": "2026-11-21T07:43:14.959Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "progress": {"agent_state": "<value>", "hidden_limitations": 55076, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": [], "reviewed": true}], "model": "gpt-6.2-astra", "qa": false, "stage": "<value>", "submissions": 428185, "tool_calls": 154915, "waited_seconds": 213393, "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "reference": "screenshots", "research": null, "snapshot_id": "<id>", "source_url": "https://regal-hello.org", "spec_kind": "recorded", "status": "waiting", "waiting": {"credential_ids": [], "deadline": "2026-09-28T21:53:24.986Z", "detail": "<value>", "type": "unavailable"}, "waiting_until": "2026-10-02T23:00:38.922Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5323,7 +5455,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"created_at": "2026-11-03T15:22:42.135Z", "credential_ids": [], "error": {"code": "live_rate_limited", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2025-05-16T06:03:23.817Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "repair", "research": {"bytes": 748373, "pages": 768792, "status": "running"}, "snapshot_id": "<id>", "status": "succeeded", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2026-10-10T11:11:56.407Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2024-04-18T06:40:57.162Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2026-11-03T15:22:42.135Z", "credential_ids": [], "error": {"code": "live_rate_limited", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2025-05-16T06:03:23.817Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "repair", "progress": {"agent_state": "<value>", "hidden_limitations": 739513, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>"], "reviewed": false}], "model": "gpt-6.2-sol", "qa": false, "stage": "<value>", "submissions": 826054, "tool_calls": 748373, "waited_seconds": 768792, "warnings": []}, "reference": "screenshots", "research": {"bytes": 748373, "pages": 768792, "status": "running"}, "snapshot_id": "<id>", "source_url": "https://vain-subexpression.org", "spec_kind": null, "status": "succeeded", "waiting": {"credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "deadline": "2026-10-10T11:11:56.407Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2024-04-18T06:40:57.162Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5335,7 +5467,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2024-12-28T18:32:57.640Z", "credential_ids": ["<value 1>"], "error": null, "id": "<id>", "last_activity_at": "2024-04-02T04:39:16.238Z", "name": "<value>", "parent_snapshot_id": null, "phase": null, "research": {"bytes": 365262, "pages": 100513, "status": "provided"}, "snapshot_id": "<id>", "status": "running", "waiting": {"credential_ids": [], "deadline": "2025-09-27T01:44:23.913Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2026-08-15T23:45:18.517Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2024-12-28T18:32:57.640Z", "credential_ids": ["<value 1>"], "error": null, "id": "<id>", "instructions": "<value>", "last_activity_at": "2024-04-02T04:39:16.238Z", "name": "<value>", "parent_snapshot_id": null, "phase": null, "progress": null, "reference": "live_app", "research": {"bytes": 365262, "pages": 100513, "status": "provided"}, "snapshot_id": "<id>", "source_url": null, "spec_kind": null, "status": "running", "waiting": {"credential_ids": [], "deadline": "2025-09-27T01:44:23.913Z", "detail": "<value>", "type": "time_limit"}, "waiting_until": "2026-08-15T23:45:18.517Z"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5515,7 +5647,7 @@ examples:
         multipart/form-data: {"request": {"timeout_seconds": 43200}}
       responses:
         "202":
-          application/json: {"created_at": "2025-11-30T18:14:20.550Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2026-09-10T00:16:22.656Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "research": {"bytes": 812695, "pages": 200462, "status": "pending"}, "snapshot_id": "<id>", "status": "canceled", "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2026-02-05T00:58:17.249Z", "detail": "<value>", "type": "live_rate_limit"}, "waiting_until": "2024-08-25T09:17:09.598Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2025-11-30T18:14:20.550Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "time_limit", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "limit", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2026-09-10T00:16:22.656Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "build", "progress": {"agent_state": "<value>", "hidden_limitations": 505405, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "gpt-6.2-sol", "qa": true, "stage": "<value>", "submissions": 410099, "tool_calls": 812695, "waited_seconds": 200462, "warnings": []}, "reference": "screenshots", "research": {"bytes": 812695, "pages": 200462, "status": "pending"}, "snapshot_id": "<id>", "source_url": "https://rundown-ignorance.org", "spec_kind": "openapi", "status": "canceled", "waiting": {"credential_ids": ["<value 1>", "<value 2>"], "deadline": "2026-02-05T00:58:17.249Z", "detail": "<value>", "type": "live_rate_limit"}, "waiting_until": "2024-08-25T09:17:09.598Z"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5527,7 +5659,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2025-04-21T14:20:18.715Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2025-10-26T05:09:00.627Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "qa", "research": {"bytes": 980826, "pages": 736983, "status": "failed"}, "snapshot_id": "<id>", "status": "canceled", "waiting": null, "waiting_until": "2025-05-20T21:44:35.995Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2025-04-21T14:20:18.715Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "invalid", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2025-10-26T05:09:00.627Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "qa", "progress": {"agent_state": "<value>", "hidden_limitations": 932643, "last_submission": "<value>", "last_tool": "<value>", "limitations": [], "model": "claude-fable-5-2", "qa": false, "stage": "<value>", "submissions": 541266, "tool_calls": 654430, "waited_seconds": 246070, "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"]}]}, "reference": "screenshots", "research": {"bytes": 980826, "pages": 736983, "status": "failed"}, "snapshot_id": "<id>", "source_url": null, "spec_kind": "wsdl", "status": "canceled", "waiting": null, "waiting_until": "2025-05-20T21:44:35.995Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5539,7 +5671,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2024-05-22T10:07:35.650Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "last_activity_at": "2025-09-16T03:05:55.415Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": null, "research": {"bytes": 576845, "pages": 186560, "status": "provided"}, "snapshot_id": "<id>", "status": "failed", "waiting": null, "waiting_until": "2024-10-30T04:40:25.514Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2024-05-22T10:07:35.650Z", "credential_ids": ["<value 1>", "<value 2>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": []}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2025-09-16T03:05:55.415Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": null, "progress": {"agent_state": "<value>", "hidden_limitations": 617904, "last_submission": null, "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "claude-fable-5-2", "qa": false, "stage": "<value>", "submissions": 186560, "tool_calls": 949434, "waited_seconds": 753421, "warnings": [{"code": "spec.enum_duplicate", "location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"]}]}, "reference": "live_app", "research": {"bytes": 576845, "pages": 186560, "status": "provided"}, "snapshot_id": "<id>", "source_url": "https://impressionable-supplier.com", "spec_kind": "recorded", "status": "failed", "waiting": null, "waiting_until": "2024-10-30T04:40:25.514Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5551,7 +5683,7 @@ examples:
           id: "<id>"
       responses:
         "202":
-          application/json: {"created_at": "2024-07-29T10:53:12.860Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2026-10-14T11:40:08.535Z", "name": "<value>", "parent_snapshot_id": null, "phase": "research", "research": {"bytes": 824923, "pages": 51640, "status": "failed"}, "snapshot_id": "<id>", "status": "waiting", "waiting": {"credential_ids": ["<value 1>"], "deadline": "2025-09-12T09:07:35.194Z", "detail": "<value>", "type": "live_rate_limit"}, "waiting_until": "2026-05-30T23:15:02.632Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2024-07-29T10:53:12.860Z", "credential_ids": ["<value 1>", "<value 2>", "<value 3>"], "error": {"code": "build_failed", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2026-10-14T11:40:08.535Z", "name": "<value>", "parent_snapshot_id": null, "phase": "research", "progress": {"agent_state": "<value>", "hidden_limitations": 685561, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>", "<value 3>"], "reviewed": true}], "model": "claude-fable-5-2", "qa": true, "stage": "<value>", "submissions": 668777, "tool_calls": 824923, "waited_seconds": 51640, "warnings": [{"code": "spec.operation_unservable", "location": "<value>", "message": "<value>", "operations": ["<value 1>"]}]}, "reference": "live_app", "research": {"bytes": 824923, "pages": 51640, "status": "failed"}, "snapshot_id": "<id>", "source_url": "https://witty-settler.info", "spec_kind": "recorded", "status": "waiting", "waiting": {"credential_ids": ["<value 1>"], "deadline": "2025-09-12T09:07:35.194Z", "detail": "<value>", "type": "live_rate_limit"}, "waiting_until": "2026-05-30T23:15:02.632Z"}
         "401":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5563,7 +5695,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"created_at": "2025-11-04T22:40:52.643Z", "credential_ids": ["<value 1>"], "error": {"code": "specification_invalid", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "last_activity_at": "2025-07-08T09:21:33.881Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "research", "research": {"bytes": 317331, "pages": 942565, "status": "running"}, "snapshot_id": "<id>", "status": "pending", "waiting": null, "waiting_until": "2026-02-19T07:10:04.537Z"}
+          application/json: {"api_box_snapshot_id": "<id>", "created_at": "2025-11-04T22:40:52.643Z", "credential_ids": ["<value 1>"], "error": {"code": "specification_invalid", "detail": "<value>", "validation": {"issues": [{"code": "<value>", "kind": "unknown", "location": "<value>", "message": "<value>", "operation": "<value>", "suggestion": "<value>"}]}}, "id": "<id>", "instructions": "<value>", "last_activity_at": "2025-07-08T09:21:33.881Z", "name": "<value>", "parent_snapshot_id": "<id>", "phase": "research", "progress": {"agent_state": "<value>", "hidden_limitations": 788135, "last_submission": "<value>", "last_tool": "<value>", "limitations": [{"location": "<value>", "message": "<value>", "operations": ["<value 1>", "<value 2>"], "reviewed": false}], "model": "gpt-6.2-sol", "qa": true, "stage": "<value>", "submissions": 950498, "tool_calls": 317331, "waited_seconds": 942565, "warnings": []}, "reference": "live_app", "research": {"bytes": 317331, "pages": 942565, "status": "running"}, "snapshot_id": "<id>", "source_url": null, "spec_kind": "graphql", "status": "pending", "waiting": null, "waiting_until": "2026-02-19T07:10:04.537Z"}
         "400":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
@@ -5796,5 +5928,59 @@ examples:
           application/problem+json: {"code": "<value>", "detail": "<value>"}
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
+  delete-api-box-build:
+    speakeasy-default-delete-api-box-build:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "401":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+        "500":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+  get-api-box-snapshot-model:
+    speakeasy-default-get-api-box-snapshot-model:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"entities": [], "relations": [{"from_entity": "<value>", "from_field": "<value>", "to_entity": "<value>"}]}
+        "401":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+        "500":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+  delete-mcp-box-build:
+    speakeasy-default-delete-mcp-box-build:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "401":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+        "500":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+  delete-web-box-build:
+    speakeasy-default-delete-web-box-build:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "401":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+        "500":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+  get-web-box-snapshot-model:
+    speakeasy-default-get-web-box-snapshot-model:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"entities": [{"description": "scorn spanish aside enthusiastically mean", "fields": [{"allowed_values": [], "computed": false, "description": "incidentally optimal phooey beyond including darling opposite bah mathematics", "format": "<value>", "name": "<value>", "nullable": false, "repeated": null, "type": "<value>"}], "injectable": false, "key": [], "name": "<value>"}], "relations": [{"from_entity": "<value>", "from_field": "<value>", "to_entity": "<value>"}]}
+        "401":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
+        "500":
+          application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `continuous.apiBoxBuilds.list()`: \n  *  `response.data[].error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.create()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.get()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.cancel()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.pause()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.resume()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxSnapshots.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxSnapshots.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxSnapshots.get()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxSnapshots.update()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxSnapshots.clone()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.create()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.get()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.update()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.importFiles()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.listRecords()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.importRecords()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.listRecordCounts()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.save()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.start()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.listSteps()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxes.stop()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxSnapshots.list()`: \n  *  `response.data[].metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxSnapshots.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxSnapshots.get()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxSnapshots.update()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.create()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.get()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.update()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.listPublicAddresses()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.save()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.start()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.cloudBoxes.stop()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.credentials.list()`: \n  *  `response.data[].oauth` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.credentials.create()`: \n  *  `response.oauth` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.credentials.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.credentials.get()`: \n  *  `response.oauth` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.credentials.update()`: \n  *  `response.oauth` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.list()`: \n  *  `response.data[].error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.create()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.get()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.cancel()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.pause()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.resume()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxSnapshots.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxSnapshots.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxSnapshots.get()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxSnapshots.update()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxSnapshots.clone()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.create()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.get()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.update()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.save()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.start()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxes.stop()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.list()`: \n  *  `response.data[].error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.create()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.get()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.cancel()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.pause()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.resume()`: \n  *  `response.error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxSnapshots.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxSnapshots.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxSnapshots.get()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxSnapshots.update()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxSnapshots.clone()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.list()`: \n  *  `response.data[]` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.create()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.delete()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.get()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.update()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.importFiles()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.listRecords()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.importRecords()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.listRecordCounts()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.save()`: \n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.start()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.listSteps()`:  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n* `continuous.webBoxes.stop()`: \n  *  `response.metadata` **Changed** (Breaking ⚠️)\n  *  `error.validation.issues[].operation` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Typescript SDK Changes:\n* `continuous.apiBoxBuilds.delete()`: **Added**\n* `continuous.apiBoxSnapshots.getModel()`: **Added**\n* `continuous.mcpBoxBuilds.delete()`: **Added**\n* `continuous.webBoxBuilds.delete()`: **Added**\n* `continuous.webBoxSnapshots.getModel()`: **Added**\n* `continuous.apiBoxBuilds.list()`:  `response.data[]` **Changed**\n* `continuous.apiBoxBuilds.create()`: \n  *  `request.body.request` **Changed**\n  *  `response` **Changed**\n* `continuous.apiBoxBuilds.get()`:  `response` **Changed**\n* `continuous.apiBoxBuilds.cancel()`:  `response` **Changed**\n* `continuous.apiBoxBuilds.pause()`:  `response` **Changed**\n* `continuous.apiBoxBuilds.resume()`:  `response` **Changed**\n* `continuous.cloudBoxSnapshots.list()`:  `response.data[].status.enum(unavailable)` **Added**\n* `continuous.cloudBoxSnapshots.get()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.cloudBoxSnapshots.update()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.cloudBoxes.save()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.credentials.create()`: \n  *  `request.body.oauth` **Changed**\n* `continuous.credentials.update()`: \n  *  `request.body.oauth` **Changed**\n* `continuous.mcpBoxBuilds.list()`:  `response.data[]` **Changed**\n* `continuous.mcpBoxBuilds.create()`: \n  *  `request.body.request` **Changed**\n  *  `response` **Changed**\n* `continuous.mcpBoxBuilds.get()`:  `response` **Changed**\n* `continuous.mcpBoxBuilds.cancel()`:  `response` **Changed**\n* `continuous.mcpBoxBuilds.pause()`:  `response` **Changed**\n* `continuous.mcpBoxBuilds.resume()`:  `response` **Changed**\n* `continuous.webBoxBuilds.list()`:  `response.data[]` **Changed**\n* `continuous.webBoxBuilds.create()`: \n  *  `request.body.request` **Changed**\n  *  `response` **Changed**\n* `continuous.webBoxBuilds.get()`:  `response` **Changed**\n* `continuous.webBoxBuilds.cancel()`:  `response` **Changed**\n* `continuous.webBoxBuilds.pause()`:  `response` **Changed**\n* `continuous.webBoxBuilds.resume()`:  `response` **Changed**\n"

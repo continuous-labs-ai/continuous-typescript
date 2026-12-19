@@ -37,7 +37,7 @@ export type GrantType = OpenEnum<typeof GrantType>;
 
 export type CredentialOAuth = {
   /**
-   * The JWS algorithm of a private_key_jwt client's assertion. Null or empty for any other client.
+   * The JWS algorithm of a private_key_jwt client's assertion. Null for any other client.
    */
   algorithm: string | null;
   /**
@@ -53,11 +53,11 @@ export type CredentialOAuth = {
    */
   grantType: GrantType;
   /**
-   * The kid of a private_key_jwt client's key, such as a NetSuite certificate ID. Null or empty for any other client.
+   * The kid of a private_key_jwt client's key, such as a NetSuite certificate ID. Null for any other client, or when none was given.
    */
   keyId: string | null;
   /**
-   * The space-separated scopes the token is requested with. Null or empty for the client's default, and with refresh_token, whose token carries the scopes the person granted.
+   * The space-separated scopes the token is requested with. Null for the client's default, and with refresh_token, whose token carries the scopes the person granted.
    */
   scope: string | null;
   /**

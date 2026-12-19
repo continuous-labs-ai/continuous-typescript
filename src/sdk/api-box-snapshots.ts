@@ -4,6 +4,7 @@
 
 import { apiBoxSnapshotsClone } from "../funcs/api-box-snapshots-clone.js";
 import { apiBoxSnapshotsDelete } from "../funcs/api-box-snapshots-delete.js";
+import { apiBoxSnapshotsGetModel } from "../funcs/api-box-snapshots-get-model.js";
 import { apiBoxSnapshotsGet } from "../funcs/api-box-snapshots-get.js";
 import { apiBoxSnapshotsList } from "../funcs/api-box-snapshots-list.js";
 import { apiBoxSnapshotsUpdate } from "../funcs/api-box-snapshots-update.js";
@@ -95,6 +96,23 @@ export class ApiBoxSnapshots extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.APIBoxSnapshot> {
     return unwrapAsync(apiBoxSnapshotsClone(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get API Box Snapshot model
+   *
+   * @remarks
+   * Returns the schema of the data a ready Snapshot's API Boxes hold: its entities, each with its fields and key, and the relations between them. No API Box needs to run. A Snapshot built before the data model returns 409 box_rebuild_required. The response carries an ETag; a request whose If-None-Match names it returns 304 with no body.
+   */
+  async getModel(
+    request: operations.GetApiBoxSnapshotModelRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetApiBoxSnapshotModelResponse | undefined> {
+    return unwrapAsync(apiBoxSnapshotsGetModel(
       this,
       request,
       options,

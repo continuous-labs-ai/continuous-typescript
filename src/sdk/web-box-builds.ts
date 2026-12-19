@@ -4,6 +4,7 @@
 
 import { webBoxBuildsCancel } from "../funcs/web-box-builds-cancel.js";
 import { webBoxBuildsCreate } from "../funcs/web-box-builds-create.js";
+import { webBoxBuildsDelete } from "../funcs/web-box-builds-delete.js";
 import { webBoxBuildsGet } from "../funcs/web-box-builds-get.js";
 import { webBoxBuildsList } from "../funcs/web-box-builds-list.js";
 import { webBoxBuildsPause } from "../funcs/web-box-builds-pause.js";
@@ -45,6 +46,23 @@ export class WebBoxBuilds extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.BoxBuild> {
     return unwrapAsync(webBoxBuildsCreate(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete Web Box build
+   *
+   * @remarks
+   * Deletes a build that did not succeed. One that has not ended is canceled, then deleted. A build that succeeded returns 409 build_succeeded: delete its Snapshot instead.
+   */
+  async delete(
+    request: operations.DeleteWebBoxBuildRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(webBoxBuildsDelete(
       this,
       request,
       options,

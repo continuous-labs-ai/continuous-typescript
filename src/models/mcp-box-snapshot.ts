@@ -91,7 +91,7 @@ export type MCPBoxSnapshot = {
    */
   id: string;
   /**
-   * The instructions its build followed. Null or empty when none were given.
+   * The instructions its build followed. Null when none were given.
    */
   instructions: string | null;
   /**
@@ -123,7 +123,7 @@ export type MCPBoxSnapshot = {
    */
   sourceSnapshotId: string | null;
   /**
-   * The source MCP server whose tools it serves. Null or empty when its build called no live source.
+   * The source MCP server whose tools it serves. Null when its build called no live source.
    */
   sourceUrl: string | null;
   /**

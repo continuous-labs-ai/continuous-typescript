@@ -140,6 +140,7 @@ run();
 
 * [list](docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
 * [create](docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+* [delete](docs/sdks/apiboxbuilds/README.md#delete) - Delete API Box build
 * [get](docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
 * [cancel](docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
 * [pause](docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
@@ -152,6 +153,7 @@ run();
 * [get](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
 * [update](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
 * [clone](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
+* [getModel](docs/sdks/apiboxsnapshots/README.md#getmodel) - Get API Box Snapshot model
 
 ### [ApiBoxes](docs/sdks/apiboxes/README.md)
 
@@ -200,6 +202,7 @@ run();
 
 * [list](docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
 * [create](docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+* [delete](docs/sdks/mcpboxbuilds/README.md#delete) - Delete MCP Box build
 * [get](docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
 * [cancel](docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
 * [pause](docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
@@ -228,6 +231,7 @@ run();
 
 * [list](docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
 * [create](docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+* [delete](docs/sdks/webboxbuilds/README.md#delete) - Delete Web Box build
 * [get](docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
 * [cancel](docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
 * [pause](docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
@@ -240,6 +244,7 @@ run();
 * [get](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
 * [update](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
 * [clone](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
+* [getModel](docs/sdks/webboxsnapshots/README.md#getmodel) - Get Web Box Snapshot model
 
 ### [WebBoxes](docs/sdks/webboxes/README.md)
 
@@ -277,6 +282,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 
 - [`apiBoxBuildsCancel`](docs/sdks/apiboxbuilds/README.md#cancel) - Cancel API Box build
 - [`apiBoxBuildsCreate`](docs/sdks/apiboxbuilds/README.md#create) - Create API Box build
+- [`apiBoxBuildsDelete`](docs/sdks/apiboxbuilds/README.md#delete) - Delete API Box build
 - [`apiBoxBuildsGet`](docs/sdks/apiboxbuilds/README.md#get) - Get API Box build
 - [`apiBoxBuildsList`](docs/sdks/apiboxbuilds/README.md#list) - List API Box builds
 - [`apiBoxBuildsPause`](docs/sdks/apiboxbuilds/README.md#pause) - Pause API Box build
@@ -297,6 +303,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`apiBoxSnapshotsClone`](docs/sdks/apiboxsnapshots/README.md#clone) - Clone API Box Snapshot
 - [`apiBoxSnapshotsDelete`](docs/sdks/apiboxsnapshots/README.md#delete) - Delete API Box Snapshot
 - [`apiBoxSnapshotsGet`](docs/sdks/apiboxsnapshots/README.md#get) - Get API Box Snapshot
+- [`apiBoxSnapshotsGetModel`](docs/sdks/apiboxsnapshots/README.md#getmodel) - Get API Box Snapshot model
 - [`apiBoxSnapshotsList`](docs/sdks/apiboxsnapshots/README.md#list) - List API Box Snapshots
 - [`apiBoxSnapshotsUpdate`](docs/sdks/apiboxsnapshots/README.md#update) - Update API Box Snapshot
 - [`cloudBoxesCreate`](docs/sdks/cloudboxes/README.md#create) - Create Cloud Box
@@ -319,6 +326,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`credentialsUpdate`](docs/sdks/credentials/README.md#update) - Update credential
 - [`mcpBoxBuildsCancel`](docs/sdks/mcpboxbuilds/README.md#cancel) - Cancel MCP Box build
 - [`mcpBoxBuildsCreate`](docs/sdks/mcpboxbuilds/README.md#create) - Create MCP Box build
+- [`mcpBoxBuildsDelete`](docs/sdks/mcpboxbuilds/README.md#delete) - Delete MCP Box build
 - [`mcpBoxBuildsGet`](docs/sdks/mcpboxbuilds/README.md#get) - Get MCP Box build
 - [`mcpBoxBuildsList`](docs/sdks/mcpboxbuilds/README.md#list) - List MCP Box builds
 - [`mcpBoxBuildsPause`](docs/sdks/mcpboxbuilds/README.md#pause) - Pause MCP Box build
@@ -338,6 +346,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`mcpBoxSnapshotsUpdate`](docs/sdks/mcpboxsnapshots/README.md#update) - Update MCP Box Snapshot
 - [`webBoxBuildsCancel`](docs/sdks/webboxbuilds/README.md#cancel) - Cancel Web Box build
 - [`webBoxBuildsCreate`](docs/sdks/webboxbuilds/README.md#create) - Create Web Box build
+- [`webBoxBuildsDelete`](docs/sdks/webboxbuilds/README.md#delete) - Delete Web Box build
 - [`webBoxBuildsGet`](docs/sdks/webboxbuilds/README.md#get) - Get Web Box build
 - [`webBoxBuildsList`](docs/sdks/webboxbuilds/README.md#list) - List Web Box builds
 - [`webBoxBuildsPause`](docs/sdks/webboxbuilds/README.md#pause) - Pause Web Box build
@@ -358,6 +367,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`webBoxSnapshotsClone`](docs/sdks/webboxsnapshots/README.md#clone) - Clone Web Box Snapshot
 - [`webBoxSnapshotsDelete`](docs/sdks/webboxsnapshots/README.md#delete) - Delete Web Box Snapshot
 - [`webBoxSnapshotsGet`](docs/sdks/webboxsnapshots/README.md#get) - Get Web Box Snapshot
+- [`webBoxSnapshotsGetModel`](docs/sdks/webboxsnapshots/README.md#getmodel) - Get Web Box Snapshot model
 - [`webBoxSnapshotsList`](docs/sdks/webboxsnapshots/README.md#list) - List Web Box Snapshots
 - [`webBoxSnapshotsUpdate`](docs/sdks/webboxsnapshots/README.md#update) - Update Web Box Snapshot
 

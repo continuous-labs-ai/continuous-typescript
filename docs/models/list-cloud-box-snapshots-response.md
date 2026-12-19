@@ -17,7 +17,7 @@ let value: ListCloudBoxSnapshotsResponse = {
       name: "<value>",
       source: "catalog",
       sourceBoxId: "<id>",
-      status: "ready",
+      status: "unavailable",
       type: "aws",
     },
   ],

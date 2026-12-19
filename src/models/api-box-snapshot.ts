@@ -92,7 +92,7 @@ export type APIBoxSnapshot = {
    */
   id: string;
   /**
-   * The instructions its build followed. Null or empty when none were given.
+   * The instructions its build followed. Null when none were given.
    */
   instructions: string | null;
   /**
