@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6182e33f-95c7-452b-8af6-1fe3148548bf
 management:
-  docChecksum: dd3f3f3d51c373edd4649a7cc69bab60
+  docChecksum: fd650dccc0864779b8c86ec517a1a9f0
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.14.1
-  configChecksum: 9713d5e85199af25e641dc02db042bfb
+  releaseVersion: 0.14.2
+  configChecksum: 86886c8f49c2e43015949e9baedbd6ac
   repoURL: https://github.com/continuous-labs-ai/continuous-typescript.git
   installationURL: https://github.com/continuous-labs-ai/continuous-typescript
   published: true
 persistentEdits:
-  generation_id: de3bd873-287e-43b5-a98e-6f1ca3f72be8
-  pristine_commit_hash: 1ec700e2d3acbb8b5bc10864c19e6ce7131fcdc3
-  pristine_tree_hash: 61e180013fc2963c55e8c063520033042ea02a13
+  generation_id: de4c9d8e-423c-4249-9bdf-1fedf0d3503a
+  pristine_commit_hash: 2a60268b1c0961674b6d56bb96d52627f75b3977
+  pristine_tree_hash: f616fd9421c5acc6a65b71187df2b1b78be33462
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1123,8 +1123,8 @@ trackedFiles:
     pristine_git_object: 489cedd5e9257d5ca0a1fbef97dcb8796b5ef6e0
   docs/sdks/credentials/README.md:
     id: fb7e49751327
-    last_write_checksum: sha1:b1194ae030fe308a9f4b5e78909e2f93d0087acc
-    pristine_git_object: f311e8d64cd99d82dee0da34b6cb3fd9135f8722
+    last_write_checksum: sha1:c3e5cd8495ed0f0021b6d73d4841c56076a6479b
+    pristine_git_object: cb3388e0937cdf0dd4cfc49c4b5598826a830fe1
   docs/sdks/mcpboxbuilds/README.md:
     id: ed08371c9650
     last_write_checksum: sha1:257a29d7252ea5cf8b9cd3fb92eed6f4e20a836d
@@ -1167,12 +1167,12 @@ trackedFiles:
     pristine_git_object: a8174ac1b126a1796e076b9f3122a0ede68d2d7d
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:c9bcc9f9b06a0d55cd694eed6882c1aac901952e
-    pristine_git_object: e245fb2c201d7fb0c60017155a6eca41a9e2d3f1
+    last_write_checksum: sha1:c37eb590e68ffac507dcf13dbf64838163afdbd4
+    pristine_git_object: b83abbd6620a0e9ca50b230db692b83d014ce788
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:33d0ea082e398bb77425b578476278a7d35fedff
-    pristine_git_object: 50384ef5a9a845d8f4b6395902c313f9744f02c4
+    last_write_checksum: sha1:13013ce89abdc22e94bebcfae14b2361e47a518c
+    pristine_git_object: 426ddb51dac7d7521a2b3d1041dc1be0e2cf3511
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0c958215ad60b6e060a2a3bea994f464e4151a2e
@@ -1339,20 +1339,20 @@ trackedFiles:
     pristine_git_object: 58ea07badd1988516cdba0948bbb14f5f4db12d9
   src/funcs/credentials-delete.ts:
     id: a804705f6b4c
-    last_write_checksum: sha1:a4b1c822915a68c3896a9d65f4bc37387da05036
-    pristine_git_object: 9730f89170ed4565c5543309b541335711601eb5
+    last_write_checksum: sha1:6e4121bbb0f6903dab24a65d1895004dfd149f4e
+    pristine_git_object: dbdcaf752f083626339ec7f4fd45dbe0a7ea777a
   src/funcs/credentials-get.ts:
     id: 357455a2bd2a
-    last_write_checksum: sha1:c59efea0f4a973a5cb38fa4c76bd414b92af5893
-    pristine_git_object: 5f56161d3094ea6a78a47b47618245070fa4a690
+    last_write_checksum: sha1:269fc9d3847120b882496d732f645736c196ec99
+    pristine_git_object: 5783acaf3a2e9c5737fabc0da9237cc46ab365d8
   src/funcs/credentials-list.ts:
     id: b010c0ef39e1
     last_write_checksum: sha1:f118b4801b4cdb06540a1d115cad4e09f5abc217
     pristine_git_object: 3af4091404f4fb8f57c0c7819083dd6ef9e93fd1
   src/funcs/credentials-update.ts:
     id: 3db15d33b6c7
-    last_write_checksum: sha1:3647fe29f835d6dee837f9e5720593b44cc8923c
-    pristine_git_object: d2be63132acd15bfe9cb18d43fe2bd278ef62041
+    last_write_checksum: sha1:e42a902dc0fd8936f11a671310e5ee87627764a7
+    pristine_git_object: 87412a251fd2d4d53997a46cc68965f942bb2645
   src/funcs/mcp-box-builds-cancel.ts:
     id: 83b7fe06ac36
     last_write_checksum: sha1:62ac1345415816fe5f73af098391e6a36be2fc1b
@@ -1559,8 +1559,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:9dd3d57d32bf3c8320ab2ebe571f41550ed0ef47
-    pristine_git_object: c712291ef5f6416880ddc8584bf50b0483e07521
+    last_write_checksum: sha1:7e81f350808fc47ce057ca159c349476c48f3c73
+    pristine_git_object: ce38bb7f7f0e7056630cabfaeabdb9f0613b6b80
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
@@ -5983,4 +5983,8 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `continuous.apiBoxBuilds.delete()`: **Added**\n* `continuous.apiBoxSnapshots.getModel()`: **Added**\n* `continuous.mcpBoxBuilds.delete()`: **Added**\n* `continuous.webBoxBuilds.delete()`: **Added**\n* `continuous.webBoxSnapshots.getModel()`: **Added**\n* `continuous.apiBoxBuilds.list()`:  `response.data[]` **Changed**\n* `continuous.apiBoxBuilds.create()`: \n  *  `request.body.request` **Changed**\n  *  `response` **Changed**\n* `continuous.apiBoxBuilds.get()`:  `response` **Changed**\n* `continuous.apiBoxBuilds.cancel()`:  `response` **Changed**\n* `continuous.apiBoxBuilds.pause()`:  `response` **Changed**\n* `continuous.apiBoxBuilds.resume()`:  `response` **Changed**\n* `continuous.cloudBoxSnapshots.list()`:  `response.data[].status.enum(unavailable)` **Added**\n* `continuous.cloudBoxSnapshots.get()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.cloudBoxSnapshots.update()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.cloudBoxes.save()`:  `response.status.enum(unavailable)` **Added**\n* `continuous.credentials.create()`: \n  *  `request.body.oauth` **Changed**\n* `continuous.credentials.update()`: \n  *  `request.body.oauth` **Changed**\n* `continuous.mcpBoxBuilds.list()`:  `response.data[]` **Changed**\n* `continuous.mcpBoxBuilds.create()`: \n  *  `request.body.request` **Changed**\n  *  `response` **Changed**\n* `continuous.mcpBoxBuilds.get()`:  `response` **Changed**\n* `continuous.mcpBoxBuilds.cancel()`:  `response` **Changed**\n* `continuous.mcpBoxBuilds.pause()`:  `response` **Changed**\n* `continuous.mcpBoxBuilds.resume()`:  `response` **Changed**\n* `continuous.webBoxBuilds.list()`:  `response.data[]` **Changed**\n* `continuous.webBoxBuilds.create()`: \n  *  `request.body.request` **Changed**\n  *  `response` **Changed**\n* `continuous.webBoxBuilds.get()`:  `response` **Changed**\n* `continuous.webBoxBuilds.cancel()`:  `response` **Changed**\n* `continuous.webBoxBuilds.pause()`:  `response` **Changed**\n* `continuous.webBoxBuilds.resume()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `continuous.credentials.delete()`:  `error.status[403]` **Removed** (Breaking ⚠️)
+  * `continuous.credentials.get()`:  `error.status[403]` **Removed** (Breaking ⚠️)
+  * `continuous.credentials.update()`:  `error.status[403]` **Removed** (Breaking ⚠️)
