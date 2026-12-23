@@ -11,9 +11,10 @@ import { OpenEnum } from "../types/enums.js";
  * Model that builds and reviews the Snapshot. Omission means combined without parent_snapshot_id and the parent's model with it.
  */
 export const APIBoxBuildRequestModel = {
-  Gpt62Astra: "gpt-6.2-astra",
+  Gpt63Astra: "gpt-6.3-astra",
   Gpt62Sol: "gpt-6.2-sol",
   ClaudeOpus55: "claude-opus-5-5",
+  ClaudeOpus56: "claude-opus-5-6",
   ClaudeFable52: "claude-fable-5-2",
   Combined: "combined",
 } as const;
