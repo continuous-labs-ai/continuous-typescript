@@ -20,7 +20,7 @@ let value: BoxBuildProgress = {
       reviewed: true,
     },
   ],
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   qa: false,
   stage: "<value>",
   submissions: 278444,

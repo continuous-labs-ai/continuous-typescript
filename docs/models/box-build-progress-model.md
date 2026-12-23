@@ -15,5 +15,5 @@ let value: BoxBuildProgressModel = "gpt-6.2-sol";
 ## Values
 
 ```typescript
-"gpt-6.2-astra" | "gpt-6.2-sol" | "claude-opus-5-5" | "claude-fable-5-2" | "combined" | Unrecognized<string>
+"gpt-6.3-astra" | "gpt-6.2-sol" | "claude-opus-5-5" | "claude-opus-5-6" | "claude-fable-5-2" | "combined" | Unrecognized<string>
 ```

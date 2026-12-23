@@ -39,7 +39,7 @@ let value: ListBoxBuildsResponse = {
             reviewed: true,
           },
         ],
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         qa: false,
         stage: "<value>",
         submissions: 790928,

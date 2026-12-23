@@ -20,9 +20,10 @@ import {
  * The model the builder and reviewer run on, or combined. The values can change.
  */
 export const BoxBuildProgressModel = {
-  Gpt62Astra: "gpt-6.2-astra",
+  Gpt63Astra: "gpt-6.3-astra",
   Gpt62Sol: "gpt-6.2-sol",
   ClaudeOpus55: "claude-opus-5-5",
+  ClaudeOpus56: "claude-opus-5-6",
   ClaudeFable52: "claude-fable-5-2",
   Combined: "combined",
 } as const;
