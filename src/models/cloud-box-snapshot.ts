@@ -24,14 +24,15 @@ export const CloudBoxSnapshotSource = {
 export type CloudBoxSnapshotSource = OpenEnum<typeof CloudBoxSnapshotSource>;
 
 /**
- * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only.
+ * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon.
  */
 export const CloudBoxSnapshotStatus = {
   Ready: "ready",
   Unavailable: "unavailable",
+  ComingSoon: "coming_soon",
 } as const;
 /**
- * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only.
+ * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon.
  */
 export type CloudBoxSnapshotStatus = OpenEnum<typeof CloudBoxSnapshotStatus>;
 
@@ -40,6 +41,8 @@ export type CloudBoxSnapshotStatus = OpenEnum<typeof CloudBoxSnapshotStatus>;
  */
 export const CloudBoxSnapshotType = {
   Aws: "aws",
+  Gcp: "gcp",
+  Azure: "azure",
 } as const;
 /**
  * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
@@ -72,7 +75,7 @@ export type CloudBoxSnapshot = {
    */
   sourceBoxId: string | null;
   /**
-   * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. Lists return ready Snapshots only.
+   * ready: Cloud Boxes can start from it. unavailable: a newer revision replaced this catalog Snapshot; Cloud Boxes started from it still name it in snapshot_id, but new ones cannot start from it. coming_soon: a catalog Snapshot of a cloud that is not available yet; no Cloud Box can start from it. Lists return ready Snapshots unless status asks for coming_soon.
    */
   status: CloudBoxSnapshotStatus;
   /**

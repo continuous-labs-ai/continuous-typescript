@@ -46,6 +46,10 @@ export type ListCloudBoxSnapshotsRequest = {
    * Opaque next_cursor value from a previous page.
    */
   cursor?: string | undefined;
+  /**
+   * coming_soon lists the catalog's Snapshots of clouds that are not available yet. Without it, or with any other value, the list is of ready Snapshots.
+   */
+  status?: string | undefined;
 };
 
 export type ListCloudBoxSnapshotsResponse = {
@@ -65,6 +69,7 @@ export type ListCloudBoxSnapshotsRequest$Outbound = {
   metadata?: { [k: string]: string } | undefined;
   limit: number;
   cursor?: string | undefined;
+  status?: string | undefined;
 };
 
 /** @internal */
@@ -78,6 +83,7 @@ export const ListCloudBoxSnapshotsRequest$outboundSchema: z.ZodMiniType<
     metadata: z.optional(z.record(z.string(), z.string())),
     limit: z._default(z.int(), 50),
     cursor: z.optional(z.string()),
+    status: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {

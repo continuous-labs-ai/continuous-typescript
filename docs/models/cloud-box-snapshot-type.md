@@ -7,7 +7,7 @@ The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
 ```typescript
 import { CloudBoxSnapshotType } from "@continuous-labs/sdk/models";
 
-let value: CloudBoxSnapshotType = "aws";
+let value: CloudBoxSnapshotType = "gcp";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: CloudBoxSnapshotType = "aws";
 ## Values
 
 ```typescript
-"aws" | Unrecognized<string>
+"aws" | "gcp" | "azure" | Unrecognized<string>
 ```
