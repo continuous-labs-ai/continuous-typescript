@@ -849,3 +849,13 @@ Based on:
 - [typescript v0.14.3] .
 ### Releases
 - [NPM v0.14.3] https://www.npmjs.com/package/@continuous-labs/sdk/v/0.14.3 - .
+
+## 2026-12-24 13:12:09
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.796.4 (2.935.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v0.14.4] .
+### Releases
+- [NPM v0.14.4] https://www.npmjs.com/package/@continuous-labs/sdk/v/0.14.4 - .

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6182e33f-95c7-452b-8af6-1fe3148548bf
 management:
-  docChecksum: 360d5e38ed6418981e30559c9302b84f
+  docChecksum: 94f83e669ad1a3f21f9fc8589bd68250
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.14.3
-  configChecksum: 2d2df2fb80711b0631a547533183fd69
+  releaseVersion: 0.14.4
+  configChecksum: bd89591f844cd4488eda956b7830048e
   repoURL: https://github.com/continuous-labs-ai/continuous-typescript.git
   installationURL: https://github.com/continuous-labs-ai/continuous-typescript
   published: true
 persistentEdits:
-  generation_id: f3626e35-1b4e-404d-80b9-75a36ee2857d
-  pristine_commit_hash: ec7b6a199e867191c3e217ec47c7cce66a5fba9a
-  pristine_tree_hash: 33ba873cffa69289ecef6c9681d6e1c4d9e5dbec
+  generation_id: 10a512c0-6c5d-4ed1-8b19-89df41acf300
+  pristine_commit_hash: 17b6ac217f5889379af80c65c1f41419cffda395
+  pristine_tree_hash: 618f2bab73abaeacaebff2b0bd4957e80c11621b
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -255,16 +255,16 @@ trackedFiles:
     pristine_git_object: 22d322b10dcf94d739d9146704738658bdcd9a41
   docs/models/cloud-box-snapshot-status.md:
     id: b79c85c20c8b
-    last_write_checksum: sha1:8b82f655f615d55654065e584be5bd65b0c8c809
-    pristine_git_object: 85ba52a4b28c730903a9b76a221b412b4ad69c70
+    last_write_checksum: sha1:55e4a7cb66acb7421706aca7b9fb49364e88ec35
+    pristine_git_object: abe406568885d6d050570217bf9987bf01a23f3e
   docs/models/cloud-box-snapshot-type.md:
     id: 364120f04f34
-    last_write_checksum: sha1:fcff8ac2d7b7cd274a7cc417373d264f306bd2c4
-    pristine_git_object: 9cbd99d613695a27a6b0aa0bf542f49acfe31965
+    last_write_checksum: sha1:616140110ad32d0fe2e9ab3d71516ccf140fb47c
+    pristine_git_object: 59e160c8eaa681e37f7adde621af5de30372d074
   docs/models/cloud-box-snapshot.md:
     id: 7da918ca351c
-    last_write_checksum: sha1:70dc2bec9ea732cbc1c4b39bf4f3f4264cf2a67a
-    pristine_git_object: fc5bb18652b570720d83540d2532a7c7416b13e5
+    last_write_checksum: sha1:2feefff725e6d604395074e3adcd25e9bf6ec736
+    pristine_git_object: d126eaaec7ada0c4996f29ec95ca3b23188e103f
   docs/models/cloud-box-status.md:
     id: 67dbdbdeb11c
     last_write_checksum: sha1:6265c921d6266b6572d500007140034947bfd7a0
@@ -387,8 +387,8 @@ trackedFiles:
     pristine_git_object: b7e7c5f15b30c11c611e529b61b15530b06a0ce2
   docs/models/list-cloud-box-snapshots-response.md:
     id: 1a44cd4e7662
-    last_write_checksum: sha1:532c6d898ab50c6e73819c4c446ddde00f72387f
-    pristine_git_object: dd661b72f2a674fe34f5e46a1ebf655405e66f0d
+    last_write_checksum: sha1:90f591c10ec7d4450b78d37c41109ea4f4a12989
+    pristine_git_object: eaac612f9f549ab05cb8465f897e03e9c62d496b
   docs/models/list-cloud-boxes-response.md:
     id: db3a4dd97c6c
     last_write_checksum: sha1:145142e135d0fa0aa8198cedad46eeabff26a669
@@ -743,12 +743,12 @@ trackedFiles:
     pristine_git_object: 7d5048d3a9de3ae36b28ddf2c0fb8bc117d4c0cf
   docs/models/operations/list-cloud-box-snapshots-request.md:
     id: 1222e3a466c1
-    last_write_checksum: sha1:3205f49b774178e2bbab6d28bf917064c740fdc6
-    pristine_git_object: faa7664d0571b7f8a112b66f87275f61c28a297a
+    last_write_checksum: sha1:c602827019a59ddeed21b15494366e61969ec1ef
+    pristine_git_object: 7f6e19aa4dbf03c02f90fa7da28e6485a4d2df61
   docs/models/operations/list-cloud-box-snapshots-response.md:
     id: 53c813f3995f
-    last_write_checksum: sha1:9a2a891afdb5a21af6d599fd646bc8a4e9ff1720
-    pristine_git_object: f2193c0b986b955b080192f80d0ea1a3d07d50b7
+    last_write_checksum: sha1:b9517d3d994d83d4764a21c25614aab2a5475edd
+    pristine_git_object: c8ac019711a12748beed595265cfef89cccd6569
   docs/models/operations/list-cloud-box-snapshots-source.md:
     id: 3aada59f928c
     last_write_checksum: sha1:553e6c0086ee38d340fc884e5f9f81d4902e5788
@@ -1167,12 +1167,12 @@ trackedFiles:
     pristine_git_object: a8174ac1b126a1796e076b9f3122a0ede68d2d7d
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:eb51d7e39c372689e9995695b4326daca5cb34f9
-    pristine_git_object: f3e417d46b3882b945d0f979578c8b7a3f526da4
+    last_write_checksum: sha1:730a34ca8434b4a92aff0486bbff4cd3aa89fff5
+    pristine_git_object: 53b65578e062f894d573e45700299c9acbf9ad17
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:184f4ee99730885766bd8a246eaa12c1f5dfaa79
-    pristine_git_object: 0458bdb08fd1c1877e5752e64ccb618309eab0f2
+    last_write_checksum: sha1:fe07ddb8280e7c96edc3806fde239c281d965e0a
+    pristine_git_object: 49fcba4a17882f0e23b7db7eda4d73125a9f9f1c
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0c958215ad60b6e060a2a3bea994f464e4151a2e
@@ -1291,8 +1291,8 @@ trackedFiles:
     pristine_git_object: ae1a9d42d1acbbe644502d650e04422f5f19e10c
   src/funcs/cloud-box-snapshots-list.ts:
     id: 24519ce037c2
-    last_write_checksum: sha1:9e8187897bb8d16844b171709b3e46d4cca5bab1
-    pristine_git_object: 0cc283ab5bbdcc0ab5da4957de6a0bdbf37b2371
+    last_write_checksum: sha1:b1570bc6ce89d59c0e75597cb53140aee26bd929
+    pristine_git_object: 169cd78f93609265152efea27c1a56563d480f5c
   src/funcs/cloud-box-snapshots-update.ts:
     id: 50a9fc1e21bd
     last_write_checksum: sha1:63772e4467416d542147885915f15cce508c7682
@@ -1559,8 +1559,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:0b3bb61fc07f9fc5f5e5210bd9acfd61990876c9
-    pristine_git_object: 4bbe7c73747fe0abddc7e6f7a6b864eb541fe766
+    last_write_checksum: sha1:419be8b0ca07e280e0cfc46c8c70cea961724df3
+    pristine_git_object: 4f53543ad3ca691df8b072e438e3335b30531c73
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
@@ -1719,8 +1719,8 @@ trackedFiles:
     pristine_git_object: 73de2da0870987eea1c36ebf7bbbcdd4d4f3bec1
   src/models/cloud-box-snapshot.ts:
     id: 50c8cccdf161
-    last_write_checksum: sha1:496f3df2b5ddd442f96e512d1b1c39950d8b7fc5
-    pristine_git_object: 79cd670dca736cadbcd5bedf6bcd2c7ae5f06cbf
+    last_write_checksum: sha1:85ca108099259ee002df215c8c7b756e5f12c000
+    pristine_git_object: 103174923efe135e8980faa2f5cdfc1c8b0466c3
   src/models/cloud-box-summary.ts:
     id: e2f40aa08c56
     last_write_checksum: sha1:c009d64ced896e39f437e0179dd22d9413189ae7
@@ -2103,8 +2103,8 @@ trackedFiles:
     pristine_git_object: b9c055694a37d2c97585b4919e5b75fcefcd2f75
   src/models/operations/list-cloud-box-snapshots.ts:
     id: 7384646588c6
-    last_write_checksum: sha1:201c2e1d38230521fc5dd2d4ba6b0e76e59cc27e
-    pristine_git_object: 98e8c8ae7776440aab80b507283d69b8683b8fc5
+    last_write_checksum: sha1:d4b82d7d816598438bac4efb75766b36fb5c90d7
+    pristine_git_object: de4745b58ad54810eea6aada99c0589df3cc08a7
   src/models/operations/list-cloud-boxes.ts:
     id: daac4cc361cb
     last_write_checksum: sha1:5babbe7e98c8d78b330a128972571c17516b639e
@@ -5983,4 +5983,4 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `continuous.apiBoxBuilds.list()`:  `response.data[].progress.model` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.create()`: \n  *  `request.body.request` **Changed** (Breaking ⚠️)\n  *  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.get()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.cancel()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.pause()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.apiBoxBuilds.resume()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.list()`:  `response.data[].progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.create()`: \n  *  `request.body.request` **Changed** (Breaking ⚠️)\n  *  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.get()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.cancel()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.pause()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.mcpBoxBuilds.resume()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.list()`:  `response.data[].progress.model` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.create()`: \n  *  `request.body.request` **Changed** (Breaking ⚠️)\n  *  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.get()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.cancel()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.pause()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n* `continuous.webBoxBuilds.resume()`:  `response.progress.model` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Typescript SDK Changes:\n* `continuous.cloudBoxSnapshots.list()`: \n  *  `request.status` **Added**\n  *  `response.data[]` **Changed**\n* `continuous.cloudBoxSnapshots.get()`:  `response` **Changed**\n* `continuous.cloudBoxSnapshots.update()`:  `response` **Changed**\n* `continuous.cloudBoxes.save()`:  `response` **Changed**\n"

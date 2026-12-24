@@ -121,6 +121,7 @@ async function $do(
       "limit": payload?.limit,
       "source": payload?.source,
       "source_box_id": payload?.source_box_id,
+      "status": payload?.status,
     }, { explode: false }),
   );
 

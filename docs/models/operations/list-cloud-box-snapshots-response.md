@@ -18,11 +18,11 @@ let value: ListCloudBoxSnapshotsResponse = {
         name: "<value>",
         source: "catalog",
         sourceBoxId: "<id>",
-        status: "unavailable",
+        status: "coming_soon",
         type: "aws",
       },
     ],
-    nextCursor: "<value>",
+    nextCursor: null,
   },
 };
 ```
