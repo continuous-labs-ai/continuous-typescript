@@ -173,7 +173,7 @@ async function $do(
   >(
     M.json(201, models.CloudBoxSnapshot$inboundSchema),
     M.jsonErr(
-      [400, 401, 404, 408, 409, 413, 415],
+      [400, 401, 404, 408, 409, 413, 415, 429],
       errors.APIError$inboundSchema,
       { ctype: "application/problem+json" },
     ),
