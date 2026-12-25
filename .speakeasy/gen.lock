@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6182e33f-95c7-452b-8af6-1fe3148548bf
 management:
-  docChecksum: 94f83e669ad1a3f21f9fc8589bd68250
+  docChecksum: 6f5a43eacf3605bdb5b42174bda59eeb
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.14.4
-  configChecksum: bd89591f844cd4488eda956b7830048e
+  releaseVersion: 0.14.5
+  configChecksum: f5fd07f17ea61939715b67a3823b64d6
   repoURL: https://github.com/continuous-labs-ai/continuous-typescript.git
   installationURL: https://github.com/continuous-labs-ai/continuous-typescript
   published: true
 persistentEdits:
-  generation_id: 10a512c0-6c5d-4ed1-8b19-89df41acf300
-  pristine_commit_hash: 17b6ac217f5889379af80c65c1f41419cffda395
-  pristine_tree_hash: 618f2bab73abaeacaebff2b0bd4957e80c11621b
+  generation_id: edde2709-e451-46cb-b912-97818e2c1fe1
+  pristine_commit_hash: c28ef2d4c6aed1a19ce952a6838d3de970682a8f
+  pristine_tree_hash: e93efa6febc69d96ab967b6121d4abed41aa8124
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1115,8 +1115,8 @@ trackedFiles:
     pristine_git_object: 743e627fb0df64b40ee910b0ee160b9fdadd1c20
   docs/sdks/cloudboxes/README.md:
     id: e0ad34446e8d
-    last_write_checksum: sha1:2a2394a7c3b7f61a4a5967d5f69c12df46932869
-    pristine_git_object: 56db97afc6bca7e77a789e3cadb4744f2036450a
+    last_write_checksum: sha1:29fcbc07c72109859f7443eddb3e37771dfd22e7
+    pristine_git_object: ecde107643426de43cf2d6e11458ce991df0963b
   docs/sdks/cloudboxsnapshots/README.md:
     id: a3a67987ed18
     last_write_checksum: sha1:6abb16caac33becc8425be5c0fc24debb8de689b
@@ -1167,12 +1167,12 @@ trackedFiles:
     pristine_git_object: a8174ac1b126a1796e076b9f3122a0ede68d2d7d
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:730a34ca8434b4a92aff0486bbff4cd3aa89fff5
-    pristine_git_object: 53b65578e062f894d573e45700299c9acbf9ad17
+    last_write_checksum: sha1:0409c9a082e0c1db2ce02dbce9cbd54ff3aba5fa
+    pristine_git_object: 30d45a4b27f15acd0db14f071867849b7c9a4de9
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:fe07ddb8280e7c96edc3806fde239c281d965e0a
-    pristine_git_object: 49fcba4a17882f0e23b7db7eda4d73125a9f9f1c
+    last_write_checksum: sha1:91e52ea334a40afd8328e2fa5c71bf62d2a4f186
+    pristine_git_object: 3607c5bedf136a9f90054c75310d0d07b1368d43
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0c958215ad60b6e060a2a3bea994f464e4151a2e
@@ -1299,8 +1299,8 @@ trackedFiles:
     pristine_git_object: f1ebdc854228d8adbc252daa1225ebc914e5d072
   src/funcs/cloud-boxes-create.ts:
     id: 5a0ece86eb92
-    last_write_checksum: sha1:3d5151b5fd562bb249a7e85e7e23ad3e32d486cd
-    pristine_git_object: dfa8932ef5ed6464e52f611940f2bdc77b2ad6cf
+    last_write_checksum: sha1:380094735bdfd64a4f61a747a0f8aa02e789a9c1
+    pristine_git_object: 4aec9c10bc77862a0466a35bdbb2bf8ae60b136a
   src/funcs/cloud-boxes-delete.ts:
     id: 155eea70a208
     last_write_checksum: sha1:e4a7a74f60d62265cce0a9b48faa63f98605ed8a
@@ -1319,12 +1319,12 @@ trackedFiles:
     pristine_git_object: 754275f72d924a2ec9bf50916fa6f2eb3beb324c
   src/funcs/cloud-boxes-save.ts:
     id: ee580e3243b6
-    last_write_checksum: sha1:d29d9174b27853d9060907565e22a3a628033634
-    pristine_git_object: a037ec97366d60db44fa39b2088337409b3ef2bd
+    last_write_checksum: sha1:cea75874418d496539491f7820f1b2defacfdc13
+    pristine_git_object: d35c673db1af4c4d96b220c3e370aa33abeb30f0
   src/funcs/cloud-boxes-start.ts:
     id: c7c1d4cf431a
-    last_write_checksum: sha1:4fa431da3270c71c6ff11fffe4eba02154c2b6bf
-    pristine_git_object: 1adf063d1c992bc8d78a8ff23d3dfce765b6388d
+    last_write_checksum: sha1:1fb42bee0219567529c99ed02975a6f7e1153541
+    pristine_git_object: 5ae4e1604f8586e123676f20ea280e2b6bb0515c
   src/funcs/cloud-boxes-stop.ts:
     id: b30724e2be13
     last_write_checksum: sha1:9a72441f0f6907ddd46b5dd0e07260568c8973d4
@@ -1559,8 +1559,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:419be8b0ca07e280e0cfc46c8c70cea961724df3
-    pristine_git_object: 4f53543ad3ca691df8b072e438e3335b30531c73
+    last_write_checksum: sha1:e713249a5df62c386fb094aff36caa37b2615ac0
+    pristine_git_object: 1f0a9c518e2b1f679b5ce8c495f24136e22fec96
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
@@ -5983,4 +5983,8 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `continuous.cloudBoxSnapshots.list()`: \n  *  `request.status` **Added**\n  *  `response.data[]` **Changed**\n* `continuous.cloudBoxSnapshots.get()`:  `response` **Changed**\n* `continuous.cloudBoxSnapshots.update()`:  `response` **Changed**\n* `continuous.cloudBoxes.save()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `continuous.cloudBoxes.create()`:  `error.status[402]` **Added**
+  * `continuous.cloudBoxes.save()`:  `error.status[429]` **Added**
+  * `continuous.cloudBoxes.start()`:  `error.status[402]` **Added**

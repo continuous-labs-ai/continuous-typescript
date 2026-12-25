@@ -166,7 +166,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, models.CloudBox$inboundSchema),
-    M.jsonErr([401, 404, 409, 429], errors.APIError$inboundSchema, {
+    M.jsonErr([401, 402, 404, 409, 429], errors.APIError$inboundSchema, {
       ctype: "application/problem+json",
     }),
     M.jsonErr([500, 503], errors.APIError$inboundSchema, {
