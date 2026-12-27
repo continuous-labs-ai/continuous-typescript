@@ -18,7 +18,11 @@ export type CloudBoxPublicAddress = {
    */
   route: string;
   /**
-   * Address anyone can call, as an internet-facing load balancer's.
+   * IPv4 CIDR blocks of the callers the address answers. 0.0.0.0/0 is anyone.
+   */
+  sources: Array<string>;
+  /**
+   * Address the callers in sources can call, as an internet-facing load balancer's.
    */
   url: string;
 };
@@ -30,6 +34,7 @@ export const CloudBoxPublicAddress$inboundSchema: z.ZodMiniType<
 > = z.object({
   name: types.string(),
   route: types.string(),
+  sources: z.array(types.string()),
   url: types.string(),
 });
 
