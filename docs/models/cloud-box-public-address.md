@@ -8,7 +8,12 @@ import { CloudBoxPublicAddress } from "@continuous-labs/sdk/models";
 let value: CloudBoxPublicAddress = {
   name: "<value>",
   route: "<value>",
-  url: "https://radiant-outset.biz",
+  sources: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+  url: "https://pretty-earth.net",
 };
 ```
 
@@ -18,4 +23,5 @@ let value: CloudBoxPublicAddress = {
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `name`                                                                                             | *string*                                                                                           | :heavy_check_mark:                                                                                 | Name of the internet-facing resource, such as a load balancer's, as the address's host carries it. |
 | `route`                                                                                            | *string*                                                                                           | :heavy_check_mark:                                                                                 | Name inside the Cloud Box the address reaches.                                                     |
-| `url`                                                                                              | *string*                                                                                           | :heavy_check_mark:                                                                                 | Address anyone can call, as an internet-facing load balancer's.                                    |
+| `sources`                                                                                          | *string*[]                                                                                         | :heavy_check_mark:                                                                                 | IPv4 CIDR blocks of the callers the address answers. 0.0.0.0/0 is anyone.                          |
+| `url`                                                                                              | *string*                                                                                           | :heavy_check_mark:                                                                                 | Address the callers in sources can call, as an internet-facing load balancer's.                    |
