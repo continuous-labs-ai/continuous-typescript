@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Ends a build's wait, or a pause it has not yet taken, and returns the build once it runs again. A build that waits for more time needs add_seconds. A build that runs is returned unchanged. A build that has ended returns 409 build_ended.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxBuildsResume(
   client: ContinuousCore,
@@ -107,7 +109,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

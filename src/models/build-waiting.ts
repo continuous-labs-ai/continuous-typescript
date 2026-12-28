@@ -36,7 +36,7 @@ export type BuildWaiting = {
    */
   deadline: Date;
   /**
-   * Safe human-readable detail on the wait and what to do.
+   * Human-readable detail on the wait and what to do.
    */
   detail: string;
   /**

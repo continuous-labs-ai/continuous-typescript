@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Saves a running API Box, and its state when the save starts, as an API Box Snapshot, and returns the Snapshot once it is ready. The API Box keeps running and serving while its state freezes, and a paused one is woken. API Boxes created from the Snapshot start with the saved state. A save that fails returns 500 save_failed, and one whose state is over the 1 GiB state limit 413 state_too_large; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A starting API Box returns 409 box_starting, and a stopping or stopped one 409 box_stopped. While another save freezes its state, it returns 409 save_in_progress. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function apiBoxesSave(
   client: ContinuousCore,
@@ -111,7 +113,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

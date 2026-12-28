@@ -32,7 +32,9 @@ import { Result } from "../types/fp.js";
  * Create credential
  *
  * @remarks
- * Stores a connection to a real system: an API base URL and the header that carries the credential, with either the header value or an OAuth 2.0 client whose access token the API gets and renews; or a Web App login with its sign-in URL, which a person then signs in to by hand in the console. Returns the credential without its value.
+ * Stores a connection to a real system: an API base URL and the header that carries the credential, with either the header value or an OAuth 2.0 client whose access token the API gets and renews; or a web app login with its sign-in URL, which a person then signs in to by hand in the Continuous app. Returns the credential without its value.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function credentialsCreate(
   client: ContinuousCore,
@@ -106,7 +108,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

@@ -32,6 +32,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Deletes an MCP Box Snapshot. The API Box Snapshot it was built against stays. One that MCP Boxes serve returns 409 snapshot_in_use; delete those MCP Boxes first. While a build that starts from it runs, it returns 409 snapshot_build_running; retry after the build ends. Catalog Snapshots cannot be deleted.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function mcpBoxSnapshotsDelete(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

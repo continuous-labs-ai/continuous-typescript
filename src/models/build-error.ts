@@ -36,7 +36,7 @@ export type BuildError = {
    */
   code: BuildErrorCode;
   /**
-   * Safe human-readable error detail.
+   * Human-readable error detail.
    */
   detail: string;
   validation: SpecificationValidation | null;

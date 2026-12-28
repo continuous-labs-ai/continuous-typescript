@@ -45,6 +45,8 @@ import { isReadableStream } from "../types/streams.js";
  *
  * @remarks
  * Starts a build and returns it; a request repeated with its Idempotency-Key returns the same build. Get the build until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made. Send multipart/form-data with a JSON part named request, a file part named spec with the OpenAPI, WSDL or GraphQL document, and optional file parts named document with vendor documentation. To build on a Snapshot, set parent_snapshot_id; the spec part is then optional. The built service has no simulated clock: its scheduled work runs at the first request at or after its time. Builds of every kind share one queue and the daily quota.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function apiBoxBuildsCreate(
   client: ContinuousCore,
@@ -181,7 +183,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

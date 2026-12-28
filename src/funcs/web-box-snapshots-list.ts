@@ -42,6 +42,8 @@ import {
  *
  * @remarks
  * Returns the workspace's Web Box Snapshots and the catalog's, newest first. Results can be filtered by source, by the Box a Snapshot was saved from, and by metadata.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxSnapshotsList(
   client: ContinuousCore,
@@ -130,7 +132,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

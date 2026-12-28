@@ -38,6 +38,8 @@ import {
  *
  * @remarks
  * Lists how many records of each entity of its model a running Web Box holds, in its model's order. Its Snapshot's model gives the entities' fields and relations. It returns 409 box_stopped or box_starting while the Web Box is not running, and 409 box_rebuild_required when its Snapshot was built before the data model.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxesListRecordCounts(
   client: ContinuousCore,
@@ -122,7 +124,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

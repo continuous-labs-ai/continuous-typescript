@@ -33,7 +33,7 @@ export type MCPBoxStatus = OpenEnum<typeof MCPBoxStatus>;
 
 export type MCPBox = {
   /**
-   * The API Box it fronts, whose state its tools read and change, or null for a deleted MCP Box.
+   * The API Box it is in front of, whose state its tools read and change, or null for a deleted MCP Box.
    */
   apiBoxId: string | null;
   /**
@@ -54,7 +54,7 @@ export type MCPBox = {
    */
   id: string;
   /**
-   * Time of the MCP Box's last data-plane activity.
+   * When the MCP Box was last used or started.
    */
   lastActiveAt: Date;
   /**

@@ -46,7 +46,7 @@ export type APIBoxSummary = {
    */
   includeSampleData: boolean;
   /**
-   * Time of the API Box's last data-plane activity.
+   * When the API Box was last used or started.
    */
   lastActiveAt: Date;
   /**

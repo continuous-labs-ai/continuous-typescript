@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Asks a build to pause and returns it at once. The build pauses once the tool it runs returns; poll it until its status is waiting, then resume it. A build that already waits is returned unchanged. A build that has ended returns 409 build_ended.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function apiBoxBuildsPause(
   client: ContinuousCore,
@@ -106,7 +108,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

@@ -2,18 +2,18 @@ speakeasyVersion: 1.796.4
 sources:
     continuous-api:
         sourceNamespace: continuous-api
-        sourceRevisionDigest: sha256:49df3039b1da924d5588c186f4a41f8d9cd86cfa6e32bec6aa45b174f98d067a
-        sourceBlobDigest: sha256:d75808b23292a1ddbe5ad45b0434e53ad2be0263062726e4195cf54a34838e62
+        sourceRevisionDigest: sha256:dede6e9f4cf079dea81a6f6606658f36eacbed689b66a936c7d581d127327e33
+        sourceBlobDigest: sha256:82d1f825667ec0de4224d018f28abc4961770efb96d30b9f6ec12e6c4895cdc7
         tags:
             - latest
 targets:
     continuous-typescript:
         source: continuous-api
         sourceNamespace: continuous-api
-        sourceRevisionDigest: sha256:49df3039b1da924d5588c186f4a41f8d9cd86cfa6e32bec6aa45b174f98d067a
-        sourceBlobDigest: sha256:d75808b23292a1ddbe5ad45b0434e53ad2be0263062726e4195cf54a34838e62
+        sourceRevisionDigest: sha256:dede6e9f4cf079dea81a6f6606658f36eacbed689b66a936c7d581d127327e33
+        sourceBlobDigest: sha256:82d1f825667ec0de4224d018f28abc4961770efb96d30b9f6ec12e6c4895cdc7
         codeSamplesNamespace: continuous-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:4d118c411b4930ce000dc8303e578259c567a4b1de9ce7cb9950b286c3a574b4
+        codeSamplesRevisionDigest: sha256:2f089335a827a185a230d4b1fc152b0e8fb2b8a3df858cc2e2d86092a9d58096
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.796.4
