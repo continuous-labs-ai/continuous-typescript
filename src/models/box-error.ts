@@ -14,7 +14,7 @@ export type BoxError = {
    */
   code: string;
   /**
-   * Safe human-readable error detail.
+   * Human-readable error detail.
    */
   detail: string;
 };

@@ -28,17 +28,21 @@ export const CloudBoxSummaryStatus = {
 export type CloudBoxSummaryStatus = OpenEnum<typeof CloudBoxSummaryStatus>;
 
 /**
- * Cloud Box type: the cloud it emulates.
+ * Cloud Box type: the cloud it provides.
  */
 export const CloudBoxSummaryType = {
   Aws: "aws",
 } as const;
 /**
- * Cloud Box type: the cloud it emulates.
+ * Cloud Box type: the cloud it provides.
  */
 export type CloudBoxSummaryType = OpenEnum<typeof CloudBoxSummaryType>;
 
 export type CloudBoxSummary = {
+  /**
+   * The only websites the Cloud Box may connect to, besides Continuous, or ["*"] when it was given no limit.
+   */
+  allowedHosts: Array<string>;
   /**
    * Cloud Box creation time.
    */
@@ -53,7 +57,7 @@ export type CloudBoxSummary = {
    */
   id: string;
   /**
-   * Time of the Cloud Box's last data-plane activity.
+   * When the Cloud Box was last used or started.
    */
   lastActiveAt: Date;
   /**
@@ -64,6 +68,10 @@ export type CloudBoxSummary = {
    * Cloud Box name. The ID is its identity, and names need not be unique.
    */
   name: string;
+  /**
+   * Whether a running Cloud Box is paused because nothing uses it. The next request to it wakes it.
+   */
+  paused: boolean;
   /**
    * The Cloud Box Snapshot it started from, or null once that Snapshot is deleted.
    */
@@ -77,7 +85,7 @@ export type CloudBoxSummary = {
    */
   statusChangedAt: Date;
   /**
-   * Cloud Box type: the cloud it emulates.
+   * Cloud Box type: the cloud it provides.
    */
   type: CloudBoxSummaryType;
 };
@@ -100,6 +108,7 @@ export const CloudBoxSummary$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allowed_hosts: z.array(types.string()),
     created_at: types.date(),
     deleted_at: types.nullable(types.date()),
     error: types.nullable(BoxError$inboundSchema),
@@ -107,6 +116,7 @@ export const CloudBoxSummary$inboundSchema: z.ZodMiniType<
     last_active_at: types.date(),
     metadata: z.record(z.string(), types.string()),
     name: types.string(),
+    paused: types.boolean(),
     snapshot_id: types.nullable(types.string()),
     status: CloudBoxSummaryStatus$inboundSchema,
     status_changed_at: types.date(),
@@ -114,6 +124,7 @@ export const CloudBoxSummary$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allowed_hosts": "allowedHosts",
       "created_at": "createdAt",
       "deleted_at": "deletedAt",
       "last_active_at": "lastActiveAt",

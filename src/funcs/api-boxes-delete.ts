@@ -31,7 +31,9 @@ import { Result } from "../types/fp.js";
  * Delete API Box
  *
  * @remarks
- * Deletes an API Box, running or stopped, with its state. Its runtime is released after the response. An API Box that MCP Boxes or a Web Box front returns 409 box_in_use; delete them first.
+ * Deletes an API Box, running or stopped, with its state. Its runtime is released after the response. An API Box that MCP Boxes or a Web Box are in front of returns 409 box_in_use; delete them first.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function apiBoxesDelete(
   client: ContinuousCore,
@@ -104,7 +106,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

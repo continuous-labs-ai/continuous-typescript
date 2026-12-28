@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Creates an MCP Box that serves an MCP Box Snapshot's tools over MCP in front of an API Box, and returns it running, with its connection. The API Box must be in the workspace and started from the API Box Snapshot the MCP Box Snapshot was built against. Send MCP requests to the connection's endpoint followed by /mcp, with its token in X-Continuous-Token. The MCP Box keeps no state: its tools read and change the API Box, and a tool call while the API Box is stopped returns the API Box's refusal as a tool error. An MCP Box that fails to start returns 500 box_start_failed and is deleted. One that is still starting after about 60 seconds returns 409 box_starting and keeps starting; send the request again with the same Idempotency-Key to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function mcpBoxesCreate(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

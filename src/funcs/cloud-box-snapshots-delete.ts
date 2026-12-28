@@ -32,6 +32,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Deletes a saved Snapshot. While a Cloud Box started from it exists, in any status, the response is 409 snapshot_in_use; delete those Cloud Boxes first. A catalog Snapshot cannot be deleted and returns 403 auth_forbidden.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function cloudBoxSnapshotsDelete(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

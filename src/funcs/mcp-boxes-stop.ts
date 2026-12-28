@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Stops a running MCP Box and returns it stopped, with its connection: its runtime is released, and its token stays for the next start. A stopped or stopping MCP Box is returned once it is stopped. Its API Box stops too, which saves its state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting MCP Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function mcpBoxesStop(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

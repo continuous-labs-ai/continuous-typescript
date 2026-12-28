@@ -33,6 +33,8 @@ import * as types$ from "../types/primitives.js";
  *
  * @remarks
  * Returns the schema of the data a ready Snapshot's API Boxes hold: its entities, each with its fields and key, and the relations between them. No API Box needs to run. A Snapshot built before the data model returns 409 box_rebuild_required. The response carries an ETag; a request whose If-None-Match names it returns 304 with no body.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function apiBoxSnapshotsGetModel(
   client: ContinuousCore,
@@ -110,7 +112,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

@@ -7,6 +7,10 @@ import { remap as remap$ } from "../lib/primitives.js";
 
 export type CreateCloudBoxRequest = {
   /**
+   * The only websites the Cloud Box may connect to, besides Continuous: hostnames such as api.example.com, or *.example.com for every name one label below it. An empty list allows none. Omission keeps the limit of the Cloud Box a saved Snapshot was saved from, and is no limit for a catalog Snapshot. ["*"] is any public website, also from a Snapshot with a limit. Fixed once the Cloud Box is created.
+   */
+  allowedHosts?: Array<string> | undefined;
+  /**
    * Customer metadata. A string to string map: up to 50 keys, keys up to 40 characters, values up to 500 characters, and 16 KiB in all.
    */
   metadata?: { [k: string]: string } | undefined;
@@ -22,6 +26,7 @@ export type CreateCloudBoxRequest = {
 
 /** @internal */
 export type CreateCloudBoxRequest$Outbound = {
+  allowed_hosts?: Array<string> | undefined;
   metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
   snapshot_id: string;
@@ -33,12 +38,14 @@ export const CreateCloudBoxRequest$outboundSchema: z.ZodMiniType<
   CreateCloudBoxRequest
 > = z.pipe(
   z.object({
+    allowedHosts: z.optional(z.array(z.string())),
     metadata: z.optional(z.record(z.string(), z.string())),
     name: z.optional(z.string()),
     snapshotId: z.string(),
   }),
   z.transform((v) => {
     return remap$(v, {
+      allowedHosts: "allowed_hosts",
       snapshotId: "snapshot_id",
     });
   }),

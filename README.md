@@ -7,7 +7,7 @@ Speakeasy generates this SDK from the public Continuous API contract. The [API r
 <!-- Start Summary [summary] -->
 ## Summary
 
-Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate every request with an API key sent as a Bearer token.
+Continuous API: Start API Boxes, Web Boxes, MCP Boxes and Cloud Boxes from Snapshots. Authenticate with an API key sent as a Bearer token; only the operations that connect an agent need none.
 <!-- End Summary [summary] -->
 
 <!-- Start Table of Contents [toc] -->
@@ -190,6 +190,11 @@ run();
 * [start](docs/sdks/cloudboxes/README.md#start) - Start Cloud Box
 * [stop](docs/sdks/cloudboxes/README.md#stop) - Stop Cloud Box
 
+### [Connect](docs/sdks/connect/README.md)
+
+* [start](docs/sdks/connect/README.md#start) - Start connecting an agent
+* [createToken](docs/sdks/connect/README.md#createtoken) - Get the agent's API key
+
 ### [Credentials](docs/sdks/credentials/README.md)
 
 * [list](docs/sdks/credentials/README.md#list) - List credentials
@@ -319,6 +324,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`cloudBoxSnapshotsGet`](docs/sdks/cloudboxsnapshots/README.md#get) - Get Cloud Box Snapshot
 - [`cloudBoxSnapshotsList`](docs/sdks/cloudboxsnapshots/README.md#list) - List Cloud Box Snapshots
 - [`cloudBoxSnapshotsUpdate`](docs/sdks/cloudboxsnapshots/README.md#update) - Update Cloud Box Snapshot
+- [`connectCreateToken`](docs/sdks/connect/README.md#createtoken) - Get the agent's API key
+- [`connectStart`](docs/sdks/connect/README.md#start) - Start connecting an agent
 - [`credentialsCreate`](docs/sdks/credentials/README.md#create) - Create credential
 - [`credentialsDelete`](docs/sdks/credentials/README.md#delete) - Delete credential
 - [`credentialsGet`](docs/sdks/credentials/README.md#get) - Get credential

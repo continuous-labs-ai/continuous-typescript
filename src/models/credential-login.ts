@@ -11,7 +11,7 @@ import { SDKValidationError } from "./errors/sdk-validation-error.js";
 
 export type CredentialLogin = {
   /**
-   * When a person last signed in by hand in the console, or null. A build cannot use a login before its first sign-in.
+   * When a person last signed in by hand in the Continuous app, or null. A build cannot use a login before its first sign-in.
    */
   signedInAt: Date | null;
   /**

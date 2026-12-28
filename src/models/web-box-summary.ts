@@ -29,7 +29,7 @@ export type WebBoxSummaryStatus = OpenEnum<typeof WebBoxSummaryStatus>;
 
 export type WebBoxSummary = {
   /**
-   * The API Box it fronts, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409.
+   * The API Box it is in front of, which owns its state and runtime and serves the same data over the API. Null for a Web Box with a runtime of its own, and for a deleted Web Box. While that API Box is stopped, the Web Box's URL answers 409.
    */
   apiBoxId: string | null;
   /**
@@ -50,7 +50,7 @@ export type WebBoxSummary = {
    */
   includeSampleData: boolean;
   /**
-   * Time of the Web Box's last data-plane activity.
+   * When the Web Box was last used or started.
    */
   lastActiveAt: Date;
   /**

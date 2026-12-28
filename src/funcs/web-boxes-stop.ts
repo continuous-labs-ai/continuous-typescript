@@ -32,7 +32,9 @@ import { Result } from "../types/fp.js";
  * Stop Web Box
  *
  * @remarks
- * Stops a running Web Box and returns it stopped, with its connection: its state is saved and its runtime released. A stopped or stopping Web Box is returned once it is stopped. A Web Box that fronts an API Box also stops that API Box, which saves the state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting Web Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
+ * Stops a running Web Box and returns it stopped, with its connection: its state is saved and its runtime released. A stopped or stopping Web Box is returned once it is stopped. A Web Box in front of an API Box also stops that API Box, which saves the state, unless another Web Box or MCP Box in front of it is starting or running; the response then waits until the API Box is stopped. A starting Web Box returns 409 box_starting. One that is still stopping after about 60 seconds, or whose API Box is, returns 409 box_stopping; send the request again to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxesStop(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

@@ -9,20 +9,22 @@ let value: ListCloudBoxSnapshotsResponse = {
   result: {
     data: [
       {
-        createdAt: new Date("2025-03-29T01:31:27.554Z"),
+        allowedHosts: [
+          "<value 1>",
+        ],
+        createdAt: new Date("2025-08-26T22:03:11.737Z"),
         id: "<id>",
         metadata: {
           "key": "<value>",
-          "key1": "<value>",
         },
         name: "<value>",
         source: "catalog",
         sourceBoxId: "<id>",
-        status: "coming_soon",
+        status: "ready",
         type: "aws",
       },
     ],
-    nextCursor: null,
+    nextCursor: "<value>",
   },
 };
 ```

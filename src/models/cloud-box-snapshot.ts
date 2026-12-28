@@ -37,7 +37,7 @@ export const CloudBoxSnapshotStatus = {
 export type CloudBoxSnapshotStatus = OpenEnum<typeof CloudBoxSnapshotStatus>;
 
 /**
- * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
+ * The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type.
  */
 export const CloudBoxSnapshotType = {
   Aws: "aws",
@@ -45,11 +45,15 @@ export const CloudBoxSnapshotType = {
   Azure: "azure",
 } as const;
 /**
- * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
+ * The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type.
  */
 export type CloudBoxSnapshotType = OpenEnum<typeof CloudBoxSnapshotType>;
 
 export type CloudBoxSnapshot = {
+  /**
+   * The only websites a Cloud Box started from the Snapshot may connect to, besides Continuous, unless its create says otherwise, or ["*"] for no limit.
+   */
+  allowedHosts: Array<string>;
   /**
    * Snapshot creation time.
    */
@@ -79,7 +83,7 @@ export type CloudBoxSnapshot = {
    */
   status: CloudBoxSnapshotStatus;
   /**
-   * The cloud the Snapshot emulates. Cloud Boxes take their Snapshot's type.
+   * The cloud the Snapshot provides. Cloud Boxes take their Snapshot's type.
    */
   type: CloudBoxSnapshotType;
 };
@@ -108,6 +112,7 @@ export const CloudBoxSnapshot$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allowed_hosts: z.array(types.string()),
     created_at: types.date(),
     id: types.string(),
     metadata: z.record(z.string(), types.string()),
@@ -119,6 +124,7 @@ export const CloudBoxSnapshot$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allowed_hosts": "allowedHosts",
       "created_at": "createdAt",
       "source_box_id": "sourceBoxId",
     });

@@ -32,7 +32,9 @@ import { Result } from "../types/fp.js";
  * Start Web Box
  *
  * @remarks
- * Starts a stopped Web Box from the state its stop saved, and returns it running, with its connection. A running or starting Web Box is returned once it runs and its API Box is not starting. A Web Box that fronts an API Box also starts that API Box when it is stopped, and the response waits until both run; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping Web Box, or one whose API Box is stopping, returns 409 box_stopping. A Web Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
+ * Starts a stopped Web Box from the state its stop saved, and returns it running, with its connection. A running or starting Web Box is returned once it runs and its API Box is not starting. A Web Box in front of an API Box also starts that API Box when it is stopped, and the response waits until both run; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping Web Box, or one whose API Box is stopping, returns 409 box_stopping. A Web Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxesStart(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

@@ -8,6 +8,7 @@ import { ApiBoxSnapshots } from "./api-box-snapshots.js";
 import { ApiBoxes } from "./api-boxes.js";
 import { CloudBoxSnapshots } from "./cloud-box-snapshots.js";
 import { CloudBoxes } from "./cloud-boxes.js";
+import { Connect } from "./connect.js";
 import { Credentials } from "./credentials.js";
 import { McpBoxBuilds } from "./mcp-box-builds.js";
 import { McpBoxSnapshots } from "./mcp-box-snapshots.js";
@@ -40,6 +41,11 @@ export class Continuous extends ClientSDK {
   private _cloudBoxes?: CloudBoxes;
   get cloudBoxes(): CloudBoxes {
     return (this._cloudBoxes ??= new CloudBoxes(this._options));
+  }
+
+  private _connect?: Connect;
+  get connect(): Connect {
+    return (this._connect ??= new Connect(this._options));
   }
 
   private _credentials?: Credentials;

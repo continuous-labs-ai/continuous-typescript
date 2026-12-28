@@ -45,6 +45,8 @@ import { isReadableStream } from "../types/streams.js";
  *
  * @remarks
  * Starts a build and returns it; a request repeated with its Idempotency-Key returns the same build. Get the build until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made. The build makes an MCP server that answers from the API Box Snapshot it names: with a credential, it copies the live MCP server at the credential's base_url; without one, the server its instructions or research name. Send multipart/form-data with a JSON part named request and optional file parts named document with vendor documentation. To build on an MCP Box Snapshot, set parent_snapshot_id. Builds of every kind share one queue and the daily quota.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function mcpBoxBuildsCreate(
   client: ContinuousCore,
@@ -152,7 +154,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

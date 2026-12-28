@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Starts a stopped MCP Box in front of its API Box, and returns it running, with its connection. Its token stays the same. A stopped API Box starts too, and the response waits until both run. A running or starting MCP Box is returned once it runs and its API Box is not starting; one whose API Box is stopped after it failed to start returns 500 box_start_failed. A stopping MCP Box, or one whose API Box is stopping, returns 409 box_stopping, and one whose API Box was deleted 409 api_box_gone. An MCP Box, or an API Box it started, that fails to start returns 500 box_start_failed and is stopped again. One that is still starting after about 60 seconds, or whose API Box is, returns 409 box_starting; send the request again to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function mcpBoxesStart(
   client: ContinuousCore,
@@ -105,7 +107,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

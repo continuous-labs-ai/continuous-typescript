@@ -45,6 +45,8 @@ import { isReadableStream } from "../types/streams.js";
  *
  * @remarks
  * Starts a build and returns it; a request repeated with its Idempotency-Key returns the same build. Get the build until its status is succeeded, failed or canceled; snapshot_id then names the Snapshot a succeeded build made. The builder and QA use the vendor's live web app through its login credential. For a product with no website, send no login and upload screenshots of each screen as documents: the build copies the app from them, and QA tests the built app only. Send multipart/form-data with a JSON part named request and optional file parts named document with vendor documentation. To build on a Snapshot, set parent_snapshot_id. To build the app on an API Box Snapshot's API and state, set api_box_snapshot_id. Builds of every kind share one queue and the daily quota.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxBuildsCreate(
   client: ContinuousCore,
@@ -152,7 +154,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

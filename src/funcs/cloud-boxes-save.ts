@@ -33,6 +33,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Saves a Cloud Box as a Cloud Box Snapshot, and returns the Snapshot once it is ready. The Snapshot outlives the Cloud Box. A running Cloud Box keeps running. A stopped Cloud Box's Snapshot keeps the state its stop saved, and a stopping one's is ready once the stop ends. A stopped Cloud Box with no saved state returns 409 box_state_lost, a starting one 409 box_starting, and one whose stop cannot be saved yet 409 box_stopped. A Snapshot deleted while it is being saved returns 404 snapshot_not_found. A save that fails returns 500 save_failed; to save again, send a new Idempotency-Key, because the same key keeps returning that failure. A save still running after about 60 seconds returns 409 save_in_progress and keeps running; send the request again with the same Idempotency-Key to wait for it.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function cloudBoxesSave(
   client: ContinuousCore,
@@ -111,7 +113,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

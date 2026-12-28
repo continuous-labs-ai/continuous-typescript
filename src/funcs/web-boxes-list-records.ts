@@ -38,6 +38,8 @@ import {
  *
  * @remarks
  * Lists the records of one entity of a running Web Box's model, in key order. Each record has the entity's fields. It returns 409 box_stopped or box_starting while the Web Box is not running, and 409 box_rebuild_required when its Snapshot was built before the data model.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function webBoxesListRecords(
   client: ContinuousCore,
@@ -123,7 +125,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

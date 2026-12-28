@@ -38,6 +38,8 @@ import {
  *
  * @remarks
  * Returns the public address of each of the Cloud Box's internet-facing resources, such as an internet-facing load balancer, sorted by route. A stopped Cloud Box lists those it had when it stopped; they answer once it is started.
+ *
+ * If set, this operation will use {@link Security.apiKey} from the global security.
  */
 export function cloudBoxesListPublicAddresses(
   client: ContinuousCore,
@@ -125,7 +127,7 @@ async function $do(
 
   const secConfig = await extractSecurity(client._options.apiKey);
   const securityInput = secConfig == null ? {} : { apiKey: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,

@@ -12,11 +12,11 @@ import { ContinuousError } from "./continuous-error.js";
  */
 export type APIErrorData = {
   /**
-   * Stable machine-readable error code. It names the condition, not the Box family.
+   * Stable machine-readable error code. It names the condition, not the kind of Box.
    */
   code: string;
   /**
-   * Safe human-readable error detail.
+   * Human-readable error detail.
    */
   detail: string;
   records?: models.RecordsRefusal | null | undefined;
@@ -28,11 +28,11 @@ export type APIErrorData = {
  */
 export class APIError extends ContinuousError {
   /**
-   * Stable machine-readable error code. It names the condition, not the Box family.
+   * Stable machine-readable error code. It names the condition, not the kind of Box.
    */
   code: string;
   /**
-   * Safe human-readable error detail.
+   * Human-readable error detail.
    */
   detail: string;
   records?: models.RecordsRefusal | null | undefined;
