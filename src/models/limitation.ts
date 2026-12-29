@@ -22,7 +22,7 @@ export type Limitation = {
    */
   operations: Array<string>;
   /**
-   * Whether review confirmed that the pinned contract or the scaffold cannot express the correct behavior. False for a limitation the build recorded after review or that review did not confirm.
+   * Whether review confirmed that the pinned contract or the Box's runtime cannot express the correct behavior. False for a limitation the build recorded after review or that review did not confirm.
    */
   reviewed: boolean;
 };
