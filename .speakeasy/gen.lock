@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 6182e33f-95c7-452b-8af6-1fe3148548bf
 management:
-  docChecksum: 3404c26ca1caf18d9b81c021549054d2
+  docChecksum: bb4f9c7fe02156c7625d3405a31a651d
   docVersion: v1
   speakeasyVersion: 1.796.4
   generationVersion: 2.935.1
-  releaseVersion: 0.14.7
-  configChecksum: d7410c8619cc3f781905b24fe1fe3103
+  releaseVersion: 0.14.8
+  configChecksum: f8fb460a1224a7d31aabb06b256b5318
   repoURL: https://github.com/continuous-labs-ai/continuous-typescript.git
   installationURL: https://github.com/continuous-labs-ai/continuous-typescript
   published: true
 persistentEdits:
-  generation_id: a5c7af80-c34c-408a-8e6c-cbad71cf0668
-  pristine_commit_hash: ec5a2c237671dc69fc898556df9582cd3202b7b4
-  pristine_tree_hash: e788b60027f3b21c9ea38f1a86976d69a732f010
+  generation_id: 340d371b-028a-4553-816f-60f85b7e46c0
+  pristine_commit_hash: 87d6d16f13e58cc203468821f32d2d7e79f68bd2
+  pristine_tree_hash: d3d13ec68e1c59b0c7662d0588055ee8922c1277
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -375,8 +375,8 @@ trackedFiles:
     pristine_git_object: c5c09cb6800c89fbf7f0693fd4a692b70948edf6
   docs/models/limitation.md:
     id: 9dc9889267c6
-    last_write_checksum: sha1:9771be577c5a718528400d24d64a52177258bb6d
-    pristine_git_object: ee11c6f514850dd95d74bd183841c0cc47d8b254
+    last_write_checksum: sha1:fb985d039edb8e0ada8d8ddd4ce116c6d128e273
+    pristine_git_object: 7c8ee5a52e7d3e581f125b1fd40e51a12d8e5206
   docs/models/list-api-box-snapshots-response.md:
     id: 5777f19b6c03
     last_write_checksum: sha1:0d84614c57b555120bb3ea01a0d640e08d75d831
@@ -1187,12 +1187,12 @@ trackedFiles:
     pristine_git_object: a8174ac1b126a1796e076b9f3122a0ede68d2d7d
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:1d73ce9a6a1c379df403721d733b11a794a1efd4
-    pristine_git_object: 48022c22e2df08df2438374e028f0e90d98e8158
+    last_write_checksum: sha1:ba6f1c9ff844eba27be5530614350b8114dc5f33
+    pristine_git_object: 688ad1e97895c225a74a78565610fe68e3765c62
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:e0fb9e82feda9f3493e941f558b1148452d61c22
-    pristine_git_object: a57d6c0eef1971e82759a6bb1801c277a68da06e
+    last_write_checksum: sha1:d42b99c938138a3122ab66d59a2818e283415d61
+    pristine_git_object: 897ba71c7bf71b93efe11002eee3e44eeb7cd78d
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:0c958215ad60b6e060a2a3bea994f464e4151a2e
@@ -1587,8 +1587,8 @@ trackedFiles:
     pristine_git_object: 44be0eae8246521b230e8e711a88eff738fc015d
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:5418e8a68cbe4210178999372611ffede3a0be47
-    pristine_git_object: 454604e03ec7b5db04458161784bead18e82b23b
+    last_write_checksum: sha1:7edda57faee4d502029607d25ff0915ff1d47c91
+    pristine_git_object: 2a2e51d717d35d2bbc92835a9510d699a13a9bf4
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:4481b2a380f8a16856ef92c66fb370299f56d135
@@ -1863,8 +1863,8 @@ trackedFiles:
     pristine_git_object: ab638cc6e90e131eb859c82e2656835d322aa59b
   src/models/limitation.ts:
     id: f246fad7e459
-    last_write_checksum: sha1:107157cc1f4cd4139a823e39c5b863c9dcfb7e4e
-    pristine_git_object: 3f11751fe5fe8d35de56f89721003d3a9fa4eafb
+    last_write_checksum: sha1:d69ccb1bf96fe08eb6c0df86c9c0e0a602e9d170
+    pristine_git_object: e8295085590e91d4d1f5fa60f0f63b2ad4f958e0
   src/models/list-api-box-snapshots-response.ts:
     id: 009d6a80b6af
     last_write_checksum: sha1:455a15e26ec2c1f4fdc95a5725a95e27dc7a5a92
@@ -6053,4 +6053,3 @@ examples:
         "500":
           application/problem+json: {"code": "<value>", "detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `continuous.connect.start()`: **Added**\n* `continuous.connect.createToken()`: **Added**\n* `continuous.cloudBoxSnapshots.list()`:  `response.data[].allowedHosts` **Added**\n* `continuous.cloudBoxSnapshots.get()`:  `response.allowedHosts` **Added**\n* `continuous.cloudBoxSnapshots.update()`:  `response.allowedHosts` **Added**\n* `continuous.cloudBoxes.list()`:  `response.data[]` **Changed**\n* `continuous.cloudBoxes.create()`: \n  *  `request.body.allowedHosts` **Added**\n  *  `response` **Changed**\n* `continuous.cloudBoxes.get()`:  `response` **Changed**\n* `continuous.cloudBoxes.update()`:  `response` **Changed**\n* `continuous.cloudBoxes.save()`:  `response.allowedHosts` **Added**\n* `continuous.cloudBoxes.start()`:  `response` **Changed**\n* `continuous.cloudBoxes.stop()`:  `response` **Changed**\n"
